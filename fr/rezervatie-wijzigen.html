@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modifier ou annuler une réservation | VlaamsGoTaxi</title>
+<meta name="description" content="Modifiez ou annulez facilement en ligne votre réservation de taxi chez VlaamsGoTaxi avec votre numéro de réservation.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vlaamsgotaxi.be/fr/rezervatie-wijzigen">
+<link rel="alternate" hreflang="nl-be" href="https://vlaamsgotaxi.be/rezervatie-wijzigen">
+<link rel="alternate" hreflang="fr-be" href="https://vlaamsgotaxi.be/fr/rezervatie-wijzigen">
+<link rel="alternate" hreflang="en" href="https://vlaamsgotaxi.be/en/rezervatie-wijzigen">
+<link rel="alternate" hreflang="x-default" href="https://vlaamsgotaxi.be/rezervatie-wijzigen">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_BE"><meta property="og:site_name" content="VlaamsGoTaxi">
+<meta property="og:title" content="Modifier ou annuler une réservation | VlaamsGoTaxi"><meta property="og:description" content="Modifiez ou annulez facilement en ligne votre réservation de taxi chez VlaamsGoTaxi avec votre numéro de réservation."><meta property="og:url" content="https://vlaamsgotaxi.be/fr/rezervatie-wijzigen"><meta property="og:image" content="https://vlaamsgotaxi.be/images/taxi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1726">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== VlaamsGoTaxi huisstijl (gedeeld: header, footer, knoppen, WhatsApp) ===== */
+:root{
+  --bg:#ffffff;--surface:#f3f5f4;--card:#ffffff;--fg:#14201b;--muted:#56635d;--line:#dde3e0;
+  --brand:#1f7a5a;--brand-soft:#e3f1ea;
+  --ink:#0d1726;--ink-2:#16233a;--on-ink:#f4f6f8;--on-ink-muted:#b5bfcc;
+  --taxi:#fdc718;--on-taxi:#0d1726;
+  --display:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--surface:#141e1a;--card:#18241f;--fg:#e8efec;--muted:#a2b1aa;--line:#26352f;--brand:#4cb28f;--brand-soft:#1b2e27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--surface:#141e1a;--card:#18241f;--fg:#e8efec;--muted:#a2b1aa;--line:#26352f;--brand:#4cb28f;--brand-soft:#1b2e27;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.in{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--taxi);outline-offset:3px}
+
+body::before{content:"";position:fixed;top:0;right:0;left:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:41}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#0d1726;color:var(--on-ink);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:26px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.25rem/1 var(--display);letter-spacing:-.02em;margin-right:auto;white-space:nowrap;color:var(--on-ink)}
+.logo-img{height:40px;width:auto;display:block}
+.logo .mark{width:38px;height:38px;flex:none;display:block}
+.logo .wm{display:flex;align-items:center;gap:10px}
+.logo b{color:var(--taxi);font-weight:800}
+#nav{display:flex;gap:24px}
+#nav a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--on-ink-muted);transition:color .15s;padding:6px 0;border-bottom:2px solid transparent}
+#nav a:hover{color:var(--on-ink)}
+#nav a.on{color:var(--on-ink);border-bottom-color:var(--taxi)}
+.hdr-cta{display:flex;gap:10px;align-items:center}
+.lang{display:flex;gap:2px;font:700 .78rem/1 var(--body);letter-spacing:.03em}
+.lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 7px;color:var(--on-ink-muted);text-decoration:none;transition:color .15s}
+.lang a:hover{color:var(--on-ink)}
+.lang a[aria-current]{color:var(--on-ink);box-shadow:inset 0 -2px 0 var(--taxi)}
+footer .flang a[aria-current]{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 .95rem/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{flex:none}
+.btn-taxi{background:var(--taxi);color:var(--on-taxi);box-shadow:0 6px 20px -8px rgba(253,199,24,.7)}
+.btn-taxi:hover{box-shadow:0 10px 26px -8px rgba(253,199,24,.85)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--on-ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.15)}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 6px 18px -8px rgba(37,211,102,.7)}
+.btn-wa:hover{background:#1ebe5b}
+.btn-sm{min-height:40px;padding:0 16px;font-size:.88rem}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:0;position:relative;color:var(--on-ink)}
+.burger span{position:absolute;left:11px;right:11px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded=true] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+@media(max-width:900px){
+  .bar{gap:10px}
+  .burger{display:block}
+  #nav{display:none;order:3;width:100%;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.1);padding-bottom:6px}
+  #nav.open{display:flex}
+  #nav a{font-size:1.05rem;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--on-ink)}
+  #nav a:last-child{border-bottom:0}
+  #nav a.on{color:var(--taxi);border-bottom-color:rgba(255,255,255,.08)}
+}
+@media(max-width:560px){.lang a[aria-current]{display:none}.hdr-cta .btn-taxi,.hdr-cta .btn-wa span{display:none}.hdr-cta .btn-wa{padding:0 11px}.logo{font-size:1.1rem}}
+
+footer{padding-block:34px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;background:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer .fnav{display:flex;gap:20px;flex-wrap:wrap}
+footer .fnav a{color:var(--muted);text-decoration:none;font-weight:500}
+footer .fnav a:hover{color:var(--fg)}
+
+.wa-fab{display:none!important;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s;animation:wa-in .6s cubic-bezier(.2,1.4,.4,1) .8s backwards}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:32px;height:32px}
+.wa-fab::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;border:2px solid #25d366;animation:wa-ring 2.4s ease-out infinite;pointer-events:none}
+.wa-tip{position:absolute;right:70px;background:#fff;color:#1c2b25;padding:6px 12px;border-radius:999px;font:600 .85rem var(--body);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;transform:translateX(8px);transition:.2s;pointer-events:none}
+.wa-fab:hover .wa-tip{opacity:1;transform:none}
+@keyframes wa-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes wa-in{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== Mobiel contactmenu (alleen telefoon) ===== */
+.cdial{display:none}
+@media(max-width:700px){
+  .hdr-cta .btn-wa{display:none}
+  .wa-fab{display:none!important}
+  .cdial{display:flex;flex-direction:column;align-items:flex-end;gap:12px;position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .cdial::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:rgba(13,23,38,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+  .cdial.open::before{opacity:1}
+  .cdial{pointer-events:none}
+  .cdial .cd-btn,.cdial.open .cd-items{pointer-events:auto}
+  .cd-btn{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:#0d1726;color:#fdc718;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px -6px rgba(13,23,38,.55);transition:transform .2s;-webkit-tap-highlight-color:transparent}
+  .cd-btn:active{transform:scale(.94)}
+  .cd-btn svg{grid-area:1/1;transition:transform .25s,opacity .2s}
+  .cd-i2{opacity:0;transform:rotate(-90deg)}
+  .cdial.open .cd-i1{opacity:0;transform:rotate(90deg)}
+  .cdial.open .cd-i2{opacity:1;transform:none}
+  .cd-items{display:flex;flex-direction:column;align-items:flex-end;gap:12px;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .cdial.open .cd-items{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s,visibility 0s}
+  .cd-bestel{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#fdc718;color:#0d1726;font:700 .95rem/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(13,23,38,.5)}
+  .cd-tel{width:52px;height:52px;margin-right:2px;border-radius:50%;background:#fff;color:#0d1726;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+  .cd-wa{width:52px;height:52px;margin-right:2px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+  .cd-wa svg{width:30px;height:30px}
+}
+/* ===== Reservatiepagina's: fotoband + huisstijl (alleen uiterlijk, geen functies gewijzigd) ===== */
+main{display:block}
+.pg{position:relative;isolation:isolate;background:#eef2f1;color:#0d1726;color-scheme:light;min-height:calc(100vh - 170px)}
+.pg::before{content:"";position:absolute;left:0;right:0;top:0;height:min(340px,46vh);z-index:-1;background:linear-gradient(180deg,rgba(13,23,38,.80) 0%,rgba(13,23,38,.92) 100%),url('../images/band.jpg') center/cover no-repeat;
+background-image:linear-gradient(180deg,rgba(13,23,38,.80) 0%,rgba(13,23,38,.92) 100%),image-set(url('../images/band.webp') type('image/webp'),url('../images/band.jpg') type('image/jpeg'))}
+.pg::after{content:"";position:absolute;left:0;right:0;top:min(340px,46vh);height:10px;z-index:-1;background:conic-gradient(#0d1726 25%,#fdc718 0 50%,#0d1726 0 75%,#fdc718 0) 0 0/10px 10px}
+@media(max-width:940px){.pg::before{height:240px}.pg::after{top:240px}}
+</style>
+</head>
+<body>
+<header><div class="in bar">
+<a class="logo" href="index.html" aria-label="VlaamsGoTaxi, vers la page d’accueil"><svg class="mark" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="vgoR"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#vgoR)"><rect width="64" height="64" fill="#fdc718"/><rect y="52" width="64" height="12" fill="#0d1726"/><rect x="0" y="52" width="4" height="4" fill="#fdc718"/><rect x="8" y="52" width="4" height="4" fill="#fdc718"/><rect x="16" y="52" width="4" height="4" fill="#fdc718"/><rect x="24" y="52" width="4" height="4" fill="#fdc718"/><rect x="32" y="52" width="4" height="4" fill="#fdc718"/><rect x="40" y="52" width="4" height="4" fill="#fdc718"/><rect x="48" y="52" width="4" height="4" fill="#fdc718"/><rect x="56" y="52" width="4" height="4" fill="#fdc718"/><rect x="64" y="52" width="4" height="4" fill="#fdc718"/><rect x="4" y="56" width="4" height="4" fill="#fdc718"/><rect x="12" y="56" width="4" height="4" fill="#fdc718"/><rect x="20" y="56" width="4" height="4" fill="#fdc718"/><rect x="28" y="56" width="4" height="4" fill="#fdc718"/><rect x="36" y="56" width="4" height="4" fill="#fdc718"/><rect x="44" y="56" width="4" height="4" fill="#fdc718"/><rect x="52" y="56" width="4" height="4" fill="#fdc718"/><rect x="60" y="56" width="4" height="4" fill="#fdc718"/><rect x="0" y="60" width="4" height="4" fill="#fdc718"/><rect x="8" y="60" width="4" height="4" fill="#fdc718"/><rect x="16" y="60" width="4" height="4" fill="#fdc718"/><rect x="24" y="60" width="4" height="4" fill="#fdc718"/><rect x="32" y="60" width="4" height="4" fill="#fdc718"/><rect x="40" y="60" width="4" height="4" fill="#fdc718"/><rect x="48" y="60" width="4" height="4" fill="#fdc718"/><rect x="56" y="60" width="4" height="4" fill="#fdc718"/><rect x="64" y="60" width="4" height="4" fill="#fdc718"/></g><g fill="#0d1726" transform="translate(5.05,39)"><path d="M6.10 0.0H12.84L18.75 -18.18H13.23L11.21 -11.13C10.60 -9.00 10.04 -6.89 9.49 -4.77C8.92 -6.89 8.33 -9.00 7.70 -11.13L5.59 -18.18H0.0Z"/><path d="M27.17 0.29C32.21 0.29 35.57 -2.79 35.57 -7.53V-10.15H27.32V-6.53H30.61C30.56 -5.06 29.41 -4.10 27.35 -4.10C24.73 -4.10 23.36 -5.84 23.36 -9.08C23.36 -12.31 24.70 -14.08 27.28 -14.08C29.02 -14.08 30.00 -13.26 30.26 -11.91H35.43C35.10 -15.86 31.50 -18.48 27.07 -18.48C22.10 -18.48 18.23 -15.16 18.23 -9.08C18.23 -3.33 21.75 0.29 27.17 0.29Z"/><path d="M44.58 0.29C49.52 0.29 53.41 -3.01 53.41 -9.08C53.41 -15.16 49.52 -18.48 44.58 -18.48C39.61 -18.48 35.74 -15.16 35.74 -9.08C35.74 -3.05 39.61 0.29 44.58 0.29ZM44.58 -4.10C42.20 -4.10 40.87 -5.94 40.87 -9.08C40.87 -12.23 42.20 -14.08 44.58 -14.08C46.97 -14.08 48.29 -12.23 48.29 -9.08C48.29 -5.94 46.97 -4.10 44.58 -4.10Z"/></g></svg><span>Vlaams<b>Go</b>Taxi</span></a>
+<nav id="nav" aria-label="Menu principal"><a href="index.html">Accueil</a><a href="bestel-rit-online.html">Réserver en ligne</a><a href="rezervatie-wijzigen.html" class="on" aria-current="page">Modifier une réservation</a><a href="index.html#contact">Contact</a></nav>
+<div class="hdr-cta">
+<nav class="lang" aria-label="Langue"><a href="../rezervatie-wijzigen.html" lang="nl" hreflang="nl">NL</a><a href="rezervatie-wijzigen.html" lang="fr" hreflang="fr" aria-current="true">FR</a><a href="../en/rezervatie-wijzigen.html" lang="en" hreflang="en">EN</a></nav>
+<a class="btn btn-wa btn-sm" href="https://wa.me/32470248686" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z"/></svg><span>WhatsApp</span></a>
+<a class="btn btn-taxi btn-sm" href="bestel-rit-online.html">Bestel rit</a>
+</div>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+
+<main class="pg">
+<style>
+.tx-res{--ink:#14213d;--sun:#ffc61a;--mut:#667089;--line:#ddd7c2;width:100%;max-width:none;margin:0;padding:16px 20px 36px;
+font-family:'Figtree',system-ui,sans-serif;font-size:18px;color:var(--ink);line-height:1.45;box-sizing:border-box}
+.tx-res *,.tx-res *::before,.tx-res *::after{box-sizing:inherit}
+.tx-res .card{background:#fffdf6;border:1px solid var(--line);border-radius:24px;padding:30px 26px;box-shadow:0 18px 40px rgba(20,33,61,.08)}
+.tx-res h2{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-weight:800;font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.1;margin:0}
+.tx-res .lead{color:var(--mut);margin:6px 0 4px}
+.tx-res .sec{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
+.tx-res .sec:first-of-type{margin-top:18px}
+.tx-res h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:0 0 12px}
+.tx-res .row{display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:end}
+.tx-res .row.eq{grid-template-columns:1fr 1fr}
+.tx-res .f{position:relative}
+.tx-res label{display:block;font-size:.88rem;line-height:1.3;font-weight:600;margin:0 0 5px}
+.tx-res input,.tx-res select{width:100%;font:inherit;color:var(--ink);height:54px;min-height:54px;padding:10px 14px;border:1.5px solid #cfc8ae;border-radius:12px;background:#fff}
+.tx-res input:focus,.tx-res select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,198,26,.55)}
+.tx-res ul{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:-116px;top:100%;z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;max-height:300px;overflow-y:auto;box-shadow:0 16px 36px rgba(20,33,61,.2)}
+.tx-res li{padding:13px 12px 13px 42px;border-radius:10px;cursor:pointer;position:relative}
+.tx-res li::before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-9px;border:2.5px solid var(--ink);border-radius:50%;background:radial-gradient(var(--ink) 30%,transparent 35%)}
+.tx-res li:hover,.tx-res li:focus{background:#fff3c4;outline:none}
+.tx-res li small{display:block;color:var(--mut);font-size:.82rem}
+.tx-res .info{min-height:1.5em;margin-top:8px;font-size:.92rem;font-weight:600;color:#0b6b2e}
+.tx-res .info.err{color:#a3200f}
+.tx-res .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--mut)}
+.tx-res .chip{font:inherit;font-weight:600;padding:6px 14px;min-height:40px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.tx-res .chip:hover{background:var(--sun)}
+.tx-res .gap{margin-top:12px}
+.tx-res .msg{color:#a3200f;font-weight:700;min-height:1.4em;margin:14px 0 6px}
+.tx-res .btn{display:block;width:100%;font:inherit;font-weight:700;font-size:1.05rem;min-height:58px;border-radius:14px;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:#fff;margin-top:10px}
+.tx-res a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.tx-res .btn.alt{background:transparent;color:var(--ink)}
+.tx-res .btn:hover{filter:brightness(1.2)}
+.tx-res .btn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.tx-res .note{color:var(--mut);font-size:.82rem;margin:16px 4px 0}
+.tx-res .card{padding:30px 28px}
+.tx-res .card>h2,.tx-res .card>.lead,.tx-res .card>.msg,.tx-res .card>.btn{grid-column:1/-1}
+.tx-res .card>.btn,.tx-res .card>.msg{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
+.tx-res .sec,.tx-res .sec:first-of-type{margin-top:22px}
+.tx-res .layout{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
+.tx-res .mapbox{position:sticky;top:16px;height:min(720px,86vh);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,33,61,.08);background:#e8e4d4}
+.tx-res #map{position:absolute;top:0;right:0;bottom:0;left:0}
+.tx-res .mapnote{position:absolute;left:14px;right:14px;top:14px;z-index:2;background:rgba(255,253,246,.96);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.92rem;font-weight:600}
+.tx-res .mapnote.hide{display:none}
+.tx-res .price{background:var(--sun);color:var(--ink);border-radius:24px;padding:26px 28px;margin-top:24px}
+.tx-res .price small{display:block;font-size:1rem}
+.tx-res .price .big{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-weight:800;font-size:clamp(3rem,10vw,4.6rem);line-height:1;margin:10px 0 12px}
+@media(max-width:940px){.tx-res .layout{grid-template-columns:minmax(0,1fr)}.tx-res .mapbox{position:relative;top:0;height:340px}}
+@media(max-width:820px){.tx-res .card{grid-template-columns:1fr;padding:24px 18px}.tx-res{padding:12px 10px 30px}}
+.tx-res .sec.wide{grid-column:1/-1}
+.tx-res .pay{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:10px}
+.tx-res .pay-o{position:relative;margin:0;cursor:pointer;font-size:.95rem}
+.tx-res .pay-o input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.tx-res .pay-o .box{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid #d6cfb6;border-radius:999px;background:#fff;transition:all .15s}
+.tx-res .pay-o .box svg{width:22px;height:22px;color:var(--ink);flex:none}
+.tx-res .pay-o .box b{font-weight:600}
+.tx-res .pay-o .box small{display:none}
+.tx-res .pay-o:hover .box{border-color:var(--ink)}
+.tx-res .pay-o input:checked+.box{border-color:var(--ink);background:#fff6d1;box-shadow:0 0 0 2px var(--sun)}
+.tx-res .pay-o input:focus-visible+.box{outline:3px solid var(--sun);outline-offset:2px}
+.tx-res .card>.btn.send{display:flex;align-items:center;justify-content:space-between;gap:22px;width:auto;min-width:300px;max-width:100%;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:6px 6px 6px 32px;min-height:68px;font-size:1.1rem;font-weight:700;box-shadow:0 8px 20px rgba(20,33,61,.15);transition:box-shadow .15s}
+.tx-res .btn.send:hover{filter:none;box-shadow:0 12px 26px rgba(20,33,61,.25)}
+.tx-res .btn.send .ico{width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.tx-res .btn.send .ico svg{width:26px;height:26px;transition:transform .2s}
+.tx-res .btn.send:hover .ico svg{transform:translateX(4px)}
+.tx-res .btn.send:disabled{opacity:.7;cursor:default}
+/* mobiel (Android / iPhone) */
+.tx-res .row>*,.tx-res .f{min-width:0}
+.tx-res input,.tx-res select{min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none;line-height:1.2;border-radius:12px}
+.tx-res select{padding-right:40px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'><path d='M1 1l7 7 7-7' fill='none' stroke='%2314213d' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right 16px center}
+.tx-res input[type=date],.tx-res input[type=time]{text-align:left}
+.tx-res input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+.tx-res .info{overflow-wrap:anywhere}
+@media(max-width:560px){
+.tx-res{padding:10px 8px 28px}
+.tx-res .card{padding:20px 14px;border-radius:20px}
+.tx-res h3{margin-bottom:10px}
+.tx-res .sec,.tx-res .sec:first-of-type{padding-top:18px;margin-top:18px}
+.tx-res .row{grid-template-columns:minmax(0,1fr) 88px;gap:10px}
+.tx-res .row.eq{grid-template-columns:minmax(0,1fr);gap:12px}
+.tx-res .row.eq.dt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tx-res input,.tx-res select{font-size:16px;padding:10px 12px}
+.tx-res ul{right:0}
+.tx-res li{padding:14px 10px 14px 38px;font-size:1rem}
+.tx-res li::before{left:12px}
+.tx-res .chips{gap:6px;font-size:.85rem}
+.tx-res .chips .cl{width:100%}
+.tx-res .chip{flex:1 1 0;min-width:0;padding:4px 6px;min-height:36px;font-size:.88rem;text-align:center;white-space:nowrap}
+.tx-res input,.tx-res select{height:52px;min-height:52px}
+.tx-res .pay{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tx-res .pay-o .box{padding:10px 12px;gap:8px}
+.tx-res .card>.btn.send{width:100%;min-width:0;padding-left:22px;font-size:1rem}
+.tx-res .note{margin:14px 6px 0}
+.tx-res .price{padding:22px 18px;border-radius:20px}
+.tx-res .mapbox{height:300px;border-radius:20px}
+}
+/* compacte formulier */
+.tx-res{font-size:16px}
+.tx-res .layout{grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px}
+.tx-res .card{padding:24px 22px;border-radius:20px}
+.tx-res h2{font-size:1.65rem}
+.tx-res .lead{font-size:.9rem;margin:4px 0 0}
+.tx-res .sec,.tx-res .sec:first-of-type{padding-top:14px;margin-top:14px}
+.tx-res h3{font-size:.7rem;margin-bottom:8px}
+.tx-res label{font-size:.78rem;margin-bottom:3px}
+.tx-res input,.tx-res select{height:44px;min-height:44px;padding:6px 12px;font-size:16px;border-radius:10px}
+.tx-res select{padding-right:34px;background-position:right 12px center}
+.tx-res .row{grid-template-columns:minmax(0,1fr) 84px;gap:10px}
+.tx-res .gap{margin-top:10px}
+.tx-res .info{font-size:.8rem;min-height:1.2em;margin-top:6px}
+.tx-res ul{right:-94px}
+.tx-res li{padding:10px 10px 10px 38px;font-size:.95rem}
+.tx-res li::before{left:12px;width:12px;height:12px;margin-top:-8px}
+.tx-res .chips{margin-top:6px;font-size:.8rem}
+.tx-res .chip{min-height:32px;padding:3px 12px;font-size:.8rem}
+.tx-res .pay-o{font-size:.88rem}
+.tx-res .pay-o .box{padding:6px 12px;gap:8px}
+.tx-res .pay-o .box svg{width:18px;height:18px}
+.tx-res .price{padding:18px 22px;margin-top:16px;border-radius:18px}
+.tx-res .price small{font-size:.88rem}
+.tx-res .price .big{font-size:clamp(2.4rem,8vw,3.2rem);margin:6px 0 8px}
+.tx-res .msg{font-size:.88rem;margin:10px 0 4px}
+.tx-res .card>.btn.send{min-height:54px;font-size:1rem}
+.tx-res .btn.send .ico{width:44px;height:44px}
+.tx-res .btn.send .ico svg{width:22px;height:22px}
+@media(min-width:561px){.tx-res .card>.btn.send{min-width:250px}}
+@media(max-width:940px){.tx-res .layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tx-res ul{right:0}.tx-res .row{grid-template-columns:minmax(0,1fr) 78px}}
+/* prijs compact, kaart groter en even hoog als formulier */
+.tx-res .layout{grid-template-columns:minmax(300px,430px) minmax(0,1fr);align-items:stretch;gap:22px}
+.tx-res .mapbox{position:relative;top:auto;height:auto;min-height:460px}
+.tx-res .price{padding:12px 18px;margin-top:14px;border-radius:14px}
+.tx-res .price small{font-size:.78rem}
+.tx-res .price .big{font-size:clamp(1.8rem,6vw,2.3rem);margin:2px 0 4px}
+@media(max-width:940px){.tx-res .layout{grid-template-columns:minmax(0,1fr)}.tx-res .mapbox{height:340px;min-height:0}}
+@media(max-width:560px){.tx-res .mapbox{height:300px}.tx-res .price{padding:12px 16px}}
+.tx-res .codebox{display:flex;gap:10px}
+.tx-res .codebox input{flex:1;text-transform:uppercase}
+.tx-res .codebox .chip{height:44px;flex:none}
+.tx-res .pk{display:none;font-size:.78rem;font-weight:600}
+.tx-res .pk.on{display:block;background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;margin:2px 0 6px;font-size:.85rem}
+.tx-res [hidden]{display:none!important}
+.tx-res .done{margin-top:16px;border:1.5px dashed var(--ink);border-radius:14px;padding:14px 16px;text-align:center;background:#fff}
+.tx-res .done[hidden]{display:none}
+.tx-res .done small{display:block;font-size:.8rem;color:var(--mut)}
+.tx-res .done .nr{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-weight:800;font-size:2rem;letter-spacing:.06em;margin:2px 0 6px}
+.tx-res .done p{margin:0;font-size:.88rem}
+.tx-res .chg{max-width:430px;margin-top:16px;background:#fffdf6;border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.tx-res .chg summary{padding:14px 0;font-weight:700;cursor:pointer;font-size:.95rem}
+.tx-res .chgb{padding-bottom:16px}
+.tx-res .chgb p{font-size:.85rem;color:var(--mut);margin:0 0 10px}
+.tx-res .btn.cbtn{width:100%;min-height:46px;font-size:.95rem;margin-top:6px}
+@media(max-width:940px){.tx-res .chg{max-width:none}}
+.tx-res .far{background:#fff3c4;border:1px solid #f0d87a;border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.4;margin-top:8px}
+.tx-res .far[hidden],.tx-res .pay-o[hidden]{display:none}
+.tx-res .chip.loc{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.tx-res input:disabled{background:#f1eee2;color:var(--mut)}
+.tx-res .chglink{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:430px;margin-top:16px;padding:14px 18px;background:#fffdf6;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.tx-res .chglink span+span{font-weight:600;font-size:.85rem;color:var(--mut)}
+.tx-res .chglink:hover{border-color:var(--ink)}
+@media(max-width:940px){.tx-res .chglink{max-width:none}}
+.tx-res .via{display:inline-flex;align-items:center;gap:6px;background:#fff3c4;border:1px solid #f0d87a;border-radius:999px;padding:5px 14px;font-size:.85rem;margin-top:10px}
+.tx-res .via[hidden]{display:none}
+.tx-res .layout{grid-template-columns:minmax(0,680px);justify-content:center}
+.tx-res .card{max-width:680px}
+
+/* ===== Nieuwe huisstijl voor het formulier (overschrijft alleen kleuren en lettertypes) ===== */
+.tx-res{--ink:#0d1726;--sun:#fdc718;--mut:#5b6675;--line:#dde3e0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.tx-res h2,.tx-res .price .big,.tx-res .done .nr{font-family:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em}
+.tx-res .card{background:#fff;border:1px solid rgba(13,23,38,.06);box-shadow:0 30px 60px -28px rgba(13,23,38,.55)}
+.tx-res .mapbox{background:#e6ebe9;border-color:rgba(13,23,38,.06);box-shadow:0 30px 60px -28px rgba(13,23,38,.55)}
+.tx-res .mapnote{background:rgba(255,255,255,.96);border-color:var(--line)}
+.tx-res input,.tx-res select{border-color:#d3dad7;background-color:#fff}
+.tx-res input:focus,.tx-res select:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(253,199,24,.5)}
+.tx-res input:disabled{background:#eef1f0}
+.tx-res li:hover,.tx-res li:focus{background:#fff6cf}
+.tx-res .step{border-color:#dde3e0;border-radius:12px}
+.tx-res .step:hover{border-color:var(--ink)}
+.tx-res .step.lock:hover{border-color:#dde3e0}
+.tx-res .pay-o .box{border-color:#d3dad7}
+.tx-res .pay-o.soon:hover .box{border-color:#d3dad7}
+.tx-res .pay-o:hover .box{border-color:var(--ink)}
+.tx-res .pay-o input:checked+.box{border-color:var(--ink);background:#fff8dc;box-shadow:0 0 0 2px var(--sun)}
+.tx-res .pay-o .badge{background:#eef1f0}
+.tx-res .chip{border-color:#c9d1ce}
+.tx-res .chip:hover{border-color:var(--ink);background:var(--sun)}
+.tx-res .btn{border-radius:999px}
+.tx-res .nav .btn.nx,.tx-res .btn.nx{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.tx-res .nav .btn.nx:hover{filter:none;box-shadow:0 10px 24px -10px rgba(253,199,24,.9)}
+.tx-res .price{background:var(--ink);color:#fff}
+.tx-res .price .big{color:var(--sun)}
+.tx-res .price small{color:#c7cfda}
+.tx-res .pk.on{background:rgba(255,255,255,.1);color:#fff}
+.tx-res .chg,.tx-res .chglink{background:#fff;border-color:var(--line)}
+.tx-res .sum{border-color:var(--line)}
+</style>
+
+<div class="tx-res">
+ <div class="layout">
+ <div class="card">
+  <h2>Modifier ou annuler</h2>
+  <p class="lead">Indiquez votre numéro de réservation (vous le trouvez dans votre e-mail de confirmation). Vous souhaitez modifier ? Indiquez alors ci-dessous les nouvelles informations et vous verrez tout de suite le prix.</p>
+  <div class="via" id="via" hidden>Votre chauffeur : <b id="viaN"></b></div>
+
+  <div class="sec" id="chgTop">
+    <h3>Votre réservation</h3>
+    <div class="row eq">
+      <div class="f"><label for="cn">Numéro de réservation</label><input id="cn" type="text" placeholder="p. ex. LEEUW-27" autocapitalize="characters" autocomplete="off"></div>
+      <div class="f"><label for="cw">Que souhaitez-vous ?</label><select id="cw"><option value="Annuleren">Annuler</option><option value="Wijzigen">Modifier (date, heure, adresse…)</option></select></div>
+    </div>
+  </div>
+  <div id="chgRide" hidden>
+  <div class="sec">
+    <h3>Départ</h3>
+    <div class="row">
+      <div class="f"><label for="aS">Rue</label><input id="aS" type="text" autocomplete="off" placeholder="Tapez le nom de la rue"><ul id="aL" hidden></ul></div>
+      <div class="f"><label for="aN">N°</label><input id="aN" type="text" placeholder="213"></div>
+    </div>
+    <button type="button" class="chip loc" id="loc"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>Utiliser ma position</button>
+    <div class="info" id="aI"></div>
+    <div class="far" id="far" hidden><b>Paiement anticipé.</b> Cette adresse de départ se trouve à plus de 30 km du centre d’Anvers<span id="farKm"></span>. Pour cette course, nous demandons un paiement en ligne à l’avance ; vous recevez un lien de paiement après votre réservation. En cas d’annulation moins de 2 heures avant le départ ou d’absence, le montant reste dû.</div>
+  </div>
+
+  <div class="sec">
+    <h3>Destination</h3>
+    <div class="row">
+      <div class="f"><label for="bS">Rue</label><input id="bS" type="text" autocomplete="off" placeholder="Tapez le nom de la rue"><ul id="bL" hidden></ul></div>
+      <div class="f"><label for="bN">N°</label><input id="bN" type="text" placeholder="1"></div>
+    </div>
+    <div class="info" id="bI"></div>
+    <div class="chips"><span class="cl">Aéroport :</span>
+      <button type="button" class="chip" data-ap="0">Zaventem</button>
+      <button type="button" class="chip" data-ap="1">Charleroi</button>
+      <button type="button" class="chip" data-ap="2">Schiphol</button></div>
+  </div>
+
+  <div class="sec">
+    <h3>Quand</h3>
+    <div class="row eq dt">
+      <div class="f"><label for="dt">Date</label><input id="dt" type="date"></div>
+      <div class="f"><label for="tm">Heure</label><input id="tm" type="time"></div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="sec" id="chgWho" hidden>
+    <h3>Vos coordonnées</h3>
+    <div class="row eq">
+      <div class="f"><label for="nm">Nom <span style="font-weight:400">(facultatif)</span></label><input id="nm" type="text" autocomplete="name"></div>
+      <div class="f"><label for="ph">Téléphone <span style="font-weight:400">(facultatif)</span></label><input id="ph" type="tel" autocomplete="tel" placeholder="0470 12 34 56"></div>
+    </div>
+    <div class="row eq gap">
+      <div class="f"><label for="pp">Personnes</label><select id="pp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div class="f"><label for="op">Remarque</label><input id="op" type="text" placeholder="p. ex. fauteuil roulant"></div>
+    </div>
+    <div class="f gap"><label for="em" id="emT">E-mail <span style="font-weight:400">(facultatif)</span></label><input id="em" type="email" autocomplete="email" placeholder="votre@email.be"></div>
+    <div class="f gap"><label for="cc">Code chauffeur ou code promo <span style="font-weight:400">(facultatif)</span></label><input id="cc" type="text" placeholder="p. ex. syelkenci" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" autocomplete="off"><div class="info" id="ccI"></div></div>
+  </div>
+
+  <div id="chgPay" hidden>
+  <div class="sec wide">
+    <h3>Paiement</h3>
+    <div class="pay" role="radiogroup" aria-label="Mode de paiement">
+      <label class="pay-o"><input type="radio" name="pay" value="Cash" checked>
+        <div class="box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 18v.1M38 30v.1" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>Cash</b><small>Payer en espèces au chauffeur</small></div></label>
+      <label class="pay-o"><input type="radio" name="pay" value="Bankkaart in de wagen">
+        <div class="box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 19h40" stroke="currentColor" stroke-width="5"/><path d="M10 31h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>Carte bancaire</b><small>Payer par carte dans le véhicule</small></div></label>
+      <label class="pay-o" hidden><input type="radio" name="pay" value="Online betaling vooraf (betaallink)">
+        <div class="box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 25l6 6 12-12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>En ligne à l’avance</b><small></small></div></label>
+    </div>
+  </div>
+
+  <div class="price" aria-live="polite">
+    <small>Prix estimé</small>
+    <div class="big" id="pV">€ –</div>
+    <small class="pk" id="pK"></small>
+    <small id="pD">Indiquez les deux adresses pour voir le prix.</small>
+  </div>
+
+  </div>
+
+  <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <p class="msg" id="msg" role="alert"></p>
+  <button type="button" class="btn send" id="sendMail">
+    <span class="lbl">Envoyer la demande</span>
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5L19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+  <div class="done" id="done" hidden>
+    <small>Votre numéro de réservation</small>
+    <div class="nr" id="doneNr"></div>
+    <p>Notez ce numéro. Modification ou annulation possible jusqu’à 2 heures avant le départ. Appelez-nous au <b id="doneTel"></b> ou utilisez le lien en bas de page, en indiquant ce numéro.</p>
+    <p id="donePay" hidden style="margin-top:8px"><b>Paiement anticipé :</b> nous vous envoyons un lien de paiement. Votre course est confirmée dès réception du paiement.</p>
+  </div>
+ </div>
+ </div>
+ <p class="note">Nous confirmons votre modification et le prix. Modification ou annulation gratuite jusqu’à 2 heures avant le départ. Vos données sont uniquement utilisées pour cette réservation.</p>
+</div>
+
+<script src="../config.js"></script>
+<script>
+(function(){
+var LANG="fr"; /* taal van deze pagina (fr/en-kopieën: _i18n/build.py) */
+var AP=[{s:"Luchthaven Zaventem",r:"1930 Zaventem",lat:50.9010,lon:4.4844,p:110,t:"D"},
+{s:"Luchthaven Charleroi",r:"6041 Gosselies",lat:50.4592,lon:4.4538,p:220,t:"E"},
+{s:"Luchthaven Schiphol",r:"1118 Schiphol (NL)",lat:52.3105,lon:4.7683,p:340,t:"F"}];
+var $=function(i){return document.getElementById(i)},E=encodeURIComponent;
+/* CHAUFFEURS: komen automatisch uit de Google Sheet (adminpage > Chauffeurs). Hier niets invullen. */
+var DRIVERS={};
+var cdrv=null,ccode="";
+function applyCode(c){
+  ccode=String(c||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,30);
+  cdrv=ccode&&DRIVERS[ccode]?{code:ccode,name:DRIVERS[ccode]}:null;
+  disc=(cdrv&&DISCOUNT>0)?{code:ccode,t:"p",v:DISCOUNT}:null;
+  var v=$("via"),I=$("ccI");
+  v.hidden=!cdrv;if(cdrv)$("viaN").textContent=cdrv.name;
+  if(cdrv){I.className="info";I.textContent="✓ Code reconnu : "+cdrv.name+(DISCOUNT>0?" · "+DISCOUNT+"% de réduction":"")}
+  else if(ccode&&listOk){I.className="info err";I.textContent="Ce code n’existe pas. Vérifiez le code. Vous pouvez quand même réserver normalement."}
+  else{I.className="info";I.textContent=""}
+  if($("cc")&&$("cc").value.toLowerCase()!==ccode)$("cc").value=ccode;
+  show()}
+/* de code uit de QR-link (?c=CODE) zoeken: eigen adres, bovenliggende pagina, verwijzer, of onthouden voor deze sessie */
+(function(){
+  var src=[],m,found="";
+  try{src.push(window.top.location.search+window.top.location.hash)}catch(e){}
+  try{src.push(window.parent.location.search+window.parent.location.hash)}catch(e){}
+  src.push(location.search+location.hash);
+  try{if(document.referrer.indexOf("?")>-1)src.push("?"+document.referrer.split("#")[0].split("?")[1])}catch(e){}
+  for(var i=0;i<src.length&&!found;i++){m=String(src[i]).match(/[?&#](?:c|chauffeur)=([A-Za-z0-9]{3,30})/);if(m)found=m[1]}
+  try{if(found)sessionStorage.setItem("vgt_c",found);else found=sessionStorage.getItem("vgt_c")||""}catch(e){}
+  ccode=found.toLowerCase();
+})();
+var CHANGE_URL="/fr/rezervatie-wijzigen"; /* <-- adres van uw GoDaddy-pagina met het wijzigen/annuleren-formulier */
+var TEL="0470 24 86 86"; /* <-- UW TELEFOONNUMMER voor wijzigen/annuleren */
+/* KORTINGSCODES: maak ze met korting-code-maker.html en plak de regels hier.
+   t:"p" = percentage, t:"a" = vast bedrag in euro, until = laatste geldige dag (optioneel) */
+var CODES=[
+  /* voorbeeld: code VLAAMS10 = 10% korting */
+  {h:"cf4602cd1f59b442049b31670c1041bd86385e6d66da6ff906c34762d6b25d84",t:"p",v:10}
+];
+var W=["APPEL","BOOM","BRUG","FIETS","HUIS","KERK","LEEUW","MAAN","ROOS","STER","TAART","TULP","VLAG","VIS","WOLK","ZON","BOOT","BANK","KAT","HOND","MELK","KLOK","SOEP","BROOD"];
+function genNr(){return W[Math.floor(Math.random()*W.length)]+"-"+(10+Math.floor(Math.random()*90))}
+var PRC={price:null,km:null,tarief:"",disc:false},disc=null,DISCOUNT=20,DISC_AIRPORT=true; /* DISCOUNT = % korting met een geldige chauffeurscode; DISC_AIRPORT=false sluit luchthaven-vaste prijzen uit */
+function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
+var st={a:null,b:null},cs={a:null,b:null},tm={},km=null,tk=0,info="",map=null,mk=[],pl=[],T={A:[7.5,3],B:[8.5,3.7]};
+function fmt(n){return"€"+n.toFixed(2).replace(".",",")}
+function lbl(x){return x.s+", "+x.r}
+function json(r){if(!r.ok)throw 0;return r.json()}
+
+/* straten zoeken in België met Google Places */
+var GKEY=window.VGT_GKEY||"",G=null,tok=null; /* Google Cloud > Credentials: nieuwe sleutel, beperkt tot uw website */
+function loadG(){
+  if(G)return G;
+  G=new Promise(function(res,rej){
+    window.__txg=function(){google.maps.importLibrary("places").then(res,rej)};
+    var s=document.createElement("script");
+    s.src="https://maps.googleapis.com/maps/api/js?key="+GKEY+"&loading=async&callback=__txg&v=weekly&language="+LANG+"&region=BE";
+    s.onerror=rej;document.head.appendChild(s)});
+  return G}
+function find(q){
+  return loadG().then(function(P){
+    tok=tok||new P.AutocompleteSessionToken();
+    return P.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,includedRegionCodes:["be"],language:LANG,region:"be",sessionToken:tok,origin:{lat:51.22,lng:4.40}})})
+  .then(function(r){return r.suggestions.filter(function(x){return x.placePrediction}).map(function(x){
+    var p=x.placePrediction,main=p.mainText?p.mainText.text:p.text.text,sec=p.secondaryText?p.secondaryText.text:"",nr="",ty=p.types||[];
+    var place=ty.indexOf("establishment")>-1||ty.indexOf("point_of_interest")>-1||ty.indexOf("transit_station")>-1||ty.indexOf("train_station")>-1;
+    if(!place){var m=main.match(/^(.*?)\s+(\d{1,4}\s?[a-zA-Z]?)$/);if(m){main=m[1];nr=m[2].replace(/\s/g,"")}}
+    sec=sec.replace(/,?\s*(België|Belgique|Belgium)$/,"").replace(/^\d{4}\s*/,"");
+    return{name:main,city:sec,nr:nr,place:place,pred:p}})})}
+function pickPlace(k,c){
+  var pl=c.pred.toPlace(),i=$(k+"I");$(k+"L").hidden=true;$(k+"S").value=c.name;
+  i.className="info";i.textContent="Recherche du lieu…";
+  pl.fetchFields({fields:["displayName","formattedAddress","location"]}).then(function(){
+    cs[k]={place:1};var N=$(k+"N");N.value="";N.disabled=true;N.placeholder="—";
+    st[k]={s:pl.displayName||c.name,r:(pl.formattedAddress||"").replace(/,\s*(België|Belgique|Belgium)\s*$/,""),lat:pl.location.lat(),lon:pl.location.lng()};
+    i.className="info";i.textContent="✓ "+lbl(st[k]);update()
+  }).catch(function(){i.className="info err";i.textContent="Lieu introuvable. Réessayez."})}
+
+function setup(k){
+  var inp=$(k+"S"),ul=$(k+"L"),t;$(k+"N").dataset.ph=$(k+"N").placeholder;
+  function msg(s,e){var i=$(k+"I");i.textContent=s;i.className="info"+(e?" err":"")}
+  inp.addEventListener("input",function(){
+    var N=$(k+"N");if(N.disabled){N.disabled=false;N.placeholder=N.dataset.ph||""}cs[k]=null;st[k]=null;msg("");update();clearTimeout(t);
+    var q=inp.value.trim();if(q.length<3){ul.hidden=true;return}
+    t=setTimeout(function(){
+      find(q).then(function(list){
+        ul.innerHTML="";var seen={},n=0;
+        list.forEach(function(c){var key=c.name+"|"+c.city;if(seen[key]||n>=8)return;seen[key]=1;n++;
+          var li=document.createElement("li");li.tabIndex=0;li.innerHTML="";
+          li.appendChild(document.createTextNode(c.name+", "+c.city+", Belgique"));
+          var pick=function(){if(c.place){pickPlace(k,c);return}cs[k]=c;inp.value=c.name+", "+c.city;ul.hidden=true;
+            if(c.nr)$(k+"N").value=c.nr;var m=q.match(/(?:^|\s)(\d{1,3}[a-z]?)(?=\s|,|$)/i);if(m&&!$(k+"N").value)$(k+"N").value=m[1];
+            if($(k+"N").value.trim())go(k);else $(k+"N").focus()};
+          li.onclick=pick;li.onkeydown=function(e){if(e.key==="Enter")pick()};ul.appendChild(li)});
+        ul.hidden=!n;
+        if(!n)msg("Aucune rue trouvée. Vérifiez l’orthographe ou tapez aussi la commune.",1);
+      }).catch(function(){msg("La recherche ne fonctionne pas pour le moment. Réessayez plus tard ou appelez-nous.",1)});
+    },350);
+  });
+  $(k+"N").addEventListener("input",function(){if(!(st[k]&&st[k].p))st[k]=null;update();clearTimeout(tm[k]);tm[k]=setTimeout(function(){go(k)},700)});
+}
+setup("a");setup("b");
+document.addEventListener("click",function(e){if(!e.target.closest(".f")){$("aL").hidden=true;$("bL").hidden=true}});
+
+/* exact adres (huisnummer + postcode) bepalen */
+function go(k){
+  var c=cs[k],n=$(k+"N").value.trim();
+  if(!c||c.place||!n||(st[k]&&st[k].p))return;
+  var i=$(k+"I");
+  loadG().then(function(){return new google.maps.Geocoder().geocode({address:c.name+" "+n+", "+c.city+", België",componentRestrictions:{country:"BE"}})})
+  .then(function(res){
+    if(cs[k]!==c||$(k+"N").value.trim()!==n)return;
+    var r=res.results[0];if(!r)throw 0;
+    var zip="",sub="",loc="";
+    r.address_components.forEach(function(a){var t=a.types;
+      if(t.indexOf("postal_code")>-1)zip=a.long_name;
+      if(t.indexOf("sublocality")>-1||t.indexOf("sublocality_level_1")>-1)sub=a.long_name;
+      if(t.indexOf("locality")>-1)loc=a.long_name});
+    st[k]={s:c.name+" "+n,r:(zip+" "+(sub||loc||c.city)).trim(),lat:r.geometry.location.lat(),lon:r.geometry.location.lng()};
+    i.className="info";i.textContent="✓ "+lbl(st[k]);update();
+  }).catch(function(){if(cs[k]===c){i.className="info err";i.textContent="Adresse introuvable. Vérifiez le numéro."}});
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-ap]"),function(c){
+  c.onclick=function(){var a=AP[c.dataset.ap];st.b=a;cs.b={air:1};$("bS").value=a.s;$("bN").value="";$("bL").hidden=true;
+    var i=$("bI");i.className="info";i.textContent="✓ "+lbl(a);update()}});
+
+
+/* kaart, route, afstand en prijs */
+function getMap(){return Promise.reject(0)}
+function clearRoute(){mk.concat(pl).forEach(function(x){x.setMap(null)});mk=[];pl=[];void 0}
+function drawRoute(path,a,b){getMap().then(function(m){
+  clearRoute();void 0;
+  pl.push(new google.maps.Polyline({path:path,strokeColor:"#14213d",strokeWeight:7,map:m}));
+  pl.push(new google.maps.Polyline({path:path,strokeColor:"#ffc61a",strokeWeight:3,zIndex:2,map:m}));
+  [[a,"A"],[b,"B"]].forEach(function(p){mk.push(new google.maps.Marker({position:{lat:p[0].lat,lng:p[0].lon},map:m,
+    label:{text:p[1],color:"#14213d",fontWeight:"700"},icon:{path:google.maps.SymbolPath.CIRCLE,scale:13,fillColor:"#ffc61a",fillOpacity:1,strokeColor:"#14213d",strokeWeight:3}}))});
+  var bd=new google.maps.LatLngBounds();path.forEach(function(p){bd.extend(p)});m.fitBounds(bd,60)}).catch(function(){})}
+function viaG(a,b){
+  var o={lat:a.lat,lng:a.lon},d={lat:b.lat,lng:b.lon};
+  return loadG().then(function(){return google.maps.importLibrary("routes")}).then(function(R){
+    return Promise.resolve().then(function(){return R.Route.computeRoutes({origin:o,destination:d,travelMode:"DRIVING",fields:["distanceMeters","path"]})})
+    .then(function(r){var x=r.routes[0];return{km:x.distanceMeters/1000,path:x.path.map(function(p){return{lat:p.lat,lng:p.lng}})}})
+    .catch(function(){return new R.DirectionsService().route({origin:o,destination:d,travelMode:"DRIVING"}).then(function(r){
+      var x=r.routes[0];return{km:x.legs[0].distance.value/1000,path:x.overview_path.map(function(p){return{lat:p.lat(),lng:p.lng()}})}})})})}
+function osrm(a,b){
+  return fetch("https://router.project-osrm.org/route/v1/driving/"+a.lon+","+a.lat+";"+b.lon+","+b.lat+"?overview=full&geometries=geojson").then(json).then(function(j){
+    var x=j.routes[0];return{km:x.distance/1000,path:x.geometry.coordinates.map(function(c){return{lat:c[1],lng:c[0]}})}})}
+function getRoute(a,b){return viaG(a,b).catch(function(){return osrm(a,b)})}
+function tarief(){var v=$("tm").value;if(!v)return"A";var h=parseInt(v.split(":")[0],10);return(h>=22||h<6)?"B":"A"}
+function show(){
+  var V=$("pV"),D=$("pD");$("pK").className="pk";PRC={price:null,km:null,tarief:"",disc:false};
+  if(!st.a||!st.b){V.textContent="€ –";D.textContent="Indiquez les deux adresses pour voir le prix.";info="";return}
+  if(km===null){V.textContent="…";D.textContent="Calcul de la distance et du prix…";return}
+  if(km===false){V.textContent="€ –";D.textContent="Distance non calculée. N’hésitez pas à nous appeler.";info="";return}
+  var kk=Math.round(km*10)/10,k=kk.toFixed(1).replace(".",","),t=tarief(),base;
+  if(st.b.p){base=st.b.p;D.textContent=k+" km · Tarif "+st.b.t+" · prix fixe";info="Afstand: "+k+" km · Tarief "+st.b.t+" (vaste prijs)"}
+  else{var x=T[t];base=Math.round((x[0]+kk*x[1])*100)/100;D.textContent=k+" km · Tarif "+t+" · hors attente";info="Afstand: "+k+" km · Tarief "+t+" (exclusief wachttijd)"}
+  var dd=disc&&(DISC_AIRPORT||!st.b.p)?disc:null,fin=base;
+  if(dd){
+    fin=Math.round(base*(1-dd.v/100)*100)/100;var sv=Math.round((base-fin)*100)/100;
+    $("pK").innerHTML="<b>Félicitations !</b> Vous bénéficiez de "+dd.v+"% de réduction : −"+fmt(sv)+" (au lieu de "+fmt(base)+")";$("pK").className="pk on";
+    info+="\nKorting: "+dd.v+"% via code "+dd.code+" (−"+fmt(sv)+")\nPrijs voor korting: "+fmt(base);
+  }
+  PRC={price:fin,km:kk,tarief:(st.b.p?st.b.t:t),disc:!!dd};
+  V.textContent=(!dd&&st.b.p)?"€"+st.b.p:fmt(fin);
+}
+
+var FAR=30,ANT={lat:51.2194,lon:4.4025},far=false;
+function dkm(a,b){var r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lon-a.lon)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)*Math.sin(y/2);return 12742*Math.asin(Math.sqrt(h))}
+var farKm={};
+function setFar(f,k){
+  if(k)$("farKm").textContent=" ("+Math.round(k)+" km)";
+  if(f===far)return;far=f;$("far").hidden=!f;
+  $("emT").innerHTML=f?"E-mail <b>(obligatoire pour le paiement anticipé)</b>":"E-mail <span style=\"font-weight:400\">(facultatif)</span>";
+  Array.prototype.forEach.call(document.querySelectorAll("input[name=pay]"),function(r){r.closest("label").hidden=(r.value.indexOf("Online")===0)?!f:f});
+  document.querySelector(f?"input[name=pay][value^=Online]":"input[name=pay][value=Cash]").checked=true;
+}
+function checkFar(){
+  var a=st.a;
+  if(!a){setFar(false);return}
+  var key=a.lat.toFixed(4)+","+a.lon.toFixed(4);
+  if(farKm[key]!==undefined){setFar(farKm[key]>FAR,farKm[key]);return}
+  var sl=dkm(ANT,a);
+  setFar(sl>FAR,sl);
+  getRoute(ANT,a).then(function(r){farKm[key]=Math.max(r.km,sl);if(st.a===a)setFar(farKm[key]>FAR,farKm[key])}).catch(function(){})
+}
+function update(){
+  checkFar();var id=++tk;km=null;
+  if(!st.a||!st.b){clearRoute();show();return}
+  show();
+  getRoute(st.a,st.b).then(function(r){if(id!==tk)return;km=r.km;show();drawRoute(r.path,st.a,st.b)})
+  .catch(function(){if(id!==tk)return;km=false;show()});
+}
+$("tm").addEventListener("input",show);$("tm").addEventListener("change",show);
+
+$("doneTel").textContent=TEL;
+var SCRIPT_URL=window.VGT_SCRIPT_URL||"";var listOk=!SCRIPT_URL; /* <-- Apps Script web app-adres (optioneel): chauffeurslijst uit de Google Sheet */
+if(SCRIPT_URL){
+  fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"publicDrivers"})})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j.ok)return;listOk=true;DRIVERS={};j.drivers.forEach(function(d){DRIVERS[String(d.c).toLowerCase()]=d.n});if(typeof j.discount==="number"&&j.discount>=0&&j.discount<=100)DISCOUNT=j.discount;
+    applyCode(ccode);
+  }).catch(function(){});
+}
+applyCode(ccode);$("cc").addEventListener("input",function(){applyCode(this.value)});
+
+var d=new Date();$("dt").min=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+
+/* versturen */
+function who(){return($("nm").value.trim()?"\nNaam: "+$("nm").value.trim():"")+($("ph").value.trim()?"\nTel: "+$("ph").value.trim():"")}
+function textRide(nr,cust){
+  return "Reservatie "+(nr||"")+(cdrv?"\nChauffeur: "+cdrv.name+" ("+cdrv.code+")":(cust?"":"\nChauffeur: ŞOFÖR ATAMASI YAPILMALIDIR ("+(ccode?"ingevoerde code niet herkend: "+ccode:"anonieme aanvraag")+")"))+"\nOphaal: "+lbl(st.a)+"\nAfzet: "+lbl(st.b)+"\nDatum: "+$("dt").value+" om "+$("tm").value+
+  "\nPersonen: "+$("pp").value+who()+($("em").value.trim()?"\nE-mail: "+$("em").value.trim():"")+"\n"+info+"\nGeschatte prijs: "+$("pV").textContent+
+  "\nBetaling: "+document.querySelector("input[name=pay]:checked").value+(far?"\nLET OP: ophaaladres is meer dan "+FAR+" km van Antwerpen centrum. Betaling vooraf vereist: betaallink sturen.":"")+($("op").value?"\nOpmerking: "+$("op").value:"")}
+function auto(nr){
+  return "Beste "+$("nm").value.trim()+",\n\nBedankt voor uw reservatie bij VlaamsGoTaxi. Uw reservatienummer is "+nr+".\n\n"+text(nr,true)+
+  "\n\nWij bevestigen uw reservatie en de prijs telefonisch."+(far?" Omdat uw ophaaladres meer dan "+FAR+" km van Antwerpen centrum ligt, vragen wij betaling vooraf. U ontvangt van ons een betaallink.":"")+
+  "\nWijzigen of annuleren kan tot 2 uur voor vertrek, telefonisch op "+TEL+" of via "+new URL(CHANGE_URL,location.href).href+" (vermeld uw reservatienummer).\n\nVlaamsGoTaxi"}
+function text(nr,cust){
+  var c=$("cw").value,h="WIJZIGING/ANNULERING van reservatie "+$("cn").value.trim().toUpperCase()+"\nAanvraag: "+c+who()+($("em").value.trim()?"\nE-mail: "+$("em").value.trim():"")+($("op").value&&c==="Annuleren"?"\nOpmerking: "+$("op").value:"");
+  return c==="Annuleren"?h:h+"\n\nNIEUWE GEGEVENS:\n"+textRide(nr,cust)}
+function okRide(){
+  var m="";
+  if(!st.a)m="Adresse de départ : choisissez une rue ou un lieu dans la liste et, pour une rue, indiquez le numéro.";
+  else if(!st.b)m="Destination : choisissez une rue ou un lieu dans la liste et, pour une rue, indiquez le numéro.";
+  else if(!$("dt").value||!$("tm").value)m="Indiquez la date et l’heure.";
+  else if(far&&!$("em").value.trim())m="Pour le paiement anticipé, une adresse e-mail est obligatoire afin que nous puissions vous envoyer le lien de paiement.";
+  else if($("em").value.trim()&&!/^\S+@\S+\.\S+$/.test($("em").value.trim()))m="Vérifiez l’adresse e-mail.";
+  else if(km===null)m="Un instant, le prix est encore en cours de calcul.";
+  $("msg").style.color="";$("msg").textContent=m;return!m}
+function ok(){
+  var m="",c=$("cw").value==="Annuleren";$("msg").style.color="";
+  if(!$("cn").value.trim())m="Indiquez votre numéro de réservation.";
+  else if($("em").value.trim()&&!/^\S+@\S+\.\S+$/.test($("em").value.trim()))m="Vérifiez l’adresse e-mail.";
+  if(m){$("msg").textContent=m;return false}
+  if(c){$("msg").textContent="";return true}
+  return okRide()}
+$("cw").addEventListener("change",function(){var c=this.value==="Annuleren";$("chgRide").hidden=c;$("chgPay").hidden=c;$("chgWho").hidden=c});
+/*SEND_START*/
+var FKEY="VUL_HIER_UW_WEB3FORMS_SLEUTEL_IN"; /* reserve: enkel gebruikt als de Google Sheet niet bereikbaar is */
+function DET(e){return e&&e.name==="AbortError"?" (time-out)":e&&e.error==="pin"?" (de Apps Script-versie is niet bijgewerkt: maak een nieuwe versie van de implementatie)":e&&e.error==="unknown action"?" (oude Apps Script-versie)":e&&(e.error||e.message)?" ("+String(e.error||e.message).slice(0,160)+")":""}
+function api(b){
+  var AC=new AbortController(),t=setTimeout(function(){AC.abort()},25000);
+  return fetch(SCRIPT_URL,{method:"POST",signal:AC.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){clearTimeout(t);return r.json()})}
+$("sendMail").onclick=function(){
+  if(!ok())return;
+  var b=this,m=$("msg"),L=b.querySelector(".lbl"),c=$("cw").value,nr=$("cn").value.trim().toUpperCase();m.style.color="";m.textContent="";
+  b.disabled=true;L.textContent="Envoi en cours…";
+  var done=function(t,bad){m.style.color=bad?"#a3200f":"#0b6b2e";m.textContent=t;L.textContent="Envoyé ✓"};
+  var reset=function(t){b.disabled=false;L.textContent="Envoyer la demande";m.style.color="";m.textContent=t};
+  var fail=function(e){reset("Échec de l’envoi"+DET(e)+". Réessayez ou appelez-nous au "+TEL+".")};
+  var fb=function(e0){
+    if(FKEY.indexOf("VUL_HIER")===0){fail(SCRIPT_URL&&e0?e0:{message:"verzending niet ingesteld: vul SCRIPT_URL in"});return}
+    var AC=new AbortController();setTimeout(function(){AC.abort()},20000);
+    fetch("https://api.web3forms.com/submit",{signal:AC.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:FKEY,subject:"WIJZIGING/ANNULERING "+nr+" - "+c+" - "+$("nm").value,from_name:"Website reservatie",name:$("nm").value,phone:$("ph").value,email:$("em").value.trim()||undefined,message:text(nr)})})
+    .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=="true")throw j;done("✓ Merci ! Votre demande a été envoyée. Nous vous contactons au plus vite.")}).catch(fail)};
+  if(!SCRIPT_URL){fb();return}
+  api({action:"change",d:{nr:nr,actie:c,taal:LANG,tekst:c==="Annuleren"?"":textRide(nr,true)}})
+  .then(function(j){
+    if(!j.ok){if(j.error==="notfound"){reset("Aucune réservation trouvée avec ce numéro. Vérifiez le numéro dans votre e-mail de confirmation.");return}if(j.error==="locked"){reset("Trop de tentatives. Réessayez plus tard.");return}throw j}
+    if(j.already){done("Cette réservation est déjà annulée.");return}
+    if(c==="Annuleren")done(j.late?"Votre annulation est enregistrée, mais il reste moins de 2 heures avant le départ. Appelez-nous au plus vite au "+TEL+".":"✓ Votre réservation est annulée.",j.late);
+    else done("✓ Votre demande de modification a été envoyée. Nous confirmons les nouvelles informations et le prix par téléphone.")})
+  .catch(function(e){if(e&&e.error==="invalid"){reset("Vérifiez votre numéro de réservation.");return}fb(e)});
+};
+/*SEND_END*/
+
+$("loc").onclick=function(){
+  var i=$("aI");i.className="info";
+  if(!navigator.geolocation){i.className="info err";i.textContent="Votre appareil ne transmet pas de position. Tapez l’adresse.";return}
+  i.textContent="Localisation en cours…";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var la=pos.coords.latitude,lo=pos.coords.longitude;
+    loadG().then(function(){return new google.maps.Geocoder().geocode({location:{lat:la,lng:lo},language:LANG})}).then(function(res){
+      var r=res.results.filter(function(x){return x.types.indexOf("street_address")>-1||x.types.indexOf("premise")>-1})[0]||res.results.filter(function(x){return x.types.indexOf("route")>-1})[0]||res.results[0];
+      var route="",nr="",zip="",sub="",loc2="";
+      r.address_components.forEach(function(a){var t=a.types;
+        if(t.indexOf("route")>-1)route=a.long_name;if(t.indexOf("street_number")>-1)nr=a.long_name;if(t.indexOf("postal_code")>-1)zip=a.long_name;
+        if(t.indexOf("sublocality")>-1||t.indexOf("sublocality_level_1")>-1)sub=a.long_name;if(t.indexOf("locality")>-1)loc2=a.long_name});
+      var city=sub||loc2;if(!route)throw 0;
+      var N=$("aN");N.disabled=false;N.placeholder=N.dataset.ph||"";
+      cs.a={name:route,city:city,lat:la,lon:lo};$("aS").value=route+", "+city;$("aL").hidden=true;
+      if(nr){N.value=nr;st.a={s:route+" "+nr,r:(zip+" "+city).trim(),lat:la,lon:lo};i.textContent="✓ "+lbl(st.a)+" (votre position)";update()}
+      else{N.value="";st.a=null;update();i.textContent="Position trouvée. Indiquez encore le numéro.";N.focus()}
+    }).catch(function(){i.className="info err";i.textContent="Adresse introuvable. Tapez l’adresse."})
+  },function(e){i.className="info err";i.textContent=e&&e.code===1?"Localisation refusée. Autorisez la localisation dans votre navigateur ou tapez l’adresse.":"Votre position n’a pas pu être déterminée. Tapez l’adresse."},{enableHighAccuracy:true,timeout:12000});
+};
+
+/* hoogte automatisch aanpassen (werkt als het kader van de pagina dit toelaat) */
+(function(){
+  function send(){
+    var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+    try{if(window.frameElement){window.frameElement.style.height=h+"px";window.frameElement.style.width="100%"}}catch(e){}
+    try{parent.postMessage({type:"vgt-height",height:h},"*")}catch(e){}}
+  window.addEventListener("load",send);
+  if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);
+})();
+})();
+</script>
+</main>
+<footer><div class="in">
+<span>© 2026 VlaamsGoTaxi · Flandre, Belgique · <a href="tel:+32470248686" style="color:inherit;text-decoration:none">+32 470 24 86 86</a> · <a href="mailto:info@vlaamsgotaxi.be" style="color:inherit;text-decoration:none">info@vlaamsgotaxi.be</a></span>
+<nav class="fnav" aria-label="Footer"><a href="index.html">Accueil</a><a href="bestel-rit-online.html">Réserver en ligne</a><a href="rezervatie-wijzigen.html">Modifier une réservation</a></nav>
+<nav class="fnav flang" aria-label="Langue"><a href="../rezervatie-wijzigen.html" lang="nl">Nederlands</a><a href="rezervatie-wijzigen.html" lang="fr" aria-current="true">Français</a><a href="../en/rezervatie-wijzigen.html" lang="en">English</a></nav>
+</div></footer>
+<script>(function(){var b=document.getElementById("burger"),n=document.getElementById("nav");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});n.addEventListener("click",function(e){if(e.target.tagName==="A"){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script>
+<div class="cdial" id="cdial">
+<div class="cd-items" id="cdItems" role="menu" aria-label="Contact">
+<a class="cd-bestel" role="menuitem" href="bestel-rit-online.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 0 1 9.4 10h5.2a2 2 0 0 1 1.9 1.5L18 17M9 10l.8-3h4.4l.8 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>Réserver en ligne</a>
+<a class="cd-tel" role="menuitem" href="tel:+32470248686" aria-label="Appeler le +32 470 24 86 86"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="cd-wa" role="menuitem" href="https://wa.me/32470248686?text=Bonjour%20VlaamsGoTaxi%2C%20je%20voudrais%20modifier%20ou%20annuler%20ma%20r%C3%A9servation.%0A%0ANum%C3%A9ro%20de%20r%C3%A9servation%C2%A0%3A%0ANom%C2%A0%3A%0AModifier%20ou%20annuler%C2%A0%3A%0AQue%20voulez-vous%20modifier%20%28date%2C%20heure%2C%20adresse%2C%20...%29%C2%A0%3A%0A%0AMerci%20d%E2%80%99avance%C2%A0%21" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+</div>
+<button class="cd-btn" id="cdBtn" type="button" aria-expanded="false" aria-controls="cdItems" aria-label="Contact"><svg class="cd-i1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="3"/></svg><svg class="cd-i2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script>(function(){var d=document.getElementById("cdial"),b=document.getElementById("cdBtn");
+function set(o){d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}
+b.addEventListener("click",function(e){e.stopPropagation();set(!d.classList.contains("open"))});
+document.addEventListener("click",function(e){if(!d.contains(e.target))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})});})();</script>
+</body>
+</html>

@@ -8,6 +8,9 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vlaamsgotaxi.be/bestel-rit-online">
 <link rel="alternate" hreflang="nl-be" href="https://vlaamsgotaxi.be/bestel-rit-online">
+<link rel="alternate" hreflang="fr-be" href="https://vlaamsgotaxi.be/fr/bestel-rit-online">
+<link rel="alternate" hreflang="en" href="https://vlaamsgotaxi.be/en/bestel-rit-online">
+<link rel="alternate" hreflang="x-default" href="https://vlaamsgotaxi.be/bestel-rit-online">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_BE"><meta property="og:site_name" content="VlaamsGoTaxi">
 <meta property="og:title" content="Taxi bestellen Vlaanderen &amp; Antwerpen | Bestel rit online | VlaamsGoTaxi"><meta property="og:description" content="Bestel uw taxi in Vlaanderen online: vul ophaaladres en bestemming in en zie meteen de prijs. Ook vaste prijzen naar Zaventem, Charleroi en Schiphol."><meta property="og:url" content="https://vlaamsgotaxi.be/bestel-rit-online"><meta property="og:image" content="https://vlaamsgotaxi.be/images/taxi.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,6 +58,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#0
 #nav a:hover{color:var(--on-ink)}
 #nav a.on{color:var(--on-ink);border-bottom-color:var(--taxi)}
 .hdr-cta{display:flex;gap:10px;align-items:center}
+.lang{display:flex;gap:2px;font:700 .78rem/1 var(--body);letter-spacing:.03em}
+.lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 7px;color:var(--on-ink-muted);text-decoration:none;transition:color .15s}
+.lang a:hover{color:var(--on-ink)}
+.lang a[aria-current]{color:var(--on-ink);box-shadow:inset 0 -2px 0 var(--taxi)}
+footer .flang a[aria-current]{color:var(--fg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 .95rem/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .btn svg{flex:none}
@@ -80,7 +88,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#0
   #nav a:last-child{border-bottom:0}
   #nav a.on{color:var(--taxi);border-bottom-color:rgba(255,255,255,.08)}
 }
-@media(max-width:560px){.hdr-cta .btn-taxi,.hdr-cta .btn-wa span{display:none}.hdr-cta .btn-wa{padding:0 11px}.logo{font-size:1.1rem}}
+@media(max-width:560px){.lang a[aria-current]{display:none}.hdr-cta .btn-taxi,.hdr-cta .btn-wa span{display:none}.hdr-cta .btn-wa{padding:0 11px}.logo{font-size:1.1rem}}
 
 footer{padding-block:34px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;background:var(--bg)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
@@ -135,6 +143,7 @@ background-image:linear-gradient(180deg,rgba(13,23,38,.80) 0%,rgba(13,23,38,.92)
 <a class="logo" href="index.html" aria-label="VlaamsGoTaxi, naar de homepage"><svg class="mark" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="vgoR"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#vgoR)"><rect width="64" height="64" fill="#fdc718"/><rect y="52" width="64" height="12" fill="#0d1726"/><rect x="0" y="52" width="4" height="4" fill="#fdc718"/><rect x="8" y="52" width="4" height="4" fill="#fdc718"/><rect x="16" y="52" width="4" height="4" fill="#fdc718"/><rect x="24" y="52" width="4" height="4" fill="#fdc718"/><rect x="32" y="52" width="4" height="4" fill="#fdc718"/><rect x="40" y="52" width="4" height="4" fill="#fdc718"/><rect x="48" y="52" width="4" height="4" fill="#fdc718"/><rect x="56" y="52" width="4" height="4" fill="#fdc718"/><rect x="64" y="52" width="4" height="4" fill="#fdc718"/><rect x="4" y="56" width="4" height="4" fill="#fdc718"/><rect x="12" y="56" width="4" height="4" fill="#fdc718"/><rect x="20" y="56" width="4" height="4" fill="#fdc718"/><rect x="28" y="56" width="4" height="4" fill="#fdc718"/><rect x="36" y="56" width="4" height="4" fill="#fdc718"/><rect x="44" y="56" width="4" height="4" fill="#fdc718"/><rect x="52" y="56" width="4" height="4" fill="#fdc718"/><rect x="60" y="56" width="4" height="4" fill="#fdc718"/><rect x="0" y="60" width="4" height="4" fill="#fdc718"/><rect x="8" y="60" width="4" height="4" fill="#fdc718"/><rect x="16" y="60" width="4" height="4" fill="#fdc718"/><rect x="24" y="60" width="4" height="4" fill="#fdc718"/><rect x="32" y="60" width="4" height="4" fill="#fdc718"/><rect x="40" y="60" width="4" height="4" fill="#fdc718"/><rect x="48" y="60" width="4" height="4" fill="#fdc718"/><rect x="56" y="60" width="4" height="4" fill="#fdc718"/><rect x="64" y="60" width="4" height="4" fill="#fdc718"/></g><g fill="#0d1726" transform="translate(5.05,39)"><path d="M6.10 0.0H12.84L18.75 -18.18H13.23L11.21 -11.13C10.60 -9.00 10.04 -6.89 9.49 -4.77C8.92 -6.89 8.33 -9.00 7.70 -11.13L5.59 -18.18H0.0Z"/><path d="M27.17 0.29C32.21 0.29 35.57 -2.79 35.57 -7.53V-10.15H27.32V-6.53H30.61C30.56 -5.06 29.41 -4.10 27.35 -4.10C24.73 -4.10 23.36 -5.84 23.36 -9.08C23.36 -12.31 24.70 -14.08 27.28 -14.08C29.02 -14.08 30.00 -13.26 30.26 -11.91H35.43C35.10 -15.86 31.50 -18.48 27.07 -18.48C22.10 -18.48 18.23 -15.16 18.23 -9.08C18.23 -3.33 21.75 0.29 27.17 0.29Z"/><path d="M44.58 0.29C49.52 0.29 53.41 -3.01 53.41 -9.08C53.41 -15.16 49.52 -18.48 44.58 -18.48C39.61 -18.48 35.74 -15.16 35.74 -9.08C35.74 -3.05 39.61 0.29 44.58 0.29ZM44.58 -4.10C42.20 -4.10 40.87 -5.94 40.87 -9.08C40.87 -12.23 42.20 -14.08 44.58 -14.08C46.97 -14.08 48.29 -12.23 48.29 -9.08C48.29 -5.94 46.97 -4.10 44.58 -4.10Z"/></g></svg><span>Vlaams<b>Go</b>Taxi</span></a>
 <nav id="nav" aria-label="Hoofdmenu"><a href="index.html">Home</a><a href="bestel-rit-online.html" class="on" aria-current="page">Bestel rit online</a><a href="rezervatie-wijzigen.html">Reservatie wijzigen</a><a href="index.html#contact">Contact</a></nav>
 <div class="hdr-cta">
+<nav class="lang" aria-label="Taal"><a href="bestel-rit-online.html" lang="nl" hreflang="nl" aria-current="true">NL</a><a href="fr/bestel-rit-online.html" lang="fr" hreflang="fr">FR</a><a href="en/bestel-rit-online.html" lang="en" hreflang="en">EN</a></nav>
 <a class="btn btn-wa btn-sm" href="https://wa.me/32470248686" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z"/></svg><span>WhatsApp</span></a>
 
 </div>
@@ -841,6 +850,7 @@ font-family:'Figtree',system-ui,sans-serif;font-size:18px;color:var(--ink);line-
 <script src="config.js"></script>
 <script>
 (function(){
+var LANG="nl"; /* taal van deze pagina (fr/en-kopieën: _i18n/build.py) */
 var AP=[{s:"Luchthaven Zaventem",r:"1930 Zaventem",lat:50.9010,lon:4.4844,p:110,t:"D"},
 {s:"Luchthaven Charleroi",r:"6041 Gosselies",lat:50.4592,lon:4.4538,p:220,t:"E"},
 {s:"Luchthaven Schiphol",r:"1118 Schiphol (NL)",lat:52.3105,lon:4.7683,p:340,t:"F"}];
@@ -904,25 +914,25 @@ function loadG(){
   G=new Promise(function(res,rej){
     window.__txg=function(){google.maps.importLibrary("places").then(res,rej)};
     var s=document.createElement("script");
-    s.src="https://maps.googleapis.com/maps/api/js?key="+GKEY+"&loading=async&callback=__txg&v=weekly&language=nl&region=BE";
+    s.src="https://maps.googleapis.com/maps/api/js?key="+GKEY+"&loading=async&callback=__txg&v=weekly&language="+LANG+"&region=BE";
     s.onerror=rej;document.head.appendChild(s)});
   return G}
 function find(q){
   return loadG().then(function(P){
     tok=tok||new P.AutocompleteSessionToken();
-    return P.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,includedRegionCodes:["be","nl"],language:"nl",region:"be",sessionToken:tok,origin:{lat:51.22,lng:4.40}})})
+    return P.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,includedRegionCodes:["be","nl"],language:LANG,region:"be",sessionToken:tok,origin:{lat:51.22,lng:4.40}})})
   .then(function(r){return r.suggestions.filter(function(x){return x.placePrediction}).map(function(x){
     var p=x.placePrediction,main=p.mainText?p.mainText.text:p.text.text,sec=p.secondaryText?p.secondaryText.text:"",nr="",ty=p.types||[];
     var place=ty.indexOf("establishment")>-1||ty.indexOf("point_of_interest")>-1||ty.indexOf("transit_station")>-1||ty.indexOf("train_station")>-1;
     if(!place){var m=main.match(/^(.*?)\s+(\d{1,4}\s?[a-zA-Z]?)$/);if(m){main=m[1];nr=m[2].replace(/\s/g,"")}}
-    var nl=/(Nederland|Netherlands)$/.test(sec);sec=sec.replace(/,?\s*(België|Belgium|Nederland|Netherlands)$/,"").replace(/^\d{4}(\s?[A-Z]{2})?\s*/,"");
+    var nl=/(Nederland|Netherlands|Pays-Bas)$/.test(sec);sec=sec.replace(/,?\s*(België|Belgium|Belgique|Nederland|Netherlands|Pays-Bas)$/,"").replace(/^\d{4}(\s?[A-Z]{2})?\s*/,"");
     return{name:main,city:sec,nr:nr,place:place,pred:p,cc:nl?"NL":"BE"}})})}
 function pickPlace(k,c){
   var pl=c.pred.toPlace(),i=$(k+"I");$(k+"L").hidden=true;$(k+"S").value=c.name;
   i.className="info";i.textContent="Plaats wordt opgehaald…";
   pl.fetchFields({fields:["displayName","formattedAddress","location"]}).then(function(){
     cs[k]={place:1};var N=$(k+"N");N.value="";N.disabled=true;N.placeholder="—";
-    st[k]={s:pl.displayName||c.name,r:(pl.formattedAddress||"").replace(/,\s*(België|Belgium|Nederland|Netherlands)\s*$/,""),lat:pl.location.lat(),lon:pl.location.lng()};
+    st[k]={s:pl.displayName||c.name,r:(pl.formattedAddress||"").replace(/,\s*(België|Belgium|Belgique|Nederland|Netherlands|Pays-Bas)\s*$/,""),lat:pl.location.lat(),lon:pl.location.lng()};
     i.className="info";i.textContent="";$(k+"S").value=lbl(st[k]);okBox(k,1);update()
   }).catch(function(){i.className="info err";i.textContent="Plaats niet gevonden. Probeer opnieuw."})}
 
@@ -1075,7 +1085,7 @@ function calLinks(nr){
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   /* telefoonagenda (iPhone/Samsung/Outlook): echt .ics-bestand via Apps Script (text/calendar), anders data-link */
   if(SCRIPT_URL){
-    $("dCal").href=SCRIPT_URL+"?a=ics&nr="+encodeURIComponent(nr)+"&s="+f(st0)+"&e="+f(en)+"&van="+encodeURIComponent(from)+"&naar="+encodeURIComponent(to)+"&p="+encodeURIComponent($("pV").textContent);
+    $("dCal").href=SCRIPT_URL+"?a=ics&nr="+encodeURIComponent(nr)+"&s="+f(st0)+"&e="+f(en)+"&van="+encodeURIComponent(from)+"&naar="+encodeURIComponent(to)+"&p="+encodeURIComponent($("pV").textContent)+"&taal="+LANG;
     $("dCal").removeAttribute("download")}
   else{$("dCal").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);$("dCal").setAttribute("download","vlaamsgotaxi-"+nr+".ics")}
   $("dGcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+f(st0)+"/"+f(en)+"&ctz=Europe/Brussels&location="+encodeURIComponent(from)+"&details="+encodeURIComponent(desc.replace(/\\n/g,"\n"));
@@ -1287,7 +1297,7 @@ function api(b){
 function payload(){
   return {datum:$("dt").value,uur:$("tm").value,ophaal:lbl(st.a),afzet:lbl(st.b),km:PRC.km,tarief:PRC.tarief,prijs:PRC.price,korting:PRC.disc?DISCOUNT:0,
     betaling:document.querySelector("input[name=pay]:checked").value,vooraf:far,naam:$("nm").value.trim(),telefoon:$("ph").value.trim(),email:$("em").value.trim(),
-    personen:$("pp").value,opmerking:$("op").value.trim(),code:ccode,website:$("hp").value,melding:melV()}}
+    personen:$("pp").value,opmerking:$("op").value.trim(),code:ccode,website:$("hp").value,melding:melV(),taal:LANG}}
 $("sendMail").onclick=function(){
   if(!ok())return;
   var b=this,m=$("msg"),L=b.querySelector(".lbl");m.style.color="";m.textContent="";
@@ -1324,7 +1334,7 @@ $("loc").onclick=function(){
   i.textContent="Uw locatie wordt bepaald…";
   navigator.geolocation.getCurrentPosition(function(pos){
     var la=pos.coords.latitude,lo=pos.coords.longitude;
-    loadG().then(function(){return new google.maps.Geocoder().geocode({location:{lat:la,lng:lo},language:"nl"})}).then(function(res){
+    loadG().then(function(){return new google.maps.Geocoder().geocode({location:{lat:la,lng:lo},language:LANG})}).then(function(res){
       var r=res.results.filter(function(x){return x.types.indexOf("street_address")>-1||x.types.indexOf("premise")>-1})[0]||res.results.filter(function(x){return x.types.indexOf("route")>-1})[0]||res.results[0];
       var route="",nr="",zip="",sub="",loc2="";
       r.address_components.forEach(function(a){var t=a.types;
@@ -1353,8 +1363,9 @@ $("loc").onclick=function(){
 
 </main>
 <footer><div class="in">
-<span>© 2026 VlaamsGoTaxi · Vlaanderen, België · <a href="tel:+32470248686" style="color:inherit;text-decoration:none">+32 470 24 86 86</a></span>
+<span>© 2026 VlaamsGoTaxi · Vlaanderen, België · <a href="tel:+32470248686" style="color:inherit;text-decoration:none">+32 470 24 86 86</a> · <a href="mailto:info@vlaamsgotaxi.be" style="color:inherit;text-decoration:none">info@vlaamsgotaxi.be</a></span>
 <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="bestel-rit-online.html">Bestel rit online</a><a href="rezervatie-wijzigen.html">Reservatie wijzigen</a></nav>
+<nav class="fnav flang" aria-label="Taal"><a href="bestel-rit-online.html" lang="nl" aria-current="true">Nederlands</a><a href="fr/bestel-rit-online.html" lang="fr">Français</a><a href="en/bestel-rit-online.html" lang="en">English</a></nav>
 </div></footer>
 <script>(function(){var b=document.getElementById("burger"),n=document.getElementById("nav");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});n.addEventListener("click",function(e){if(e.target.tagName==="A"){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script>
 <div class="cdial" id="cdial">

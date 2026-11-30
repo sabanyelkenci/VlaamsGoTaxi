@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a taxi Flanders &amp; Antwerp | Book online | VlaamsGoTaxi</title>
+<meta name="description" content="Book your taxi in Flanders online: enter pickup address and destination and see the price right away. Fixed prices to Zaventem, Charleroi and Schiphol too.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vlaamsgotaxi.be/en/bestel-rit-online">
+<link rel="alternate" hreflang="nl-be" href="https://vlaamsgotaxi.be/bestel-rit-online">
+<link rel="alternate" hreflang="fr-be" href="https://vlaamsgotaxi.be/fr/bestel-rit-online">
+<link rel="alternate" hreflang="en" href="https://vlaamsgotaxi.be/en/bestel-rit-online">
+<link rel="alternate" hreflang="x-default" href="https://vlaamsgotaxi.be/bestel-rit-online">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="VlaamsGoTaxi">
+<meta property="og:title" content="Book a taxi Flanders &amp; Antwerp | Book online | VlaamsGoTaxi"><meta property="og:description" content="Book your taxi in Flanders online: enter pickup address and destination and see the price right away. Fixed prices to Zaventem, Charleroi and Schiphol too."><meta property="og:url" content="https://vlaamsgotaxi.be/en/bestel-rit-online"><meta property="og:image" content="https://vlaamsgotaxi.be/images/taxi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1726">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== VlaamsGoTaxi huisstijl (gedeeld: header, footer, knoppen, WhatsApp) ===== */
+:root{
+  --bg:#ffffff;--surface:#f3f5f4;--card:#ffffff;--fg:#14201b;--muted:#56635d;--line:#dde3e0;
+  --brand:#1f7a5a;--brand-soft:#e3f1ea;
+  --ink:#0d1726;--ink-2:#16233a;--on-ink:#f4f6f8;--on-ink-muted:#b5bfcc;
+  --taxi:#fdc718;--on-taxi:#0d1726;
+  --display:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--surface:#141e1a;--card:#18241f;--fg:#e8efec;--muted:#a2b1aa;--line:#26352f;--brand:#4cb28f;--brand-soft:#1b2e27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--surface:#141e1a;--card:#18241f;--fg:#e8efec;--muted:#a2b1aa;--line:#26352f;--brand:#4cb28f;--brand-soft:#1b2e27;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.in{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--taxi);outline-offset:3px}
+
+body::before{content:"";position:fixed;top:0;right:0;left:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:41}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#0d1726;color:var(--on-ink);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:26px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.25rem/1 var(--display);letter-spacing:-.02em;margin-right:auto;white-space:nowrap;color:var(--on-ink)}
+.logo-img{height:40px;width:auto;display:block}
+.logo .mark{width:38px;height:38px;flex:none;display:block}
+.logo .wm{display:flex;align-items:center;gap:10px}
+.logo b{color:var(--taxi);font-weight:800}
+#nav{display:flex;gap:24px}
+#nav a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--on-ink-muted);transition:color .15s;padding:6px 0;border-bottom:2px solid transparent}
+#nav a:hover{color:var(--on-ink)}
+#nav a.on{color:var(--on-ink);border-bottom-color:var(--taxi)}
+.hdr-cta{display:flex;gap:10px;align-items:center}
+.lang{display:flex;gap:2px;font:700 .78rem/1 var(--body);letter-spacing:.03em}
+.lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 7px;color:var(--on-ink-muted);text-decoration:none;transition:color .15s}
+.lang a:hover{color:var(--on-ink)}
+.lang a[aria-current]{color:var(--on-ink);box-shadow:inset 0 -2px 0 var(--taxi)}
+footer .flang a[aria-current]{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 .95rem/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{flex:none}
+.btn-taxi{background:var(--taxi);color:var(--on-taxi);box-shadow:0 6px 20px -8px rgba(253,199,24,.7)}
+.btn-taxi:hover{box-shadow:0 10px 26px -8px rgba(253,199,24,.85)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--on-ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.15)}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 6px 18px -8px rgba(37,211,102,.7)}
+.btn-wa:hover{background:#1ebe5b}
+.btn-sm{min-height:40px;padding:0 16px;font-size:.88rem}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:0;position:relative;color:var(--on-ink)}
+.burger span{position:absolute;left:11px;right:11px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded=true] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+@media(max-width:900px){
+  .bar{gap:10px}
+  .burger{display:block}
+  #nav{display:none;order:3;width:100%;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.1);padding-bottom:6px}
+  #nav.open{display:flex}
+  #nav a{font-size:1.05rem;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--on-ink)}
+  #nav a:last-child{border-bottom:0}
+  #nav a.on{color:var(--taxi);border-bottom-color:rgba(255,255,255,.08)}
+}
+@media(max-width:560px){.lang a[aria-current]{display:none}.hdr-cta .btn-taxi,.hdr-cta .btn-wa span{display:none}.hdr-cta .btn-wa{padding:0 11px}.logo{font-size:1.1rem}}
+
+footer{padding-block:34px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;background:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer .fnav{display:flex;gap:20px;flex-wrap:wrap}
+footer .fnav a{color:var(--muted);text-decoration:none;font-weight:500}
+footer .fnav a:hover{color:var(--fg)}
+
+.wa-fab{display:none!important;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s;animation:wa-in .6s cubic-bezier(.2,1.4,.4,1) .8s backwards}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:32px;height:32px}
+.wa-fab::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;border:2px solid #25d366;animation:wa-ring 2.4s ease-out infinite;pointer-events:none}
+.wa-tip{position:absolute;right:70px;background:#fff;color:#1c2b25;padding:6px 12px;border-radius:999px;font:600 .85rem var(--body);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;transform:translateX(8px);transition:.2s;pointer-events:none}
+.wa-fab:hover .wa-tip{opacity:1;transform:none}
+@keyframes wa-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes wa-in{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== Mobiel contactmenu (alleen telefoon) ===== */
+.cdial{display:none}
+@media(max-width:700px){
+  .hdr-cta .btn-wa{display:none}
+  .wa-fab{display:none!important}
+  .cdial{display:flex;flex-direction:column;align-items:flex-end;gap:12px;position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .cdial::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:rgba(13,23,38,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+  .cdial.open::before{opacity:1}
+  .cdial{pointer-events:none}
+  body.vgdone .cdial{display:none!important}
+  .cdial .cd-btn,.cdial.open .cd-items{pointer-events:auto}
+  .cd-btn{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:#0d1726;color:#fdc718;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px -6px rgba(13,23,38,.55);transition:transform .2s;-webkit-tap-highlight-color:transparent}
+  .cd-btn:active{transform:scale(.94)}
+  .cd-btn svg{grid-area:1/1;transition:transform .25s,opacity .2s}
+  .cd-i2{opacity:0;transform:rotate(-90deg)}
+  .cdial.open .cd-i1{opacity:0;transform:rotate(90deg)}
+  .cdial.open .cd-i2{opacity:1;transform:none}
+  .cd-items{display:flex;flex-direction:column;align-items:flex-end;gap:12px;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .cdial.open .cd-items{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s,visibility 0s}
+  .cd-bestel{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#fdc718;color:#0d1726;font:700 .95rem/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(13,23,38,.5)}
+  .cd-tel{width:52px;height:52px;margin-right:2px;border-radius:50%;background:#fff;color:#0d1726;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+  .cd-wa{width:52px;height:52px;margin-right:2px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+  .cd-wa svg{width:30px;height:30px}
+}
+/* ===== Reservatiepagina's: fotoband + huisstijl (alleen uiterlijk, geen functies gewijzigd) ===== */
+main{display:block}
+.pg{position:relative;isolation:isolate;background:#eef2f1;color:#0d1726;color-scheme:light;min-height:calc(100vh - 170px)}
+.pg::before{content:"";position:absolute;left:0;right:0;top:0;height:min(340px,46vh);z-index:-1;background:linear-gradient(180deg,rgba(13,23,38,.80) 0%,rgba(13,23,38,.92) 100%),url('../images/band.jpg') center/cover no-repeat;
+background-image:linear-gradient(180deg,rgba(13,23,38,.80) 0%,rgba(13,23,38,.92) 100%),image-set(url('../images/band.webp') type('image/webp'),url('../images/band.jpg') type('image/jpeg'))}
+.pg::after{content:"";position:absolute;left:0;right:0;top:min(340px,46vh);height:10px;z-index:-1;background:conic-gradient(#0d1726 25%,#fdc718 0 50%,#0d1726 0 75%,#fdc718 0) 0 0/10px 10px}
+@media(max-width:940px){.pg::before{height:240px}.pg::after{top:240px}}
+</style>
+</head>
+<body>
+<header><div class="in bar">
+<a class="logo" href="index.html" aria-label="VlaamsGoTaxi, to the homepage"><svg class="mark" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="vgoR"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#vgoR)"><rect width="64" height="64" fill="#fdc718"/><rect y="52" width="64" height="12" fill="#0d1726"/><rect x="0" y="52" width="4" height="4" fill="#fdc718"/><rect x="8" y="52" width="4" height="4" fill="#fdc718"/><rect x="16" y="52" width="4" height="4" fill="#fdc718"/><rect x="24" y="52" width="4" height="4" fill="#fdc718"/><rect x="32" y="52" width="4" height="4" fill="#fdc718"/><rect x="40" y="52" width="4" height="4" fill="#fdc718"/><rect x="48" y="52" width="4" height="4" fill="#fdc718"/><rect x="56" y="52" width="4" height="4" fill="#fdc718"/><rect x="64" y="52" width="4" height="4" fill="#fdc718"/><rect x="4" y="56" width="4" height="4" fill="#fdc718"/><rect x="12" y="56" width="4" height="4" fill="#fdc718"/><rect x="20" y="56" width="4" height="4" fill="#fdc718"/><rect x="28" y="56" width="4" height="4" fill="#fdc718"/><rect x="36" y="56" width="4" height="4" fill="#fdc718"/><rect x="44" y="56" width="4" height="4" fill="#fdc718"/><rect x="52" y="56" width="4" height="4" fill="#fdc718"/><rect x="60" y="56" width="4" height="4" fill="#fdc718"/><rect x="0" y="60" width="4" height="4" fill="#fdc718"/><rect x="8" y="60" width="4" height="4" fill="#fdc718"/><rect x="16" y="60" width="4" height="4" fill="#fdc718"/><rect x="24" y="60" width="4" height="4" fill="#fdc718"/><rect x="32" y="60" width="4" height="4" fill="#fdc718"/><rect x="40" y="60" width="4" height="4" fill="#fdc718"/><rect x="48" y="60" width="4" height="4" fill="#fdc718"/><rect x="56" y="60" width="4" height="4" fill="#fdc718"/><rect x="64" y="60" width="4" height="4" fill="#fdc718"/></g><g fill="#0d1726" transform="translate(5.05,39)"><path d="M6.10 0.0H12.84L18.75 -18.18H13.23L11.21 -11.13C10.60 -9.00 10.04 -6.89 9.49 -4.77C8.92 -6.89 8.33 -9.00 7.70 -11.13L5.59 -18.18H0.0Z"/><path d="M27.17 0.29C32.21 0.29 35.57 -2.79 35.57 -7.53V-10.15H27.32V-6.53H30.61C30.56 -5.06 29.41 -4.10 27.35 -4.10C24.73 -4.10 23.36 -5.84 23.36 -9.08C23.36 -12.31 24.70 -14.08 27.28 -14.08C29.02 -14.08 30.00 -13.26 30.26 -11.91H35.43C35.10 -15.86 31.50 -18.48 27.07 -18.48C22.10 -18.48 18.23 -15.16 18.23 -9.08C18.23 -3.33 21.75 0.29 27.17 0.29Z"/><path d="M44.58 0.29C49.52 0.29 53.41 -3.01 53.41 -9.08C53.41 -15.16 49.52 -18.48 44.58 -18.48C39.61 -18.48 35.74 -15.16 35.74 -9.08C35.74 -3.05 39.61 0.29 44.58 0.29ZM44.58 -4.10C42.20 -4.10 40.87 -5.94 40.87 -9.08C40.87 -12.23 42.20 -14.08 44.58 -14.08C46.97 -14.08 48.29 -12.23 48.29 -9.08C48.29 -5.94 46.97 -4.10 44.58 -4.10Z"/></g></svg><span>Vlaams<b>Go</b>Taxi</span></a>
+<nav id="nav" aria-label="Main menu"><a href="index.html">Home</a><a href="bestel-rit-online.html" class="on" aria-current="page">Book online</a><a href="rezervatie-wijzigen.html">Change booking</a><a href="index.html#contact">Contact</a></nav>
+<div class="hdr-cta">
+<nav class="lang" aria-label="Language"><a href="../bestel-rit-online.html" lang="nl" hreflang="nl">NL</a><a href="../fr/bestel-rit-online.html" lang="fr" hreflang="fr">FR</a><a href="bestel-rit-online.html" lang="en" hreflang="en" aria-current="true">EN</a></nav>
+<a class="btn btn-wa btn-sm" href="https://wa.me/32470248686" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z"/></svg><span>WhatsApp</span></a>
+
+</div>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+
+<main class="pg">
+<style>
+.tx-res{--ink:#14213d;--sun:#ffc61a;--mut:#667089;--line:#ddd7c2;width:100%;max-width:none;margin:0;padding:16px 20px 36px;
+font-family:'Figtree',system-ui,sans-serif;font-size:18px;color:var(--ink);line-height:1.45;box-sizing:border-box}
+.tx-res *,.tx-res *::before,.tx-res *::after{box-sizing:inherit}
+.tx-res .card{background:#fffdf6;border:1px solid var(--line);border-radius:24px;padding:30px 26px;box-shadow:0 18px 40px rgba(20,33,61,.08)}
+.tx-res h2{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-weight:800;font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.1;margin:0}
+.tx-res .lead{color:var(--mut);margin:6px 0 4px}
+.tx-res .sec{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
+.tx-res .sec:first-of-type{margin-top:18px}
+.tx-res h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:0 0 12px}
+.tx-res .row{display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:end}
+.tx-res .row.eq{grid-template-columns:1fr 1fr}
+.tx-res .f{position:relative}
+.tx-res label{display:block;font-size:.88rem;line-height:1.3;font-weight:600;margin:0 0 5px}
+.tx-res input,.tx-res select{width:100%;font:inherit;color:var(--ink);height:54px;min-height:54px;padding:10px 14px;border:1.5px solid #cfc8ae;border-radius:12px;background:#fff}
+.tx-res input:focus,.tx-res select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,198,26,.55)}
+.tx-res ul{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:-116px;top:100%;z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;max-height:300px;overflow-y:auto;box-shadow:0 16px 36px rgba(20,33,61,.2)}
+.tx-res li{padding:13px 12px 13px 42px;border-radius:10px;cursor:pointer;position:relative}
+.tx-res li::before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-9px;border:2.5px solid var(--ink);border-radius:50%;background:radial-gradient(var(--ink) 30%,transparent 35%)}
+.tx-res li:hover,.tx-res li:focus{background:#fff3c4;outline:none}
+.tx-res li small{display:block;color:var(--mut);font-size:.82rem}
+.tx-res .info{min-height:1.5em;margin-top:8px;font-size:.92rem;font-weight:600;color:#0b6b2e}
+.tx-res .info.err{color:#a3200f}
+.tx-res .mchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--mut)}
+.tx-res .mchip{font:inherit;font-weight:600;padding:6px 14px;min-height:40px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.tx-res .chip:hover{background:var(--sun)}
+.tx-res .gap{margin-top:12px}
+.tx-res .msg{color:#a3200f;font-weight:700;min-height:1.4em;margin:14px 0 6px}
+.tx-res .btn{display:block;width:100%;font:inherit;font-weight:700;font-size:1.05rem;min-height:58px;border-radius:14px;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:#fff;margin-top:10px}
+.tx-res a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.tx-res .btn.alt{background:transparent;color:var(--ink)}
+.tx-res .btn:hover{filter:brightness(1.2)}
+.tx-res .btn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.tx-res .note{color:var(--mut);font-size:.82rem;margin:16px 4px 0}
+.tx-res .card{padding:30px 28px}
+.tx-res .card>h2,.tx-res .card>.lead,.tx-res .card>.msg,.tx-res .card>.btn{grid-column:1/-1}
+.tx-res .card>.btn,.tx-res .card>.msg{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
+.tx-res .sec,.tx-res .sec:first-of-type{margin-top:22px}
+.tx-res .layout{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
+.tx-res .mapbox{position:sticky;top:16px;height:min(720px,86vh);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,33,61,.08);background:#e8e4d4}
+.tx-res #map{position:absolute;top:0;right:0;bottom:0;left:0}
+.tx-res .mapnote{position:absolute;left:14px;right:14px;top:14px;z-index:2;background:rgba(255,253,246,.96);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.92rem;font-weight:600}
+.tx-res .mapnote.hide{display:none}
+.tx-res .price{background:var(--sun);color:var(--ink);border-radius:24px;padding:26px 28px;margin-top:24px}
+.tx-res .price small{display:block;font-size:1rem}
+.tx-res .price .big{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-weight:800;font-size:clamp(3rem,10vw,4.6rem);line-height:1;margin:10px 0 12px}
+@media(max-width:940px){.tx-res .layout{grid-template-columns:minmax(0,1fr)}.tx-res .mapbox{position:relative;top:0;height:340px}}
+@media(max-width:820px){.tx-res .card{grid-template-columns:1fr;padding:24px 18px}.tx-res{padding:12px 10px 30px}}
+.tx-res .sec.wide{grid-column:1/-1}
+.tx-res .pay{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:10px}
+.tx-res .pay-o{position:relative;margin:0;cursor:pointer;font-size:.95rem}
+.tx-res .pay-o input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.tx-res .pay-o .box{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid #d6cfb6;border-radius:999px;background:#fff;transition:all .15s}
+.tx-res .pay-o .box svg{width:22px;height:22px;color:var(--ink);flex:none}
+.tx-res .pay-o .box b{font-weight:600}
+.tx-res .pay-o .box small{display:none}
+.tx-res .pay-o:hover .box{border-color:var(--ink)}
+.tx-res .pay-o input:checked+.box{border-color:var(--ink);background:#fff6d1;box-shadow:0 0 0 2px var(--sun)}
+.tx-res .pay-o input:focus-visible+.box{outline:3px solid var(--sun);outline-offset:2px}
+.tx-res .card>.btn.send{display:flex;align-items:center;justify-content:space-between;gap:22px;width:auto;min-width:300px;max-width:100%;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:6px 6px 6px 32px;min-height:68px;font-size:1.1rem;font-weight:700;box-shadow:0 8px 20px rgba(20,33,61,.15);transition:box-shadow .15s}
+.tx-res .btn.send:hover{filter:none;box-shadow:0 12px 26px rgba(20,33,61,.25)}
+.tx-res .btn.send .ico{width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.tx-res .btn.send .ico svg{width:26px;height:26px;transition:transform .2s}
+.tx-res .btn.send:hover .ico svg{transform:translateX(4px)}
+.tx-res .btn.send:disabled{opacity:.7;cursor:default}
+/* mobiel (Android / iPhone) */
+.tx-res .row>*,.tx-res .f{min-width:0}
+.tx-res input,.tx-res select{min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none;line-height:1.2;border-radius:12px}
+.tx-res select{padding-right:40px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'><path d='M1 1l7 7 7-7' fill='none' stroke='%2314213d' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right 16px center}
+.tx-res input[type=date],.tx-res input[type=time]{text-align:left}
+.tx-res input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+.tx-res .info{overflow-wrap:anywhere}
+@media(max-width:560px){
+.tx-res{padding:10px 8px 28px}
+.tx-res .card{padding:20px 14px;border-radius:20px}
+.tx-res h3{margin-bottom:10px}
+.tx-res .sec,.tx-res .sec:first-of-type{padding-top:18px;margin-top:18px}
+.tx-res .row{grid-template-columns:minmax(0,1fr) 88px;gap:10px}
+.tx-res .row.eq{grid-template-columns:minmax(0,1fr);gap:12px}
+.tx-res .row.eq.dt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tx-res input,.tx-res select{font-size:16px;padding:10px 12px}
+.tx-res ul{right:0}
+.tx-res li{padding:14px 10px 14px 38px;font-size:1rem}
+.tx-res li::before{left:12px}
+.tx-res .mchips{gap:6px;font-size:.85rem}
+.tx-res .chips .cl{width:100%}
+.tx-res .mchip{flex:1 1 0;min-width:0;padding:4px 6px;min-height:36px;font-size:.88rem;text-align:center;white-space:nowrap}
+.tx-res input,.tx-res select{height:52px;min-height:52px}
+.tx-res .pay{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tx-res .pay-o .box{padding:10px 12px;gap:8px}
+.tx-res .card>.btn.send{width:100%;min-width:0;padding-left:22px;font-size:1rem}
+.tx-res .note{margin:14px 6px 0}
+.tx-res .price{padding:22px 18px;border-radius:20px}
+.tx-res .mapbox{height:300px;border-radius:20px}
+}
+/* compacte formulier */
+.tx-res{font-size:16px}
+.tx-res .layout{grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px}
+.tx-res .card{padding:24px 22px;border-radius:20px}
+.tx-res h2{font-size:1.65rem}
+.tx-res .lead{font-size:.9rem;margin:4px 0 0}
+.tx-res .sec,.tx-res .sec:first-of-type{padding-top:14px;margin-top:14px}
+.tx-res h3{font-size:.7rem;margin-bottom:8px}
+.tx-res label{font-size:.78rem;margin-bottom:3px}
+.tx-res input,.tx-res select{height:44px;min-height:44px;padding:6px 12px;font-size:16px;border-radius:10px}
+.tx-res select{padding-right:34px;background-position:right 12px center}
+.tx-res .row{grid-template-columns:minmax(0,1fr) 84px;gap:10px}
+.tx-res .gap{margin-top:10px}
+.tx-res .info{font-size:.8rem;min-height:1.2em;margin-top:6px}
+.tx-res ul{right:-94px}
+.tx-res li{padding:10px 10px 10px 38px;font-size:.95rem}
+.tx-res li::before{left:12px;width:12px;height:12px;margin-top:-8px}
+.tx-res .mchips{margin-top:6px;font-size:.8rem}
+.tx-res .mchip{min-height:32px;padding:3px 12px;font-size:.8rem}
+.tx-res .pay-o{font-size:.88rem}
+.tx-res .pay-o .box{padding:6px 12px;gap:8px}
+.tx-res .pay-o .box svg{width:18px;height:18px}
+.tx-res .price{padding:18px 22px;margin-top:16px;border-radius:18px}
+.tx-res .price small{font-size:.88rem}
+.tx-res .price .big{font-size:clamp(2.4rem,8vw,3.2rem);margin:6px 0 8px}
+.tx-res .msg{font-size:.88rem;margin:10px 0 4px}
+.tx-res .card>.btn.send{min-height:54px;font-size:1rem}
+.tx-res .btn.send .ico{width:44px;height:44px}
+.tx-res .btn.send .ico svg{width:22px;height:22px}
+@media(min-width:561px){.tx-res .card>.btn.send{min-width:250px}}
+@media(max-width:940px){.tx-res .layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tx-res ul{right:0}.tx-res .row{grid-template-columns:minmax(0,1fr) 78px}}
+/* prijs compact, kaart groter en even hoog als formulier */
+.tx-res .layout{grid-template-columns:minmax(300px,430px) minmax(0,1fr);align-items:stretch;gap:22px}
+.tx-res .mapbox{position:relative;top:auto;height:auto;min-height:460px}
+.tx-res .price{padding:12px 18px;margin-top:14px;border-radius:14px}
+.tx-res .price small{font-size:.78rem}
+.tx-res .price .big{font-size:clamp(1.8rem,6vw,2.3rem);margin:2px 0 4px}
+@media(max-width:940px){.tx-res .layout{grid-template-columns:minmax(0,1fr)}.tx-res .mapbox{height:340px;min-height:0}}
+@media(max-width:560px){.tx-res .mapbox{height:300px}.tx-res .price{padding:12px 16px}}
+.tx-res .codebox{display:flex;gap:10px}
+.tx-res .codebox input{flex:1;text-transform:uppercase}
+.tx-res .codebox .chip{height:44px;flex:none}
+.tx-res .pk{display:none;font-size:.78rem;font-weight:600}
+.tx-res .pk.on{display:block;background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;margin:2px 0 6px;font-size:.85rem}
+.tx-res [hidden]{display:none!important}
+.tx-res .done{margin-top:16px;border:1.5px dashed var(--ink);border-radius:14px;padding:14px 16px;text-align:center;background:#fff}
+.tx-res .done[hidden]{display:none}
+.tx-res .done small{display:block;font-size:.8rem;color:var(--mut)}
+.tx-res .done .nr{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-weight:800;font-size:2rem;letter-spacing:.06em;margin:2px 0 6px}
+.tx-res .done p{margin:0;font-size:.88rem}
+.tx-res .chg{max-width:430px;margin-top:16px;background:#fffdf6;border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.tx-res .chg summary{padding:14px 0;font-weight:700;cursor:pointer;font-size:.95rem}
+.tx-res .chgb{padding-bottom:16px}
+.tx-res .chgb p{font-size:.85rem;color:var(--mut);margin:0 0 10px}
+.tx-res .btn.cbtn{width:100%;min-height:46px;font-size:.95rem;margin-top:6px}
+@media(max-width:940px){.tx-res .chg{max-width:none}}
+.tx-res .far{background:#fff3c4;border:1px solid #f0d87a;border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.4;margin-top:8px}
+.tx-res .far[hidden],.tx-res .pay-o[hidden]{display:none}
+.tx-res .chip.loc{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.tx-res input:disabled{background:#f1eee2;color:var(--mut)}
+.tx-res .chglink{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:430px;margin-top:16px;padding:14px 18px;background:#fffdf6;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.tx-res .chglink span+span{font-weight:600;font-size:.85rem;color:var(--mut)}
+.tx-res .chglink:hover{border-color:var(--ink)}
+@media(max-width:940px){.tx-res .chglink{max-width:none}}
+.tx-res .via{display:inline-flex;align-items:center;gap:6px;background:#fff3c4;border:1px solid #f0d87a;border-radius:999px;padding:5px 14px;font-size:.85rem;margin-top:10px}
+.tx-res .via[hidden]{display:none}
+/* ===== wizard met 3 tabs, kleinere kaart ===== */
+.tx-res .layout{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:24px;align-items:start;max-width:1120px;margin:0 auto}
+.tx-res .card{padding:22px 22px 20px}
+.tx-res .mapcol{position:sticky;top:92px}
+.tx-res .mapbox{position:relative;top:auto;height:clamp(380px,62vh,540px);min-height:0}
+.tx-res .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.tx-res .step{font:inherit;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:6px 6px;border:1.5px solid #d6cfb6;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;text-align:center;line-height:1.15}
+.tx-res .step span{white-space:nowrap}
+.tx-res .step i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#efe9d2;font-size:.78rem;flex:none}
+.tx-res .step:hover{border-color:var(--ink)}
+.tx-res .step.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tx-res .step.on i{background:var(--sun);color:var(--ink)}
+.tx-res .step.ok i{background:#0b6b2e;color:#fff}
+.tx-res .step.bad i{background:#a3200f;color:#fff}
+.tx-res .step:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tx-res .panel>.sec:first-child{border-top:0;margin-top:4px;padding-top:12px}
+.tx-res .row.three{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr);gap:10px}
+.tx-res .mapslot:empty{display:none}
+.tx-res .far1{margin-top:8px}
+.tx-res .nav{display:flex;gap:10px;margin-top:12px;align-items:stretch}
+.tx-res .nav .btn{margin-top:0;flex:1 1 0;width:auto;min-width:0;min-height:52px;font-size:1rem}
+.tx-res .nav #prev{flex:0 0 auto;padding:0 20px}
+.tx-res .nav .btn.send{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 4px 4px 24px;box-shadow:0 8px 20px rgba(20,33,61,.15);font-weight:700}
+.tx-res .nav .btn.send:hover{filter:none;box-shadow:0 12px 26px rgba(20,33,61,.25)}
+.tx-res .nav .btn.send .ico{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.tx-res .nav .btn.send .ico svg{width:22px;height:22px}
+.tx-res .nav .btn[hidden]{display:none}
+.tx-res .pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tx-res .pay-o{margin:0}
+.tx-res .pay-o .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;border-radius:14px;padding:12px 14px;height:100%}
+.tx-res .pay-o .box small{display:block;grid-column:1/-1;font-size:.76rem;color:var(--mut);line-height:1.3}
+.tx-res .pay-o .box b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tx-res .pay-o .badge{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#efe9d2;border-radius:999px;padding:2px 8px;color:var(--mut)}
+.tx-res .pay-o.soon{cursor:not-allowed;opacity:.6}
+.tx-res .pay-o.soon:hover .box{border-color:#d6cfb6}
+.tx-res .sum{border:1px solid var(--line);border-radius:14px;background:#fff;padding:2px 14px;margin-bottom:10px}
+.tx-res .sum .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 4px}
+.tx-res .sum .sh b{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tx-res .sum .sh button{font:inherit;font-weight:700;font-size:.82rem;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:32px}
+.tx-res .sum dl{margin:0 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:.88rem}
+.tx-res .sum dt{color:var(--mut)}
+.tx-res .sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tx-res .okmsg{color:#0b6b2e;font-weight:700;margin:0 0 8px}
+@media(max-width:940px){
+.tx-res .layout{grid-template-columns:minmax(0,1fr);max-width:640px}
+.tx-res .mapcol{display:none}
+.tx-res .mapslot .mapbox{height:260px;border-radius:16px;margin-top:14px}
+}
+@media(max-width:560px){
+.tx-res .card{padding:18px 14px 16px}
+.tx-res .steps{gap:6px}
+.tx-res .step{flex-direction:column;gap:3px;font-size:.74rem;min-height:58px;padding:6px 4px}
+.tx-res .step span{white-space:normal}
+.tx-res .row.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tx-res .row.three .f:last-child{grid-column:1/-1}
+.tx-res .mapslot .mapbox{height:230px}
+.tx-res .pay{grid-template-columns:minmax(0,1fr)}
+.tx-res .nav{position:static}
+.tx-res .nav #prev{padding:0 14px}
+}
+@media(max-width:940px){
+.tx-res .mapnote{left:8px;right:8px;top:8px;padding:6px 10px;font-size:.78rem;line-height:1.3;border-radius:10px}
+.tx-res .mapslot .mapbox{height:250px}
+}
+.tx-res .price .pk{display:none}
+.tx-res .price .pk.on{display:block}
+/* ===== v3: kolommen even hoog, geen scroll op desktop, rustige iconen, tabs na elkaar ===== */
+.tx-res .step i{background:none;width:20px;height:20px;border-radius:0;font-size:.95rem;font-weight:800}
+.tx-res .step i svg{width:20px;height:20px;display:block}
+.tx-res .step.on i,.tx-res .step.ok i,.tx-res .step.bad i{background:none}
+.tx-res .step.on i{color:var(--sun)}
+.tx-res .step.ok i{color:#0b6b2e}
+.tx-res .step.bad i{color:#a3200f}
+.tx-res .step.lock{opacity:.42;cursor:not-allowed}
+.tx-res .step.lock:hover{border-color:#d6cfb6}
+.tx-res .pay-o .box svg{width:20px;height:20px}
+.tx-res #melList{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tx-res #melList .pay-o .box{display:flex;justify-content:center;text-align:center;padding:9px 6px;border-radius:12px}
+.tx-res #melList .pay-o b{font-size:.82rem}
+.tx-res .price{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:10px 16px;margin-top:10px}
+.tx-res .price .big{grid-column:2;grid-row:1/span 3;margin:0;font-size:clamp(1.7rem,5vw,2.2rem)}
+.tx-res .price small{grid-column:1;margin:0}
+@media(min-width:941px){
+.tx-res{padding:12px 20px 24px}
+.tx-res .layout{max-width:1560px;grid-template-columns:minmax(400px,450px) minmax(0,1fr);gap:20px;align-items:stretch;height:calc(100vh - var(--hh,72px) - 36px);min-height:560px;max-height:920px}
+.tx-res .card{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:16px 20px 14px}
+.tx-res #wiz{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.tx-res .panel{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px;scrollbar-width:thin}
+.tx-res .panel[hidden]{display:none}
+.tx-res h2{font-size:1.4rem}
+.tx-res .lead{display:none}
+.tx-res .steps{margin:12px 0 2px}
+.tx-res .step{min-height:42px}
+.tx-res .panel>.sec:first-child{padding-top:8px}
+.tx-res .sec,.tx-res .sec:first-of-type{padding-top:10px;margin-top:10px}
+.tx-res input,.tx-res select{height:40px;min-height:40px}
+.tx-res .codebox .chip{height:40px}
+.tx-res ul{right:0;max-height:220px}
+.tx-res .msg{margin:6px 0 2px;min-height:1.2em}
+.tx-res .nav{margin-top:8px}
+.tx-res .nav .btn{min-height:48px}
+.tx-res .mapcol{position:relative;top:auto;display:flex;min-height:0}
+.tx-res .mapbox{flex:1 1 auto;height:auto;min-height:0}
+.tx-res #sumBox h3{display:none}
+.tx-res #sum .sum{margin-bottom:6px}
+.tx-res #sum .sh{padding:6px 0 0}
+.tx-res #sum dl{margin:0 0 6px;font-size:.82rem;gap:1px 12px}
+}
+@media(min-width:941px) and (max-height:830px){
+.tx-res h2{font-size:1.2rem}
+.tx-res .steps{margin:8px 0 0}
+.tx-res .step{min-height:36px}
+.tx-res .sec,.tx-res .sec:first-of-type{padding-top:6px;margin-top:6px}
+.tx-res h3{margin-bottom:4px}
+.tx-res input,.tx-res select{height:36px;min-height:36px;padding:4px 10px}
+.tx-res .info{min-height:0;margin-top:3px}
+.tx-res .mchips{margin-top:3px}
+.tx-res .mchip{min-height:28px}
+.tx-res .chip.loc{margin-top:4px}
+.tx-res .price{padding:6px 14px;margin-top:6px}
+.tx-res .nav .btn{min-height:44px}
+.tx-res .card{padding:12px 18px 12px}
+.tx-res #payList{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tx-res #payList .pay-o .box{padding:8px 10px}
+.tx-res #payList .pay-o small{display:none}
+.tx-res #payList .pay-o .box b{font-size:.85rem}
+}
+
+/* ===== Nieuwe huisstijl voor het formulier (overschrijft alleen kleuren en lettertypes) ===== */
+.tx-res{--ink:#0d1726;--sun:#fdc718;--mut:#5b6675;--line:#dde3e0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.tx-res h2,.tx-res .price .big,.tx-res .done .nr{font-family:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em}
+.tx-res .card{background:#fff;border:1px solid rgba(13,23,38,.06);box-shadow:0 30px 60px -28px rgba(13,23,38,.55)}
+.tx-res .mapbox{background:#e6ebe9;border-color:rgba(13,23,38,.06);box-shadow:0 30px 60px -28px rgba(13,23,38,.55)}
+.tx-res .mapnote{background:rgba(255,255,255,.96);border-color:var(--line)}
+.tx-res input,.tx-res select{border-color:#d3dad7;background-color:#fff}
+.tx-res input:focus,.tx-res select:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(253,199,24,.5)}
+.tx-res input:disabled{background:#eef1f0}
+.tx-res li:hover,.tx-res li:focus{background:#fff6cf}
+.tx-res .step{border-color:#dde3e0;border-radius:12px}
+.tx-res .step:hover{border-color:var(--ink)}
+.tx-res .step.lock:hover{border-color:#dde3e0}
+.tx-res .pay-o .box{border-color:#d3dad7}
+.tx-res .pay-o.soon:hover .box{border-color:#d3dad7}
+.tx-res .pay-o:hover .box{border-color:var(--ink)}
+.tx-res .pay-o input:checked+.box{border-color:var(--ink);background:#fff8dc;box-shadow:0 0 0 2px var(--sun)}
+.tx-res .pay-o .badge{background:#eef1f0}
+.tx-res .mchip{border-color:#c9d1ce}
+.tx-res .chip:hover{border-color:var(--ink);background:var(--sun)}
+.tx-res .btn{border-radius:999px}
+.tx-res .nav .btn.nx,.tx-res .btn.nx{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.tx-res .nav .btn.nx:hover{filter:none;box-shadow:0 10px 24px -10px rgba(253,199,24,.9)}
+.tx-res .price{background:var(--ink);color:#fff}
+.tx-res .price .big{color:var(--sun)}
+.tx-res .price small{color:#c7cfda}
+.tx-res .pk.on{background:rgba(255,255,255,.1);color:#fff}
+.tx-res .chg,.tx-res .chglink{background:#fff;border-color:var(--line)}
+.tx-res .sum{border-color:var(--line)}
+/* ===== 20-11-2026: Uber-stijl adresvelden + substappen ===== */
+.tx-res .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tx-res .sub{margin-top:18px}
+.tx-res .sub[hidden]{display:none}
+.tx-res .subhd{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.tx-res .subhd h3{margin:0;font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:800}
+.tx-res .subn{flex:none;font-size:.75rem;font-weight:700;color:var(--ink);background:#fff3c4;border:1px solid #f0d87a;border-radius:999px;padding:2px 9px}
+.tx-res .route{position:relative}
+.tx-res .route::before{content:"";position:absolute;left:21px;top:30px;bottom:44px;width:2px;background:var(--ink);z-index:1}
+.tx-res .rf{position:relative;display:flex;align-items:center;gap:0;background:#f5f4ef;border:2px solid transparent;border-radius:14px;min-height:60px;padding:0 6px 0 44px}
+.tx-res .rf:focus-within{border-color:var(--ink);background:#fff}
+.tx-res .rf .f{position:static}
+.tx-res .rf input{border:0;background:transparent;height:56px;min-height:56px;padding:8px 10px 8px 0;box-shadow:none!important;font-size:1.02rem}
+.tx-res .rf input:focus{box-shadow:none}
+.tx-res .rf .f.s{flex:1 1 auto}
+.tx-res .rf .f.n{flex:0 0 74px;border-left:1.5px solid #d9d4c2;padding-left:10px}
+.tx-res .rf .f.n input{text-align:left;padding-right:4px}
+.tx-res .rf input:disabled{background:transparent}
+.tx-res .rico{position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;background:#fff;border:4px solid var(--ink);z-index:2}
+.tx-res .rico.dot{border-radius:50%}
+.tx-res .rico.sq{border-radius:3px;border-width:5px}
+.tx-res .locb{flex:none;width:46px;height:46px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tx-res .locb:hover{background:var(--sun)}
+.tx-res .locb.ph{visibility:hidden;cursor:default}
+.tx-res .locb:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.tx-res .rf ul{left:0;right:0;top:calc(100% + 4px);margin:0}
+.tx-res .route .info{margin:6px 0 10px 44px;min-height:1.1em}
+.tx-res .route .far1{margin:0 0 10px 0}
+.tx-res .f.code{margin-top:6px}
+.tx-res .f.code label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.tx-res .f.code input{height:48px;min-height:48px}
+.tx-res .hint{font-size:.85rem;color:var(--mut);margin:10px 0 0}
+.tx-res .mapprice{position:absolute;left:14px;bottom:14px;z-index:2;background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:1rem;box-shadow:0 6px 18px rgba(20,33,61,.25)}
+.tx-res .mapprice b{color:var(--sun);font-size:1.25rem;margin-right:6px}
+.tx-res .mapprice[hidden]{display:none}
+@media(max-width:560px){
+.tx-res .rf{min-height:56px;padding-left:40px}
+.tx-res .rico{left:12px}
+.tx-res .route::before{left:19px}
+.tx-res .rf input{height:52px;min-height:52px;font-size:16px}
+.tx-res .rf .f.n{flex-basis:62px;padding-left:8px}
+.tx-res .route .info{margin-left:40px}
+.tx-res .locb{width:42px;height:42px}
+}
+/* ===== 20-11-2026 v2: alleen het actieve stap-label, info in de velden, prijs op de kaart, compacte bevestiging ===== */
+.tx-res .steps{display:flex;margin:12px 0 0;gap:0}
+.tx-res .step{display:none}
+.tx-res .step.on{display:inline-flex;flex-direction:row;min-height:0;padding:5px 12px 5px 9px;border-radius:999px;font-size:.8rem;gap:6px;cursor:default;width:auto}
+.tx-res .step.on i{width:18px;height:18px;background:transparent;color:var(--sun)}
+.tx-res .step.on i svg{width:15px;height:15px}
+.tx-res .step.on span{white-space:nowrap}
+.tx-res .sub{margin-top:14px}
+.tx-res .rf{flex-wrap:wrap}
+.tx-res .rf .f.s{flex:1 1 0;min-width:0}
+.tx-res .rf .f.s input{text-overflow:ellipsis}
+.tx-res .mchip span{white-space:nowrap}
+.tx-res .rf .info{flex:0 0 100%;margin:-8px 0 8px 0;padding-right:8px;font-size:.8rem;line-height:1.3;min-height:0}
+.tx-res .rf .info:empty{display:none}
+.tx-res .rf.err{border-color:#d9a79e;background:#fff7f5}
+.tx-res .route .info{margin-left:0}
+.tx-res .route .far1{margin:0 0 10px}
+.tx-res .route .rf+.rf,.tx-res .route .far1+.rf{margin-top:10px}
+.tx-res .route::before{bottom:30px}
+.tx-res .rf.code{margin-top:12px;min-height:52px}
+.tx-res .rf.code input{height:50px;min-height:50px;font-size:1rem}
+.tx-res .rico.tag{border:0;background:transparent;width:20px;height:20px;margin-top:-10px;left:13px;color:var(--ink);border-radius:0}
+.tx-res .rf.code .info{flex:0 0 auto;margin:0 6px 0 0;font-weight:700;white-space:nowrap}
+.tx-res .rf.code .info.err{flex:0 0 100%;margin:-6px 0 8px 0;white-space:normal;font-weight:600}
+.tx-res .rf.ok .rico.dot,.tx-res .rf.ok .rico.sq{border-color:#0b6b2e}
+.tx-res .card.s1a .price{margin-top:16px}
+.tx-res .mapprice{display:grid;gap:2px;max-width:min(330px,calc(100% - 28px));padding:10px 14px}
+.tx-res .mapprice .pr{display:flex;align-items:baseline;gap:8px}
+.tx-res .mapprice b{font-size:1.55rem;line-height:1;margin:0}
+.tx-res .mapprice .km{font-size:1rem}
+.tx-res .mapprice small{display:block;font-weight:500;font-size:.76rem;line-height:1.3;color:#d8dbe3}
+.tx-res .mapprice small.k{color:var(--sun);font-weight:700}
+.tx-res #p1 .row.three{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.7fr);gap:8px}
+.tx-res #p1 .row.three .f:last-child{grid-column:auto}
+.tx-res .sec.mel{margin-top:16px}
+.tx-res .mchips{display:flex;flex-wrap:wrap;gap:8px}
+.tx-res .mchip{position:relative;cursor:pointer;border:0!important;padding:0!important;min-height:0!important;background:none!important;display:inline-block!important;box-shadow:none!important;flex:none}
+.tx-res .nav .btn.send{min-width:0;flex:1 1 auto;gap:10px;padding-right:6px}
+.tx-res .nav .btn.send .lbl{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-res .mchip input{position:absolute;opacity:0;width:1px;height:1px}
+.tx-res .mchip span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1.5px solid #d6cfb6;border-radius:999px;font-weight:700;font-size:.88rem;background:#fff;color:var(--ink)}
+.tx-res .mchip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.tx-res .mchip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.tx-res .smsnr{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.tx-res .lnk{border:0;background:none;color:var(--ink);text-decoration:underline;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;padding:6px 2px}
+.tx-res .info.note{font-weight:400;color:#5a5a5a;margin-top:8px;font-size:.8rem}
+.tx-res .req{color:#a3200f;font-weight:700}
+@media(max-width:560px){
+.tx-res .step.on{min-height:0;padding:5px 12px 5px 9px;font-size:.78rem}
+.tx-res #p1 .row.three input,.tx-res #p1 .row.three select{font-size:16px;padding-left:10px;padding-right:6px}
+.tx-res #p1 .row.three select{padding-right:22px;background-position:right 6px center}
+.tx-res .rf .info{margin-left:0}
+.tx-res .mapprice b{font-size:1.35rem}
+.tx-res .nav .btn.send{padding-left:16px;font-size:.95rem}
+.tx-res .nav .btn.send .ico{width:40px;height:40px}
+.tx-res .nav .btn.alt{padding-left:14px;padding-right:14px}
+}
+/* v3: bevestiging eigen scherm, overzicht als laatste */
+.tx-res .melq{margin:0 0 10px;font-size:.92rem;color:var(--mut)}
+.tx-res #p3 .sec{margin-top:0}
+.tx-res #sum .sh button{font-size:.8rem}
+/* v4: knoppen compacter, prijs alleen groot op eerste en laatste scherm */
+.tx-res .card.pmid .price{display:none}
+.tx-res .card.s1a .pmini,.tx-res .card.plast .pmini{display:none}
+.tx-res .pmini{margin:14px 0 0;font-size:.88rem;color:var(--mut)}
+.tx-res .pmini b{color:var(--ink)}
+.tx-res .pmini[hidden]{display:none}
+.tx-res .nav{margin-top:14px}
+.tx-res .nav .btn{min-height:46px;font-size:.98rem;border-radius:12px}
+.tx-res .nav .btn.nx{flex:1 1 auto}
+.tx-res .nav #prev{flex:0 0 auto;padding:0 16px}
+.tx-res .card.s1a .nav{margin:14px 0 4px}
+.tx-res .card.s1a .msg{margin:10px 0 0}
+.tx-res .nav .btn.send{min-height:50px;border-radius:999px}
+@media(max-width:560px){
+.tx-res .nav .btn{min-height:46px}
+.tx-res .nav .btn.send .ico{width:38px;height:38px}
+}
+/* v5: geen chauffeur-balk bovenaan (staat in het overzicht), verstuurknop zoals de andere knoppen, telefooncontrole */
+.tx-res #via{display:none!important}
+.tx-res .nav .btn.send2{display:block;padding:0 16px;background:var(--sun);border-color:var(--sun);color:var(--ink);border-radius:12px;box-shadow:none}
+.tx-res .nav .btn.send2[hidden]{display:none}
+.tx-res .nav .btn.send2 .lbl{white-space:nowrap}
+.tx-res #ph.bad{border-color:#c0392b;background:#fff7f5}
+.tx-res #phI{margin-top:6px;font-size:.8rem}
+.tx-res #phI:empty{display:none}
+/* v7: overzicht + bevestiging, betaalmethode als laatste, kaart onder alles */
+.tx-res .mapbox.nop .mapprice{display:none!important}
+.tx-res .mel{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tx-res .mel .melq{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--ink)}
+.tx-res .mel #emBox{margin-top:10px}
+.tx-res .mel #emBox[hidden]{display:none}
+.tx-res .card>.mapslot{margin-top:16px}
+.tx-res .card.plast .price{margin-top:16px}
+.tx-res #p3 .subhd{margin-top:14px}
+/* v8: minimaal 45 minuten vooraf */
+.tx-res #whI{margin-top:8px;font-size:.85rem}
+.tx-res #whI:empty{display:none}
+.tx-res #whI a{color:inherit;font-weight:700}
+.tx-res #dt.bad,.tx-res #tm.bad{border-color:#c0392b;background:#fff7f5}
+/* v11: prijs boven de kaart in plaats van erop */
+.tx-res .mapprice{display:none!important}
+/* v12: geen stap-labels en 1/2-tellers; kodeveld blijft bruikbaar bij foutmelding; nieuw bedankscherm */
+.tx-res .steps{display:none!important}
+.tx-res .subn{display:none!important}
+.tx-res .rf.code .f.s{flex:1 1 140px}
+.tx-res .rf .f.s{min-width:120px}
+.tx-res .card.isdone .price,.tx-res .card.isdone .pmini,.tx-res .card.isdone .lead,.tx-res .card.isdone h2{display:none}
+.tx-res .done{border:0;padding:0;text-align:left;background:none;margin-top:4px}
+.tx-res .dride2{border-radius:16px;background:#f5f4ef;padding:10px 12px 12px}
+.tx-res .dsvg{display:block;width:100%;height:auto;max-height:190px}
+.tx-res .dgrid line{stroke:#e5e1d3;stroke-width:1}
+.tx-res .drt{stroke-dasharray:420;stroke-dashoffset:420;animation:ddraw 1.4s .5s cubic-bezier(.6,0,.3,1) forwards}
+.tx-res .dpinA{animation:ddrop .5s cubic-bezier(.3,1.6,.5,1) both}
+.tx-res .dpinB{animation:ddrop .5s 1.8s cubic-bezier(.3,1.6,.5,1) both}
+.tx-res .dok{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:dpop .4s 4.5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ddraw{to{stroke-dashoffset:0}}
+@keyframes ddrop{0%{transform:translateY(-40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes dpop{to{transform:scale(1)}}
+.tx-res .dends{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;font-weight:700;color:var(--ink);margin-top:2px}
+.tx-res .dends span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:48%}
+.tx-res .dends span:last-child{text-align:right}
+@media(prefers-reduced-motion:reduce){.tx-res .drt,.tx-res .dpinA,.tx-res .dpinB,.tx-res .dok{animation-duration:.01ms;animation-delay:0s}}
+.tx-res .dhero{text-align:center;padding:16px 0 2px}
+.tx-res .dhero h3{margin:0;font-size:1.6rem;line-height:1.15;font-weight:800;color:var(--ink);text-transform:none;letter-spacing:-.01em}
+.tx-res .dhero p{margin:6px 0 0;font-size:.95rem;color:var(--mut)}
+.tx-res .dcard{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:4px 14px}
+.tx-res .drow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;border-bottom:1px solid var(--line);font-size:.92rem}
+.tx-res .drow:last-child{border-bottom:0}
+.tx-res .dlbl{color:var(--mut)}
+.tx-res .drow b{text-align:right}
+.tx-res .dnrw{display:flex;align-items:center;gap:8px}
+.tx-res .drow .nr{font-size:1.05rem;letter-spacing:.04em;margin:0;color:var(--ink)}
+.tx-res .dcopy{min-height:32px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:.78rem;cursor:pointer}
+.tx-res .dsub{margin:12px 0 0;font-size:.85rem;color:var(--mut);text-align:center}
+.tx-res .dpay{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff6dc;font-size:.88rem}
+.tx-res .dcal{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:50px;border-radius:12px;text-decoration:none;font-weight:800;font-size:1rem}
+.tx-res .dcal2{display:flex;align-items:center;justify-content:center;margin-top:10px;min-height:44px;border-radius:12px;border:1.5px solid #d6cfb6;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
+.tx-res .dhome{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.tx-res .dnote{margin:12px 0 0;font-size:.78rem;color:var(--mut);text-align:center}
+.tx-res .dnote a{color:var(--ink);font-weight:700}
+/* v15: prijs altijd onder de knoppen, net boven de kaart */
+.tx-res .card .price{margin-top:14px!important}
+.tx-res .card .pmini{margin:12px 0 0}
+/* v17: bedankscherm compacter – drie knoppen naast elkaar, kleinere animatie op de computer */
+.tx-res .card.isdone{overflow-y:auto}
+.tx-res .dbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tx-res .dbtns .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;margin:0;padding:6px 4px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.82rem;line-height:1.15;text-align:center}
+.tx-res .dbtns .dcal{background:var(--sun);border:1.5px solid var(--sun);color:var(--ink)}
+.tx-res .dbtns .dcal2,.tx-res .dbtns .dhome{background:#fff!important;border:1.5px solid #c9c1a4!important;color:var(--ink)!important;box-shadow:none!important}
+.tx-res .dbtns .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(min-width:941px){
+.tx-res .dride2{padding:8px 10px}
+.tx-res .dsvg{max-height:118px}
+.tx-res .dhero{padding:10px 0 0}
+.tx-res .dhero h3{font-size:1.4rem}
+.tx-res .dcard{margin-top:12px}
+.tx-res .drow{min-height:40px}
+.tx-res .dsub{margin-top:8px}
+}
+/* v19/v20: klein wis-kruisje in het adresveld (zoals iOS), agendaknoppen met iconen */
+.tx-res .rf .iw{position:relative;display:block}
+.tx-res .rf .f.s .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:0;border-radius:50%;background:#bdb7a6;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
+.tx-res .rf .f.s .clr::before{content:"";position:absolute;inset:-12px}
+.tx-res .rf .f.s .clr[hidden]{display:none}
+.tx-res .rf .f.s .clr:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tx-res .rf .f.s .clr:not([hidden])+input{padding-right:32px}
+.tx-res .locb:hover{background:transparent}
+@media(hover:hover){.tx-res .locb:hover{background:var(--sun)}}
+.tx-res .dagenda{margin-top:20px;text-align:center}
+.tx-res .dagh{margin:0 0 12px;font-weight:800;font-size:.95rem;color:var(--ink)}
+.tx-res .dag2{display:flex;justify-content:center;gap:34px}
+.tx-res .dagb{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 8px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.84rem;transition:transform .15s}
+.tx-res .dagb svg{width:52px;height:52px;filter:drop-shadow(0 3px 6px rgba(13,23,38,.16));transition:filter .15s}
+.tx-res .dagb:hover{transform:translateY(-2px)}
+.tx-res .dagb:hover svg{filter:drop-shadow(0 6px 10px rgba(13,23,38,.22))}
+.tx-res .dagb:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tx-res .dagb .cn{font:800 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.tx-res .dhome2{display:flex;width:fit-content;align-items:center;justify-content:center;gap:7px;margin:16px auto 0;min-height:44px;color:var(--mut);font-weight:700;font-size:.9rem;text-decoration:none;transition:color .12s}
+.tx-res .dhome2:hover{color:var(--ink)}
+.tx-res .dhome2 svg{transition:transform .15s}.tx-res .dhome2:hover svg{transform:translateX(-3px)}
+
+</style>
+
+<div class="tx-res">
+ <div class="layout">
+ <div class="card" id="card">
+  <h2>Book your taxi</h2>
+  <p class="lead">Enter your ride and see the price right away.</p>
+  <div class="via" id="via" hidden>Your driver: <b id="viaN"></b></div>
+
+  <div id="wiz">
+   <div class="steps" role="tablist" aria-label="Booking steps">
+    <button type="button" class="step on" role="tab" id="t1" aria-controls="p1" aria-selected="true" data-s="1"><i>1</i><span>Your ride</span></button>
+    <button type="button" class="step" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" data-s="2"><i>2</i><span>Your details</span></button>
+    <button type="button" class="step" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" data-s="3"><i>3</i><span>Payment</span></button>
+   </div>
+
+   <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="sub" data-sub="1">
+     <div class="subhd"><span class="subn">1/2</span><h3>Where are you going?</h3></div>
+     <div class="route">
+      <div class="rf">
+       <span class="rico dot" aria-hidden="true"></span>
+       <div class="f s"><label class="sr" for="aS">Pickup address</label><span class="iw"><button type="button" class="clr" data-clr="a" aria-label="Clear pickup address" title="Clear" hidden><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button><input id="aS" type="text" autocomplete="off" placeholder="Pickup address (street or place)"></span><ul id="aL" hidden></ul></div>
+       <div class="f n"><label class="sr" for="aN">House number (pickup)</label><input id="aN" type="text" placeholder="No."></div>
+       <button type="button" class="locb" id="loc" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.5 3.5L3.8 10.6l7 2.6 2.6 7z" fill="currentColor"/></svg></button>
+       <div class="info" id="aI" aria-live="polite"></div>
+      </div>
+      <div class="far far1" id="far1" hidden><b>Advance payment</b> required for this pickup address (more than 30 km from Antwerp centre). You choose this in step 3.</div>
+      <div class="rf">
+       <span class="rico sq" aria-hidden="true"></span>
+       <div class="f s"><label class="sr" for="bS">Destination</label><span class="iw"><button type="button" class="clr" data-clr="b" aria-label="Clear destination" title="Clear" hidden><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button><input id="bS" type="text" autocomplete="off" placeholder="Destination (street, place or airport)"></span><ul id="bL" hidden></ul></div>
+       <div class="f n"><label class="sr" for="bN">House number (destination)</label><input id="bN" type="text" placeholder="No."></div>
+       <span class="locb ph" aria-hidden="true"></span>
+       <div class="info" id="bI" aria-live="polite"></div>
+      </div>
+     </div>
+     <div class="rf code" id="ccBox">
+      <span class="rico tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></svg></span>
+      <div class="f s"><label class="sr" for="cc">Driver or discount code (optional)</label><input id="cc" type="text" placeholder="Driver or discount code" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" autocomplete="off"></div>
+      <div class="info" id="ccI" aria-live="polite"></div>
+     </div>
+    </div>
+    <div class="sub" data-sub="2" hidden>
+     <div class="subhd"><span class="subn">2/2</span><h3>When?</h3></div>
+     <div class="row three">
+      <div class="f"><label for="dt">Date</label><input id="dt" type="date"></div>
+      <div class="f"><label for="tm">Time</label><input id="tm" type="time"></div>
+      <div class="f"><label for="pp">Passengers</label><select id="pp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+     </div>
+     <div class="info" id="whI" aria-live="polite"></div>
+     <p class="hint">Between 10 pm and 6 am the night fare applies; the price adjusts.</p>
+    </div>
+   </section>
+
+   <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="sub" data-sub="1">
+     <div class="subhd"><span class="subn">1/2</span><h3>Your contact details</h3></div>
+     <div class="row eq">
+      <div class="f"><label for="nm">Name</label><input id="nm" type="text" autocomplete="name"></div>
+      <div class="f"><label for="ph">Phone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="0470 12 34 56"><div class="info" id="phI" aria-live="polite"></div></div>
+     </div>
+     <div class="f gap"><label for="op">Note <span style="font-weight:400">(optional)</span></label><input id="op" type="text" placeholder="e.g. wheelchair, lots of luggage"></div>
+    </div>
+    <div class="sub" data-sub="2" hidden>
+     <div class="subhd"><span class="subn">2/2</span><h3>Summary</h3></div>
+     <div class="sec" id="sumBox"><div id="sum"></div></div>
+    </div>
+   </section>
+   <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <div class="subhd"><h3>How will you pay?</h3></div>
+    <div class="sec">
+     <div class="far" id="far" hidden><b>Advance payment.</b> This pickup address is more than 30 km from Antwerp centre<span id="farKm"></span>. For this ride we ask for online payment in advance; you will receive a payment link after booking. If you cancel less than 2 hours before departure or do not show up, the amount remains due.</div>
+     <div class="pay" id="payList" role="radiogroup" aria-label="Payment method"></div>
+    </div>
+    <div class="mel" id="melBox">
+     <p class="melq" id="melT">Confirmation via</p>
+     <div class="mchips" id="melList" role="radiogroup" aria-labelledby="melT">
+      <label class="mchip"><input type="radio" name="mel" value="email" checked><span>Email</span></label>
+      <label class="mchip"><input type="radio" name="mel" value="sms"><span>SMS</span></label>
+      <label class="mchip"><input type="radio" name="mel" value="beide"><span>Email and SMS</span></label>
+     </div>
+     <div class="f gap" id="emBox"><label class="sr" for="em" id="emT">Email</label><input id="em" type="email" autocomplete="email" placeholder="Your email address"></div>
+    </div>
+   </section>
+
+   <p class="msg" id="msg" role="alert"></p>
+   <div class="nav">
+    <button type="button" class="btn alt" id="prev" hidden>← Back</button>
+    <button type="button" class="btn nx" id="next">Next →</button>
+    <button type="button" class="btn nx send2" id="sendMail" hidden>
+     <span class="lbl">Send booking →</span>
+    </button>
+   </div>
+   <span id="navHome" hidden></span>
+   <div class="price" aria-live="polite">
+    <small>Estimated price</small>
+    <div class="big" id="pV">€ –</div>
+    <small class="pk" id="pK"></small>
+    <small id="pD">Enter both addresses to see the price.</small>
+   </div>
+
+   <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+   <p class="pmini" id="pMini" hidden></p>
+   <div class="mapslot" id="mapSlot"></div>
+  </div>
+
+  <div class="done" id="done" hidden>
+   <div class="dride2" aria-hidden="true">
+    <svg viewBox="0 0 320 175" class="dsvg" id="dSvg">
+     <g class="dgrid"><line x1="0" y1="40" x2="320" y2="40"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="140" x2="320" y2="140"/><line x1="70" y1="0" x2="70" y2="175"/><line x1="160" y1="0" x2="160" y2="175"/><line x1="250" y1="0" x2="250" y2="175"/></g>
+     <path d="M-10 165 C 80 145, 140 178, 330 155" stroke="#cfe0ee" stroke-width="14" fill="none"/>
+     <path id="dPath" class="drt" d="M48 132 C 110 132, 120 60, 190 66 S 270 116, 292 56" fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+     <g class="dpinA"><path d="M48 134 c-11-13-15-19-15-26a15 15 0 0 1 30 0c0 7-4 13-15 26z" fill="#14213d"/><circle cx="48" cy="108" r="6" fill="#fff"/></g>
+     <g class="dpinB"><path d="M292 58 c-11-13-15-19-15-26a15 15 0 0 1 30 0c0 7-4 13-15 26z" fill="#FDC718" stroke="#14213d" stroke-width="2.5"/><rect x="287" y="27" width="10" height="10" rx="2" fill="#14213d"/></g>
+     <g class="dcar" opacity="0">
+      <g transform="translate(-12,-7)"><rect x="0" y="0" width="24" height="14" rx="5" fill="#FDC718" stroke="#14213d" stroke-width="2.2"/><rect x="14" y="2.5" width="6" height="9" rx="1.5" fill="#cfe3f5"/><rect x="5" y="3" width="5" height="8" rx="1" fill="#14213d"/></g>
+      <set attributeName="opacity" to="1" begin="2.3s" fill="freeze"/>
+      <animateMotion begin="2.3s" dur="2.2s" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.3 1"><mpath href="#dPath"/></animateMotion>
+     </g>
+     <g class="dok"><circle cx="292" cy="92" r="15" fill="#0b6b2e"/><path d="M285 92.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <div class="dends"><span id="dFrom"></span><span id="dTo"></span></div>
+   </div>
+   <div class="dhero">
+    <h3 id="dTitle">Thank you!</h3>
+    <p id="okMsg">Your booking has been received.</p>
+   </div>
+   <div class="dcard">
+    <div class="drow"><span class="dlbl">When</span><b id="dWhen"></b></div>
+    <div class="drow"><span class="dlbl">Price</span><b id="dPrice"></b></div>
+    <div class="drow"><span class="dlbl">Booking number</span><b class="nr" id="doneNr"></b></div>
+   </div>
+   <p class="dsub" id="dStep2"></p>
+   <p class="dpay" id="donePay" hidden><b>Advance payment:</b> we will send you a payment link. Your ride is confirmed once payment is received.</p>
+   <div class="dagenda">
+    <p class="dagh">Add your ride to your calendar</p>
+    <div class="dag2">
+     <a class="dagb" id="dGcal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="7" width="40" height="37" rx="8" fill="#fff"/><path d="M4 15a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v3H4z" fill="#4285F4"/><rect x="13" y="3" width="4" height="9" rx="2" fill="#1a5fd0"/><rect x="31" y="3" width="4" height="9" rx="2" fill="#1a5fd0"/><text class="cn dcD" x="24" y="38.5" text-anchor="middle" fill="#4285F4" font-size="20">22</text></svg>Google Calendar</a>
+     <a class="dagb" id="dCal" href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5.5" y="8.5" width="37" height="34" rx="7" fill="#fff" stroke="#0d1726" stroke-width="3"/><path d="M5.5 18.5h37" stroke="#0d1726" stroke-width="3"/><rect x="13.5" y="3.5" width="4" height="9" rx="2" fill="#0d1726"/><rect x="30.5" y="3.5" width="4" height="9" rx="2" fill="#0d1726"/><text class="cn dcD" x="24" y="38.5" text-anchor="middle" fill="#0d1726" font-size="20">22</text></svg>Phone calendar</a>
+    </div>
+   </div>
+   <a class="dhome2" href="/en/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to homepage</a>
+   <p class="dnote">Free changes or cancellation up to 2 hours before departure via <a id="dChg" href="/en/rezervatie-wijzigen">Change booking</a>.</p>
+   <span id="doneTel" hidden></span>
+  </div>
+ </div>
+ <aside class="mapcol" id="mapCol"><div class="mapbox" id="mapBox"><div id="map"></div><div class="mapnote" id="mapNote">Your route appears here once both addresses are filled in.</div><div class="mapprice" id="mapP" hidden></div></div></aside>
+ </div>
+ <p class="note">We confirm your booking and the price by phone. Your details are only used for this booking.</p>
+</div>
+
+<script src="../config.js"></script>
+<script>
+(function(){
+var LANG="en"; /* taal van deze pagina (fr/en-kopieën: _i18n/build.py) */
+var AP=[{s:"Luchthaven Zaventem",r:"1930 Zaventem",lat:50.9010,lon:4.4844,p:110,t:"D"},
+{s:"Luchthaven Charleroi",r:"6041 Gosselies",lat:50.4592,lon:4.4538,p:220,t:"E"},
+{s:"Luchthaven Schiphol",r:"1118 Schiphol (NL)",lat:52.3105,lon:4.7683,p:340,t:"F"}];
+var $=function(i){return document.getElementById(i)},E=encodeURIComponent;
+/* CHAUFFEURS: komen automatisch uit de Google Sheet (adminpage > Chauffeurs). Hier niets invullen. */
+var DRIVERS={};
+var DBG=/[?&]debug=1/.test(location.search),PAGE_BUILD="2026-11-11-b";
+function dbg(t){var d=document.getElementById("dbg");if(!d){d=document.createElement("pre");d.id="dbg";d.style.cssText="white-space:pre-wrap;font:12px/1.4 monospace;background:#fff3c4;border:1px solid #e0c200;border-radius:8px;padding:8px;margin:8px 0;position:relative;z-index:5";var m=document.querySelector("main")||document.body;m.insertBefore(d,m.firstChild)}d.textContent+=t+"\n"}
+var cdrv=null,ccode="";
+var ccT=null;
+function applyCode(c,typing){
+  ccode=String(c||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,30);
+  cdrv=ccode&&DRIVERS[ccode]?{code:ccode,name:DRIVERS[ccode]}:null;
+  disc=(cdrv&&DISCOUNT>0)?{code:ccode,t:"p",v:DISCOUNT}:null;
+  var v=$("via"),I=$("ccI");
+  v.hidden=!cdrv;if(cdrv)$("viaN").textContent=cdrv.name;
+  if(cdrv){I.className="info ok";I.textContent="✓ "+(DISCOUNT>0?DISCOUNT+"%":cdrv.name)}
+  else if(ccode&&listOk&&!typing){I.className="info err";I.textContent="This code doesn’t exist. Please check it. You can still book as normal."}
+  else{I.className="info";I.textContent=""}
+  if(!typing&&$("cc")&&$("cc").value.toLowerCase()!==ccode)$("cc").value=ccode;
+  if(DBG)dbg("pagina-versie "+PAGE_BUILD+" · code uit link/veld: '"+ccode+"' · herkend: "+(cdrv?cdrv.name:"nee")+" · lijst geladen: "+listOk);
+  show()}
+/* de code uit de QR-link (?c=CODE) zoeken: eigen adres, bovenliggende pagina, verwijzer, of onthouden voor deze sessie */
+(function(){
+  var src=[],m,found="";
+  try{src.push(window.top.location.search+window.top.location.hash)}catch(e){}
+  try{src.push(window.parent.location.search+window.parent.location.hash)}catch(e){}
+  src.push(location.search+location.hash);
+  try{if(document.referrer.indexOf("?")>-1)src.push("?"+document.referrer.split("#")[0].split("?")[1])}catch(e){}
+  for(var i=0;i<src.length&&!found;i++){m=String(src[i]).match(/[?&#](?:c|chauffeur)=([A-Za-z0-9]{3,30})/);if(m)found=m[1]}
+  try{if(found)sessionStorage.setItem("vgt_c",found);else found=sessionStorage.getItem("vgt_c")||""}catch(e){}
+  ccode=found.toLowerCase();
+})();
+var CHANGE_URL="/en/rezervatie-wijzigen"; /* <-- adres van uw GoDaddy-pagina met het wijzigen/annuleren-formulier */
+var TEL="0470 24 86 86"; /* <-- UW TELEFOONNUMMER voor wijzigen/annuleren */
+/* KORTINGSCODES: maak ze met korting-code-maker.html en plak de regels hier.
+   t:"p" = percentage, t:"a" = vast bedrag in euro, until = laatste geldige dag (optioneel) */
+var CODES=[
+  /* voorbeeld: code VLAAMS10 = 10% korting */
+  {h:"cf4602cd1f59b442049b31670c1041bd86385e6d66da6ff906c34762d6b25d84",t:"p",v:10}
+];
+var W=["APPEL","BOOM","BRUG","FIETS","HUIS","KERK","LEEUW","MAAN","ROOS","STER","TAART","TULP","VLAG","VIS","WOLK","ZON","BOOT","BANK","KAT","HOND","MELK","KLOK","SOEP","BROOD"];
+function genNr(){return W[Math.floor(Math.random()*W.length)]+"-"+(10+Math.floor(Math.random()*90))}
+var PRC={price:null,km:null,tarief:"",disc:false},disc=null,DISCOUNT=20,DISC_AIRPORT=true; /* DISCOUNT = % korting met een geldige chauffeurscode; DISC_AIRPORT=false sluit luchthaven-vaste prijzen uit */
+function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
+var st={a:null,b:null},cs={a:null,b:null},tm={},km=null,tk=0,info="",map=null,mk=[],pl=[],T={A:[7.5,3],B:[8.5,3.7]};
+function fmt(n){return"€"+n.toFixed(2)}
+function lbl(x){return x.s+", "+x.r}
+/* wis-knopje (x) naast het adres */
+function clrSync(){["a","b"].forEach(function(k){var b=document.querySelector('.clr[data-clr="'+k+'"]');if(b)b.hidden=!($(k+"S").value||$(k+"N").value)})}
+function okBox(k,on){var r=$(k+"S").closest(".rf");if(r)r.classList.toggle("ok",!!on)}
+/* rode rand rond een veld met foutmelding */
+(function(){var mo=new MutationObserver(function(){["aI","bI","ccI"].forEach(function(id){var e=$(id),r=e&&e.closest(".rf");if(r)r.classList.toggle("err",/\berr\b/.test(e.className)&&!!e.textContent)})});
+ ["aI","bI","ccI"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["class"]})})})();
+function json(r){if(!r.ok)throw 0;return r.json()}
+
+/* straten zoeken in België met Google Places */
+var GKEY=window.VGT_GKEY||"",G=null,tok=null;
+function loadG(){
+  if(G)return G;
+  G=new Promise(function(res,rej){
+    window.__txg=function(){google.maps.importLibrary("places").then(res,rej)};
+    var s=document.createElement("script");
+    s.src="https://maps.googleapis.com/maps/api/js?key="+GKEY+"&loading=async&callback=__txg&v=weekly&language="+LANG+"&region=BE";
+    s.onerror=rej;document.head.appendChild(s)});
+  return G}
+function find(q){
+  return loadG().then(function(P){
+    tok=tok||new P.AutocompleteSessionToken();
+    return P.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,includedRegionCodes:["be","nl"],language:LANG,region:"be",sessionToken:tok,origin:{lat:51.22,lng:4.40}})})
+  .then(function(r){return r.suggestions.filter(function(x){return x.placePrediction}).map(function(x){
+    var p=x.placePrediction,main=p.mainText?p.mainText.text:p.text.text,sec=p.secondaryText?p.secondaryText.text:"",nr="",ty=p.types||[];
+    var place=ty.indexOf("establishment")>-1||ty.indexOf("point_of_interest")>-1||ty.indexOf("transit_station")>-1||ty.indexOf("train_station")>-1;
+    if(!place){var m=main.match(/^(.*?)\s+(\d{1,4}\s?[a-zA-Z]?)$/);if(m){main=m[1];nr=m[2].replace(/\s/g,"")}}
+    var nl=/(Nederland|Netherlands|Pays-Bas)$/.test(sec);sec=sec.replace(/,?\s*(België|Belgium|Belgique|Nederland|Netherlands|Pays-Bas)$/,"").replace(/^\d{4}(\s?[A-Z]{2})?\s*/,"");
+    return{name:main,city:sec,nr:nr,place:place,pred:p,cc:nl?"NL":"BE"}})})}
+function pickPlace(k,c){
+  var pl=c.pred.toPlace(),i=$(k+"I");$(k+"L").hidden=true;$(k+"S").value=c.name;
+  i.className="info";i.textContent="Looking up the place…";
+  pl.fetchFields({fields:["displayName","formattedAddress","location"]}).then(function(){
+    cs[k]={place:1};var N=$(k+"N");N.value="";N.disabled=true;N.placeholder="—";
+    st[k]={s:pl.displayName||c.name,r:(pl.formattedAddress||"").replace(/,\s*(België|Belgium|Belgique|Nederland|Netherlands|Pays-Bas)\s*$/,""),lat:pl.location.lat(),lon:pl.location.lng()};
+    i.className="info";i.textContent="";$(k+"S").value=lbl(st[k]);okBox(k,1);update()
+  }).catch(function(){i.className="info err";i.textContent="Place not found. Please try again."})}
+
+function setup(k){
+  var inp=$(k+"S"),ul=$(k+"L"),t;$(k+"N").dataset.ph=$(k+"N").placeholder;
+  function msg(s,e){var i=$(k+"I");i.textContent=s;i.className="info"+(e?" err":"")}
+  inp.addEventListener("input",function(){
+    var N=$(k+"N");if(N.disabled){N.disabled=false;N.placeholder=N.dataset.ph||""}cs[k]=null;st[k]=null;okBox(k,0);msg("");update();clearTimeout(t);
+    var q=inp.value.trim();if(q.length<3){ul.hidden=true;return}
+    t=setTimeout(function(){
+      find(q).then(function(list){
+        ul.innerHTML="";var seen={},n=0;
+        list.forEach(function(c){var key=c.name+"|"+c.city;if(seen[key]||n>=8)return;seen[key]=1;n++;
+          var li=document.createElement("li");li.tabIndex=0;li.innerHTML="";
+          li.appendChild(document.createTextNode(c.name+", "+c.city+(c.cc==="NL"?", Netherlands":", Belgium")));
+          var pick=function(){if(c.place){pickPlace(k,c);return}cs[k]=c;inp.value=c.name+", "+c.city;ul.hidden=true;
+            if(c.nr)$(k+"N").value=c.nr;var m=q.match(/(?:^|\s)(\d{1,3}[a-z]?)(?=\s|,|$)/i);if(m&&!$(k+"N").value)$(k+"N").value=m[1];
+            if($(k+"N").value.trim())go(k);else $(k+"N").focus()};
+          li.onclick=pick;li.onkeydown=function(e){if(e.key==="Enter")pick()};ul.appendChild(li)});
+        ul.hidden=!n;
+        if(!n)msg("No street found. Check the spelling or also type the town.",1);
+      }).catch(function(){msg("Search isn’t working right now. Try again later or call us.",1)});
+    },350);
+  });
+  $(k+"N").addEventListener("input",function(){if(!(st[k]&&st[k].p)){st[k]=null;okBox(k,0)}update();clearTimeout(tm[k]);tm[k]=setTimeout(function(){go(k)},700)});
+}
+setup("a");setup("b");
+document.addEventListener("click",function(e){if(!e.target.closest(".f")){$("aL").hidden=true;$("bL").hidden=true}});
+
+/* exact adres (huisnummer + postcode) bepalen */
+function go(k){
+  var c=cs[k],n=$(k+"N").value.trim();
+  if(!c||c.place||!n||(st[k]&&st[k].p))return;
+  var i=$(k+"I");
+  loadG().then(function(){return new google.maps.Geocoder().geocode({address:c.name+" "+n+", "+c.city+(c.cc==="NL"?", Netherlands":", Belgium"),componentRestrictions:{country:c.cc||"BE"}})})
+  .then(function(res){
+    if(cs[k]!==c||$(k+"N").value.trim()!==n)return;
+    var r=res.results[0];if(!r)throw 0;
+    var zip="",sub="",loc="";
+    r.address_components.forEach(function(a){var t=a.types;
+      if(t.indexOf("postal_code")>-1)zip=a.long_name;
+      if(t.indexOf("sublocality")>-1||t.indexOf("sublocality_level_1")>-1)sub=a.long_name;
+      if(t.indexOf("locality")>-1)loc=a.long_name});
+    st[k]={s:c.name+" "+n,r:(zip+" "+(sub||loc||c.city)).trim(),lat:r.geometry.location.lat(),lon:r.geometry.location.lng()};
+    i.className="info";i.textContent="";$(k+"S").value=c.name+", "+st[k].r;okBox(k,1);update();
+  }).catch(function(){if(cs[k]===c){i.className="info err";i.textContent="Address not found. Check the house number."}});
+}
+/* luchthaven: geen knoppen meer; ligt de bestemming binnen 2,5 km van een luchthaven, dan geldt de vaste prijs */
+function apOf(x){if(!x)return null;if(x.p)return x;for(var i=0;i<AP.length;i++){if(dkm(x,AP[i])<2.5)return AP[i]}return null}
+
+/* kaart, route, afstand en prijs */
+var lastB=null,mq=window.matchMedia?matchMedia("(max-width:940px)"):{matches:false};
+function placeMap(){var t=$(mq.matches?"mapSlot":"mapCol"),b=$("mapBox");if(b.parentNode!==t){t.appendChild(b);setTimeout(refit,120)}}
+function refit(){ /* route altijd volledig in beeld, niet te ver ingezoomd */
+  if(!map||!lastB||!window.google)return;
+  var pad=mq.matches?{top:52,right:26,bottom:26,left:26}:{top:64,right:48,bottom:48,left:48};
+  try{google.maps.event.trigger(map,"resize");map.fitBounds(lastB,pad);
+    google.maps.event.addListenerOnce(map,"idle",function(){if(map.getZoom()>16)map.setZoom(16)})}catch(e){}}
+function getMap(){return loadG().then(function(){return google.maps.importLibrary("maps")}).then(function(M){
+  if(!map)map=new M.Map($("map"),{center:{lat:51.22,lng:4.40},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,gestureHandling:mq.matches?"cooperative":"greedy"});return map})}
+if(mq.addEventListener)mq.addEventListener("change",placeMap);
+(function(){var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){placeMap();refit()},200)})})();
+function clearRoute(){mk.concat(pl).forEach(function(x){x.setMap(null)});mk=[];pl=[];lastB=null;$("mapNote").className="mapnote"}
+function drawRoute(path,a,b){getMap().then(function(m){
+  clearRoute();$("mapNote").className="mapnote hide";
+  pl.push(new google.maps.Polyline({path:path,strokeColor:"#14213d",strokeWeight:7,map:m}));
+  pl.push(new google.maps.Polyline({path:path,strokeColor:"#ffc61a",strokeWeight:3,zIndex:2,map:m}));
+  [[a,"A"],[b,"B"]].forEach(function(p){mk.push(new google.maps.Marker({position:{lat:p[0].lat,lng:p[0].lon},map:m,
+    label:{text:p[1],color:"#14213d",fontWeight:"700"},icon:{path:google.maps.SymbolPath.CIRCLE,scale:13,fillColor:"#ffc61a",fillOpacity:1,strokeColor:"#14213d",strokeWeight:3}}))});
+  var bd=new google.maps.LatLngBounds();path.forEach(function(p){bd.extend(p)});lastB=bd;refit()}).catch(function(){})}
+function viaG(a,b){
+  var o={lat:a.lat,lng:a.lon},d={lat:b.lat,lng:b.lon};
+  return loadG().then(function(){return google.maps.importLibrary("routes")}).then(function(R){
+    return Promise.resolve().then(function(){return R.Route.computeRoutes({origin:o,destination:d,travelMode:"DRIVING",fields:["distanceMeters","path"]})})
+    .then(function(r){var x=r.routes[0];return{km:x.distanceMeters/1000,path:x.path.map(function(p){return{lat:p.lat,lng:p.lng}})}})
+    .catch(function(){return new R.DirectionsService().route({origin:o,destination:d,travelMode:"DRIVING"}).then(function(r){
+      var x=r.routes[0];return{km:x.legs[0].distance.value/1000,path:x.overview_path.map(function(p){return{lat:p.lat(),lng:p.lng()}})}})})})}
+function osrm(a,b){
+  return fetch("https://router.project-osrm.org/route/v1/driving/"+a.lon+","+a.lat+";"+b.lon+","+b.lat+"?overview=full&geometries=geojson").then(json).then(function(j){
+    var x=j.routes[0];return{km:x.distance/1000,path:x.geometry.coordinates.map(function(c){return{lat:c[1],lng:c[0]}})}})}
+function getRoute(a,b){return viaG(a,b).catch(function(){return osrm(a,b)})}
+function tarief(){var v=$("tm").value;if(!v)return"A";var h=parseInt(v.split(":")[0],10);return(h>=22||h<6)?"B":"A"}
+function miniPrice(p,kt){var e=$("pMini");if(!e)return;if(!p){e.hidden=true;e.textContent="";return}e.innerHTML="Estimated price: <b>"+esc(p)+"</b>"+(kt?" · "+esc(kt):"");e.hidden=false}
+function mapPrice(p,k,d,kt){var e=$("mapP");if(!e)return;if(!p){e.hidden=true;return}e.innerHTML='<span class="pr"><b>'+esc(p)+'</b><span class="km">'+esc(k)+' km</span></span>'+(d?"<small>"+esc(d)+"</small>":"")+(kt?'<small class="k">'+esc(kt)+"</small>":"");e.hidden=false}
+function show(){
+  var V=$("pV"),D=$("pD");mapPrice("");miniPrice("");$("pK").className="pk";$("pK").innerHTML="";PRC={price:null,km:null,tarief:"",disc:false};
+  if(!st.a||!st.b){V.textContent="€ –";D.textContent="Enter both addresses to see the price.";info="";return}
+  if(km===null){V.textContent="…";D.textContent="Calculating distance and price…";return}
+  if(km===false){V.textContent="€ –";D.textContent="Distance could not be calculated. Feel free to call us.";info="";return}
+  var kk=Math.round(km*10)/10,k=kk.toFixed(1),t=tarief(),base,fx=apOf(st.b);
+  if(fx){base=fx.p;D.textContent=k+" km · Fare "+fx.t+" · fixed price "+fx.s.replace("Luchthaven ","");info="Afstand: "+k+" km · Tarief "+fx.t+" (vaste prijs luchthaven)"}
+  else{var x=T[t];base=Math.round((x[0]+kk*x[1])*100)/100;D.textContent=k+" km · Fare "+t+" · excl. waiting time";info="Afstand: "+k+" km · Tarief "+t+" (exclusief wachttijd)"}
+  var dd=disc&&(DISC_AIRPORT||!fx)?disc:null,fin=base;
+  if(dd){
+    fin=Math.round(base*(1-dd.v/100)*100)/100;var sv=Math.round((base-fin)*100)/100;
+    $("pK").innerHTML="<b>Congratulations!</b> You get "+dd.v+"% off: −"+fmt(sv)+" (was "+fmt(base)+")";$("pK").className="pk on";
+    info+="\nKorting: "+dd.v+"% via code "+dd.code+" (−"+fmt(sv)+")\nPrijs voor korting: "+fmt(base);
+  }
+  PRC={price:fin,km:kk,tarief:(fx?fx.t:t),disc:!!dd};
+  V.textContent=(!dd&&fx)?"€"+fx.p:fmt(fin);
+  mapPrice(V.textContent,k,D.textContent.replace(/^[\d.,]+ km · /,""),dd?DISCOUNT+"% off (was "+fmt(base)+")":"");
+  miniPrice(V.textContent,dd?"incl. "+DISCOUNT+"% off":"");
+}
+
+var FAR=30,ANT={lat:51.2194,lon:4.4025},far=false;
+function dkm(a,b){var r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lon-a.lon)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)*Math.sin(y/2);return 12742*Math.asin(Math.sqrt(h))}
+var farKm={};
+function setFar(f,k){
+  if(k)$("farKm").textContent=" ("+Math.round(k)+" km)";
+  if(f===far)return;far=f;$("far").hidden=!f;$("far1").hidden=!f;
+  melSync();
+  payVis(true);refreshTabs()}
+function checkFar(){
+  var a=st.a;
+  if(!a){setFar(false);return}
+  var key=a.lat.toFixed(4)+","+a.lon.toFixed(4);
+  if(farKm[key]!==undefined){setFar(farKm[key]>FAR,farKm[key]);return}
+  var sl=dkm(ANT,a);
+  setFar(sl>FAR,sl);
+  if(sl<18||sl>FAR){farKm[key]=sl;return} /* duidelijk dichtbij of al ver: geen extra route-aanvraag nodig */
+  getRoute(ANT,a).then(function(r){farKm[key]=Math.max(r.km,sl);if(st.a===a)setFar(farKm[key]>FAR,farKm[key])}).catch(function(){})
+}
+function clearStale(){var m=$("msg");if(!m||!m.textContent||typeof curS==="undefined"||typeof SUB==="undefined"||!SUB)return;var t=m.textContent,c=chkSub(curS,SUB[curS]||1);if(curS===1&&km===null&&/price is still being calculated/.test(t)&&!c)return;if(c!==t)m.textContent=""}
+function update(){
+  checkFar();var id=++tk;km=null;refreshTabs();clearStale();
+  if(!st.a||!st.b){clearRoute();show();return}
+  show();
+  getRoute(st.a,st.b).then(function(r){if(id!==tk)return;km=r.km;show();clearStale();drawRoute(r.path,st.a,st.b)})
+  .catch(function(){if(id!==tk)return;km=false;show()});
+}
+$("tm").addEventListener("input",show);$("tm").addEventListener("change",show);
+placeMap();getMap().catch(function(){$("mapNote").textContent="The map could not be loaded."});
+
+$("doneTel").textContent=TEL;$("dChg").href=CHANGE_URL;
+/* agenda: .ics (iPhone, Outlook, Mac) en Google Agenda */
+function calLinks(nr){
+  var d=$("dt").value,t=$("tm").value;if(!d||!t)return;
+  var x=d.split("-"),y=t.split(":"),st0=new Date(+x[0],+x[1]-1,+x[2],+y[0],+y[1]);
+  var dur=Math.max(30,Math.round(15+(km||10)*1.3)),en=new Date(st0.getTime()+dur*60000);
+  var f=function(z){return z.getFullYear()+p2(z.getMonth()+1)+p2(z.getDate())+"T"+p2(z.getHours())+p2(z.getMinutes())+"00"};
+  var from=st.a?lbl(st.a):"",to=st.b?lbl(st.b):"";
+  document.querySelectorAll(".dcD").forEach(function(e){e.textContent=st0.getDate()});
+  var title="Taxi VlaamsGoTaxi ("+nr+")";
+  var desc="Booking number: "+nr+"\nFrom: "+from+"\nTo: "+to+"\nEstimated price: "+$("pV").textContent+"\nQuestions: "+TEL+"\nChange or cancel (up to 2 hours before departure): https://vlaamsgotaxi.be/en/rezervatie-wijzigen";
+  var esc2=function(v){return String(v).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")};
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VlaamsGoTaxi//Reservatie//NL","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    "UID:"+nr+"@vlaamsgotaxi.be","DTSTAMP:"+f(new Date()),"DTSTART:"+f(st0),"DTEND:"+f(en),
+    "SUMMARY:"+esc2(title),"LOCATION:"+esc2(from),"DESCRIPTION:"+esc2(desc),
+    "BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:"+esc2("Your taxi arrives in 1 hour"),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  /* telefoonagenda (iPhone/Samsung/Outlook): echt .ics-bestand via Apps Script (text/calendar), anders data-link */
+  if(SCRIPT_URL){
+    $("dCal").href=SCRIPT_URL+"?a=ics&nr="+encodeURIComponent(nr)+"&s="+f(st0)+"&e="+f(en)+"&van="+encodeURIComponent(from)+"&naar="+encodeURIComponent(to)+"&p="+encodeURIComponent($("pV").textContent)+"&taal="+LANG;
+    $("dCal").removeAttribute("download")}
+  else{$("dCal").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);$("dCal").setAttribute("download","vlaamsgotaxi-"+nr+".ics")}
+  $("dGcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+f(st0)+"/"+f(en)+"&ctz=Europe/Brussels&location="+encodeURIComponent(from)+"&details="+encodeURIComponent(desc.replace(/\\n/g,"\n"));
+}
+var SCRIPT_URL=window.VGT_SCRIPT_URL||"";var listOk=!SCRIPT_URL; /* <-- Apps Script web app-adres (optioneel): chauffeurslijst uit de Google Sheet */
+if(SCRIPT_URL){
+  fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"publicDrivers"})})
+  .then(function(r){return r.json()}).then(function(j){
+    if(DBG)dbg("sunucu: ok="+j.ok+(j.error?" fout="+j.error:"")+" · codes: "+((j.drivers||[]).map(function(d){return d.c}).join(", ")||"(geen)")+" · korting="+j.discount);
+    if(!j.ok)return;listOk=true;DRIVERS={};j.drivers.forEach(function(d){DRIVERS[String(d.c).toLowerCase()]=d.n});if(typeof j.discount==="number"&&j.discount>=0&&j.discount<=100)DISCOUNT=j.discount;
+    applyCode(ccode);
+  }).catch(function(e){if(DBG)dbg("sunucu niet bereikbaar: "+e)});
+}
+document.querySelectorAll(".clr").forEach(function(b){b.addEventListener("click",function(){
+  var k=b.dataset.clr,S=$(k+"S"),N=$(k+"N"),I=$(k+"I"),L=$(k+"L");
+  N.value="";S.value="";N.dispatchEvent(new Event("input",{bubbles:true}));S.dispatchEvent(new Event("input",{bubbles:true}));
+  if(I){I.className="info";I.textContent=""}if(L)L.hidden=true;clrSync();S.focus()})});
+setInterval(clrSync,800);
+applyCode(ccode);$("cc").addEventListener("input",function(){var v=this.value;applyCode(v,true);clearTimeout(ccT);ccT=setTimeout(function(){applyCode($("cc").value)},1500)});$("cc").addEventListener("blur",function(){clearTimeout(ccT);applyCode(this.value)});
+
+var d=new Date();$("dt").min=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+/* minimaal 45 minuten vooraf reserveren; datum en uur staan standaard op het eerste mogelijke kwartier */
+var RULE45=false; /* 45-minutenregel: uitgeschakeld op 20-11-2026 (later opnieuw bekijken) */
+var MINV=45;
+function p2(n){return("0"+n).slice(-2)}
+function firstSlot(){var t=new Date(Date.now()+MINV*60000),m=t.getMinutes(),r=Math.ceil(m/15)*15;t.setMinutes(r,0,0);return t}
+function setSlot(){var t=firstSlot();$("dt").value=t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate());$("tm").value=p2(t.getHours())+":"+p2(t.getMinutes())}
+function whenTs(){var a=$("dt").value,b=$("tm").value;if(!a||!b)return null;var x=a.split("-"),y=b.split(":");return new Date(+x[0],+x[1]-1,+x[2],+y[0],+y[1]).getTime()}
+function tooSoon(){if(!RULE45)return false;var w=whenTs();return w!==null&&w<Date.now()+MINV*60000-60000}
+var SOONMSG="Book at least 45 minutes ahead. Urgent? Call us: "+TEL+".";
+function whenCheck(){var I=$("whI");if(!I)return;var bad=tooSoon();I.className=bad?"info err":"info";I.innerHTML=bad?'Book at least 45 minutes ahead. Urgent? <a href="tel:+32470248686">Call us: '+esc(TEL)+'</a>':"";$("dt").classList.toggle("bad",bad);$("tm").classList.toggle("bad",bad);var h=I.parentNode.querySelector(".hint");if(h)h.hidden=bad}
+/* standaard: vandaag en het eerste volle uur dat minstens 1 uur na nu ligt (02:24 -> 04:00) */
+function defaultSlot(){var t=new Date(Date.now()+60*60000);if(t.getMinutes()||t.getSeconds())t.setHours(t.getHours()+1,0,0,0);else t.setMinutes(0,0,0);
+  $("dt").value=t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate());$("tm").value=p2(t.getHours())+":00"}
+if(!$("dt").value&&!$("tm").value){if(RULE45)setSlot();else defaultSlot()}
+["dt","tm"].forEach(function(id){$(id).addEventListener("change",whenCheck);$(id).addEventListener("blur",whenCheck)});
+
+/* versturen */
+function text(nr,cust){
+  return "Reservatie "+(nr||"")+(cdrv?"\nChauffeur: "+cdrv.name+" ("+cdrv.code+")":(cust?"":"\nChauffeur: ŞOFÖR ATAMASI YAPILMALIDIR ("+(ccode?"ingevoerde code niet herkend: "+ccode:"anonieme aanvraag")+")"))+"\nOphaal: "+lbl(st.a)+"\nAfzet: "+lbl(st.b)+"\nDatum: "+$("dt").value+" om "+$("tm").value+
+  "\nPersonen: "+$("pp").value+"\nNaam: "+$("nm").value+"\nTel: "+$("ph").value+($("em").value.trim()?"\nE-mail: "+$("em").value.trim():"")+"\n"+info+"\nGeschatte prijs: "+$("pV").textContent+
+  "\nBetaling: "+document.querySelector("input[name=pay]:checked").value+(far?"\nLET OP: ophaaladres is meer dan "+FAR+" km van Antwerpen centrum. Betaling vooraf vereist: betaallink sturen.":"")+($("op").value?"\nOpmerking: "+$("op").value:"")}
+function auto(nr){
+  return "Beste "+$("nm").value.trim()+",\n\nBedankt voor uw reservatie bij VlaamsGoTaxi. Uw reservatienummer is "+nr+".\n\n"+text(nr,true)+
+  "\n\nWij bevestigen uw reservatie en de prijs telefonisch."+(far?" Omdat uw ophaaladres meer dan "+FAR+" km van Antwerpen centrum ligt, vragen wij betaling vooraf. U ontvangt van ons een betaallink.":"")+
+  "\nWijzigen of annuleren kan tot 2 uur voor vertrek, telefonisch op "+TEL+" of via "+new URL(CHANGE_URL,location.href).href+" (vermeld uw reservatienummer).\n\nVlaamsGoTaxi"}
+/* ===== wizard: tabs, validatie, overzicht, betaalmethoden ===== */
+var ICON={
+ cash:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ card:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 14.5h3.5"/></svg>',
+ link:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
+ bc:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/></svg>'};
+var STEPIC=['<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.4 6-10.5a6 6 0 1 0-12 0C6 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg>','<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>','<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg>'],CHECKIC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+/* BETAALMETHODEN. Later een online methode (bv. Bancontact) activeren? Zet enabled:true.
+   when: "near" = enkel gewone ritten, "far" = enkel ritten met betaling vooraf, "always" = altijd zichtbaar.
+   value moet met "Online" beginnen voor online betalingen (die worden dan als "vooraf" behandeld). */
+var PAYMENTS=[
+ {value:"Cash",label:"Cash",desc:"Pay the driver in cash",icon:ICON.cash,when:"near",enabled:true},
+ {value:"Bankkaart in de wagen",label:"Card",desc:"Pay by card in the car",icon:ICON.card,when:"near",enabled:true},
+ {value:"Online betaling vooraf (betaallink)",label:"Online in advance",desc:"You receive a payment link by email",icon:ICON.link,when:"far",enabled:true},
+ {value:"Online betaling: Bancontact",label:"Bancontact",desc:"Pay online directly",icon:ICON.bc,when:"always",enabled:false}
+];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function buildPay(){
+  $("payList").innerHTML=PAYMENTS.map(function(p){
+    return'<label class="pay-o'+(p.enabled?"":" soon")+'" data-when="'+p.when+'"><input type="radio" name="pay" value="'+esc(p.value)+'"'+(p.enabled?"":" disabled")+'><div class="box">'+p.icon+'<b>'+esc(p.label)+(p.enabled?"":' <span class="badge">Coming soon</span>')+'</b><small>'+esc(p.desc)+'</small></div></label>'}).join("")}
+function payVis(force){
+  var all=document.querySelectorAll("#payList .pay-o"),c=document.querySelector("input[name=pay]:checked");
+  Array.prototype.forEach.call(all,function(l){var w=l.dataset.when;l.hidden=!(w==="always"||(far?w==="far":w==="near"))});
+  if(force||!c||c.closest("label").hidden||c.disabled){
+    var pick=null;
+    Array.prototype.forEach.call(all,function(l){var r=l.querySelector("input");if(!pick&&!l.hidden&&!r.disabled&&(!far||r.value.indexOf("Online")===0))pick=r});
+    if(pick)pick.checked=true}}
+var curS=1,seen={};
+/* meldingskeuze: e-mail / sms / beide */
+function melV(){var r=document.querySelector("input[name=mel]:checked");return r?r.value:"email"}
+/* telefoonnummer: Belgisch, Nederlands of internationaal (+landcode) formaat, geen nep-reeksen */
+function telNorm(v){var t=String(v||"").replace(/[\s.\-\/()]/g,"");if(/^00/.test(t))t="+"+t.slice(2);return t.replace(/^\+(32|31)0/,"+$1")}
+function okTel(v){
+  var t=telNorm(v);if(!/^\+?\d+$/.test(t))return false;
+  var d=t.replace("+","");
+  var l8=d.slice(-8);if(/(\d)\1{5,}/.test(d)||"0123456789".indexOf(l8)>-1||"9876543210".indexOf(l8)>-1)return false;
+  if(t.charAt(0)==="+"){
+    if(/^\+32/.test(t))return/^\+32(4\d{8}|[1-9]\d{7})$/.test(t);
+    if(/^\+31/.test(t))return/^\+31[1-9]\d{8}$/.test(t);
+    return/^\+[1-9]\d{7,14}$/.test(t)}
+  if(/^04/.test(t))return/^04\d{8}$/.test(t);
+  return/^0[1-9]\d{7,8}$/.test(t)}
+var TELMSG="This phone number is not valid. E.g. 0470 12 34 56 (Belgium), 06 41 23 87 65 (Netherlands) or +44 7700 900123 (abroad).";
+function telCheck(show){var v=$("ph").value.trim(),ok=!v||okTel(v),I=$("phI");
+  if(!ok&&show){I.className="info err";I.textContent=TELMSG}else if(ok){I.className="info";I.textContent=""}
+  $("ph").classList.toggle("bad",!ok&&!!show);return ok}
+function okGsm(s){
+  var t=String(s||"").replace(/[^\d+]/g,"");
+  if(t.indexOf("00")===0)t="+"+t.slice(2);
+  if(t.charAt(0)==="+"){var cc=t.slice(1,3),rest=t.slice(3).replace(/^0/,"");return(cc==="32"&&/^4\d{8}$/.test(rest))||(cc==="31"&&/^6\d{8}$/.test(rest))}
+  return/^04\d{8}$/.test(t)||/^06\d{8}$/.test(t)}
+function melSync(){
+  var m=melV(),needE=m!=="sms"||far;
+  $("emBox").hidden=!needE;$("em").placeholder=(far&&m==="sms")?"Email address (needed for advance payment)":"Your email address"}
+document.querySelectorAll("input[name=mel]").forEach(function(r){r.addEventListener("change",melSync)});
+var phT=null;$("ph").addEventListener("input",function(){clearTimeout(phT);var I=$("phI");I.className="info";I.textContent="";$("ph").classList.remove("bad");phT=setTimeout(function(){telCheck(true)},1800)});$("ph").addEventListener("blur",function(){clearTimeout(phT);if($("ph").value.trim())telCheck(true)});
+melSync();
+function setHH(){var h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",h.offsetHeight+"px")}
+setHH();window.addEventListener("resize",setHH);window.addEventListener("load",setHH);
+["aL","bL"].forEach(function(id){var u=$(id);if(u&&window.MutationObserver)new MutationObserver(function(){if(!u.hidden&&u.scrollIntoView)u.scrollIntoView({block:"nearest"})}).observe(u,{attributes:true,attributeFilter:["hidden"]})});
+/* substappen: stap 1 = waar (1) + wanneer (2), stap 2 = contact (1) + bevestiging (2) */
+var NSUB={1:2,2:2},SUB={1:1,2:1};
+function chkSub(n,s){
+  if(n===1&&s===1){
+    if(!st.a&&cs.a&&$("aN").value.trim())return"One moment, checking the pickup address.";
+    if(!st.b&&st.a&&cs.b&&$("bN").value.trim())return"One moment, checking the destination.";
+    if(!st.a)return"Pickup address: choose a street or place from the list and, for a street, enter the house number.";
+    if(!st.b)return"Destination: choose a street or place from the list and, for a street, enter the house number.";
+    return""}
+  if(n===1&&s===2){if(!$("dt").value||!$("tm").value)return"Enter the date and time.";if(tooSoon())return"Choose a later time.";return""}
+  if(n===2&&s===1){if(!$("nm").value.trim()||!$("ph").value.trim())return"Enter your name and phone number.";if(!okTel($("ph").value))return"Check the phone number.";return""}
+  if(n===2&&s===2)return"";
+  if(n===3){if(!document.querySelector("input[name=pay]:checked"))return"Choose a payment method.";var e=$("em").value.trim(),m=melV();
+    if((m==="email"||m==="beide")&&!e)return m==="beide"?"Enter your email address for the email confirmation.":"Enter your email address, or choose confirmation by SMS.";
+    if(melV()!=="email"&&!okGsm($("ph").value))return"SMS needs a Belgian (04..) or Dutch (06..) mobile number. Change your phone number or choose confirmation by email.";
+    if(melV()==="beide"&&!e)return"Enter your email address, or choose SMS only.";
+    if(far&&!e)return"For advance payment an email address is required so we can send you the payment link.";
+    if(e&&!/^\S+@\S+\.\S+$/.test(e))return"Check the email address.";
+    return""}
+  return""}
+function firstBad(n){if(!NSUB[n])return 0;for(var s=1;s<=NSUB[n];s++){if(chkSub(n,s))return s}return 0}
+function cardState(){
+  var c=$("card"),a=curS===1&&(SUB[1]||1)===1,last=curS===3;
+  c.classList.toggle("s1a",a);c.classList.toggle("plast",last);c.classList.toggle("pmid",!a&&!last);$("mapBox").classList.toggle("nop",!a);
+  /* eerste scherm: knop direct onder de velden (boven de kaart op gsm) */
+  var nav=c.querySelector(".nav"),m=$("msg"),slot=$("mapSlot"),home=$("navHome");
+  var s1=$("p1").querySelector('.sub[data-sub="1"]');
+  if(a){if(nav.parentNode!==s1){s1.appendChild(m);s1.appendChild(nav)}}
+  else if(nav.previousElementSibling!==m||m.parentNode!==home.parentNode){home.parentNode.insertBefore(m,home);home.parentNode.insertBefore(nav,home)}
+  /* prijs altijd direct onder de knoppen */
+  var pr=c.querySelector(".price"),pm=$("pMini");if(pr&&nav.nextElementSibling!==pr){nav.parentNode.insertBefore(pm,nav.nextSibling);nav.parentNode.insertBefore(pr,pm)}}
+cardState();
+function setSub(n,s){
+  SUB[n]=s;setTimeout(cardState,0);
+  if(n===2&&s===2)renderSum();
+  var t2=$("t2")&&$("t2").querySelector("span");if(t2)t2.textContent=(n===2&&s===2)?"Summary":"Your details";Array.prototype.forEach.call($("p"+n).querySelectorAll(".sub"),function(el){el.hidden=+el.dataset.sub!==s});
+  $("prev").hidden=(n===1&&s===1);
+  if(n===1&&s===1)setTimeout(refit,80)}
+function chk(n){
+  if(n===1)return chkSub(1,1)||chkSub(1,2);
+  if(n===2)return chkSub(2,1)||chkSub(2,2);
+  return chkSub(3,1)}
+function lockN(i){for(var k=1;k<i;k++){if(chk(k)!=="")return k}return 0}
+function gate(n){for(var k=1;k<n;k++){var m=chk(k);if(m)return m}
+  if(n>1&&km===null)return"One moment, the price is still being calculated.";return""}
+function refreshTabs(){
+  for(var i=1;i<=3;i++){
+    var t=$("t"+i),on=i===curS,v=seen[i]&&!on,good=v&&chk(i)==="",bad=v&&!good,lk=lockN(i)>0;
+    t.className="step"+(on?" on":"")+(good?" ok":"")+(bad?" bad":"")+(lk?" lock":"");
+    t.setAttribute("aria-disabled",lk?"true":"false");
+    t.querySelector("i").innerHTML=good?CHECKIC:(bad?"!":STEPIC[i-1])}}
+function renderSum(){
+  var L=function(x){return x?esc(lbl(x)):"–"},d=$("dt").value?$("dt").value.split("-").reverse().join("-"):"–",em=$("em").value.trim(),op=$("op").value.trim();
+  $("sum").innerHTML='<div class="sum"><div class="sh"><b>Your ride</b><button type="button" data-s="1">Change</button></div><dl>'
+   +'<dt>Pickup</dt><dd>'+L(st.a)+'</dd><dt>Destination</dt><dd>'+L(st.b)+'</dd><dt>When</dt><dd>'+esc(d)+' at '+esc($("tm").value||"–")+'</dd><dt>Passengers</dt><dd>'+esc($("pp").value)+'</dd>'+(cdrv?'<dt>Driver</dt><dd>'+esc(cdrv.name)+'</dd>':'')+'</dl></div>'
+   +'<div class="sum"><div class="sh"><b>Your details</b><button type="button" data-s="2">Change</button></div><dl>'
+   +'<dt>Name</dt><dd>'+esc($("nm").value.trim()||"–")+'</dd><dt>Phone</dt><dd>'+esc($("ph").value.trim()||"–")+'</dd>'
+   +(op?'<dt>Note</dt><dd>'+esc(op)+'</dd>':'')+'</dl></div>'
+}
+function payLbl(){var c=document.querySelector("input[name=pay]:checked");if(!c)return"–";var o=c.closest(".pay-o"),b=o&&o.querySelector("b");return b?b.textContent:c.value}
+function goTab(n,user,sub){
+  if(n<1||n>3)return;
+  if(user&&n>curS){var g=gate(n);if(g){$("msg").style.color="";$("msg").textContent=g;return}}
+  seen[curS]=true;curS=n;
+  for(var i=1;i<=3;i++){var t=$("t"+i);$("p"+i).hidden=i!==n;t.setAttribute("aria-selected",i===n?"true":"false");t.tabIndex=i===n?0:-1}
+  $("prev").hidden=n===1;$("next").hidden=n===3;$("sendMail").hidden=n!==3;
+  $("msg").textContent="";
+  if(NSUB[n])setSub(n,sub||firstBad(n)||1);else $("prev").hidden=false;
+  if(n===3)melSync();
+  cardState();
+  refreshTabs();
+  if(user){var r=$("card").getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.pageYOffset+r.top-70,behavior:"smooth"})}}
+function ok(){
+  var m="";
+  for(var i=1;i<=3&&!m;i++){m=chk(i);if(m&&i!==curS)goTab(i)}
+  if(!m&&km===null)m="One moment, the price is still being calculated.";
+  $("msg").style.color="";$("msg").textContent=m;if(m)showInline();return!m}
+buildPay();payVis(true);
+$("wiz").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(b&&b.dataset.s){e.stopPropagation();goTab(+b.dataset.s,true,+(b.dataset.sub||0)||(+b.dataset.s<curS?1:0))}});
+$("t1").parentNode.addEventListener("keydown",function(e){
+  var k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;
+  var n=Math.min(3,Math.max(1,curS+k));goTab(n,true);$("t"+curS).focus();e.preventDefault()});
+function showInline(){if(curS===2&&!okTel($("ph").value)&&$("ph").value.trim())telCheck(true);if(curS===1&&tooSoon())whenCheck()}
+function toCard(){var r=$("card").getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.pageYOffset+r.top-70,behavior:"smooth"})}
+$("next").onclick=function(){
+  var s=SUB[curS],m;
+  if(NSUB[curS]&&s<NSUB[curS]){
+    m=chkSub(curS,s)||(curS===1&&km===null?"One moment, the price is still being calculated.":"");
+    if(m){$("msg").style.color="";$("msg").textContent=m;showInline();return}
+    seen[curS]=true;$("msg").textContent="";setSub(curS,s+1);refreshTabs();toCard();return}
+  m=chk(curS);if(m){$("msg").style.color="";$("msg").textContent=m;return}goTab(curS+1,true,1)};
+$("prev").onclick=function(){
+  if(NSUB[curS]&&SUB[curS]>1){$("msg").textContent="";setSub(curS,SUB[curS]-1);toCard();return}
+  var n=curS-1;goTab(n,true,NSUB[n]||0)};
+$("card").addEventListener("input",function(){refreshTabs();clrSync();if($("msg").textContent&&!$("sendMail").disabled&&chkSub(curS,SUB[curS]||1)==="")$("msg").textContent=""});$("card").addEventListener("change",refreshTabs);
+refreshTabs();
+/*SEND_START*/
+var FKEY="VUL_HIER_UW_WEB3FORMS_SLEUTEL_IN"; /* reserve: enkel gebruikt als de Google Sheet niet bereikbaar is (gratis sleutel op web3forms.com) */
+function DET(e){return e&&e.name==="AbortError"?" (time-out)":e&&e.error==="pin"?" (de Apps Script-versie is niet bijgewerkt: maak een nieuwe versie van de implementatie)":e&&e.error==="unknown action"?" (oude Apps Script-versie)":e&&(e.error||e.message)?" ("+String(e.error||e.message).slice(0,160)+")":""}
+function api(b){
+  var AC=new AbortController(),t=setTimeout(function(){AC.abort()},25000);
+  return fetch(SCRIPT_URL,{method:"POST",signal:AC.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){clearTimeout(t);return r.json()})}
+function payload(){
+  return {datum:$("dt").value,uur:$("tm").value,ophaal:lbl(st.a),afzet:lbl(st.b),km:PRC.km,tarief:PRC.tarief,prijs:PRC.price,korting:PRC.disc?DISCOUNT:0,
+    betaling:document.querySelector("input[name=pay]:checked").value,vooraf:far,naam:$("nm").value.trim(),telefoon:$("ph").value.trim(),email:$("em").value.trim(),
+    personen:$("pp").value,opmerking:$("op").value.trim(),code:ccode,website:$("hp").value,melding:melV(),taal:LANG}}
+$("sendMail").onclick=function(){
+  if(!ok())return;
+  var b=this,m=$("msg"),L=b.querySelector(".lbl");m.style.color="";m.textContent="";
+  b.disabled=true;L.textContent="Sending…";
+  var done=function(nr,mailed,sms){$("doneNr").textContent=nr;$("donePay").hidden=!far;$("wiz").hidden=true;$("done").hidden=false;$("card").classList.add("isdone");document.body.classList.add("vgdone");
+    var vn=($("nm").value.trim().split(/\s+/)[0]||"");
+    $("dTitle").textContent="Thank you"+(vn?", "+vn:"")+"!";
+    $("okMsg").textContent="Your booking has been received.";
+    var via=(mailed||sms)?(mailed&&sms?"email and SMS":sms?"SMS":"email"):"";
+    $("dStep2").textContent="We’ll call you to confirm your ride and the price."+(via?" You’ll also get a confirmation by "+via+".":"");
+    var dd=$("dt").value?$("dt").value.split("-").reverse().join("/"):"";
+    $("dWhen").textContent=dd+" · "+($("tm").value||"");$("dPrice").textContent=$("pV").textContent+" · "+payLbl();
+    $("dFrom").textContent=st.a?st.a.s:"";$("dTo").textContent=st.b?st.b.s:"";
+    calLinks(nr);
+    try{var sv=$("dSvg");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){var c=sv.querySelector(".dcar");c.querySelectorAll("animateMotion,set").forEach(function(x){x.remove()});c.setAttribute("opacity","1");c.setAttribute("transform","translate(292,56)")}else if(sv.setCurrentTime)sv.setCurrentTime(0)}catch(e){}
+    var r=$("card").getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.pageYOffset+r.top-70,behavior:"smooth"})};
+  var fail=function(e){b.disabled=false;L.textContent="Send booking →";
+    m.textContent="Sending failed"+DET(e)+". Please try again or call us."};
+  var fb=function(e0){
+    if(FKEY.indexOf("VUL_HIER")===0){fail(SCRIPT_URL&&e0?e0:{message:"verzending niet ingesteld: vul SCRIPT_URL in"});return}
+    var nr=genNr(),AC=new AbortController();setTimeout(function(){AC.abort()},20000);
+    fetch("https://api.web3forms.com/submit",{signal:AC.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:FKEY,subject:"Reservatie "+nr+" - "+$("nm").value+(cdrv?" [via "+cdrv.name+"]":" [ŞOFÖR ATAMASI GEREKLİ]"),from_name:"Website reservatie",name:$("nm").value,phone:$("ph").value,email:$("em").value.trim()||undefined,message:text(nr)})})
+    .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=="true")throw j;done(nr,false)}).catch(fail)};
+  if(!SCRIPT_URL){fb();return}
+  api({action:"book",d:payload()}).then(function(j){if(!j.ok)throw j;if(j.payUrl){location.href=j.payUrl;return}done(j.nr,j.mailed,j.sms)})
+  .catch(function(e){if(e&&e.error==="invalid"){fail({message:"check your details"});return}fb(e)});
+};
+/*SEND_END*/
+
+$("loc").onclick=function(){
+  var i=$("aI");i.className="info";
+  if(!navigator.geolocation){i.className="info err";i.textContent="Your device doesn’t share its location. Type the address.";return}
+  i.textContent="Finding your location…";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var la=pos.coords.latitude,lo=pos.coords.longitude;
+    loadG().then(function(){return new google.maps.Geocoder().geocode({location:{lat:la,lng:lo},language:LANG})}).then(function(res){
+      var r=res.results.filter(function(x){return x.types.indexOf("street_address")>-1||x.types.indexOf("premise")>-1})[0]||res.results.filter(function(x){return x.types.indexOf("route")>-1})[0]||res.results[0];
+      var route="",nr="",zip="",sub="",loc2="";
+      r.address_components.forEach(function(a){var t=a.types;
+        if(t.indexOf("route")>-1)route=a.long_name;if(t.indexOf("street_number")>-1)nr=a.long_name;if(t.indexOf("postal_code")>-1)zip=a.long_name;
+        if(t.indexOf("sublocality")>-1||t.indexOf("sublocality_level_1")>-1)sub=a.long_name;if(t.indexOf("locality")>-1)loc2=a.long_name});
+      var city=sub||loc2;if(!route)throw 0;
+      var N=$("aN");N.disabled=false;N.placeholder=N.dataset.ph||"";
+      cs.a={name:route,city:city,lat:la,lon:lo};$("aS").value=route+", "+city;$("aL").hidden=true;
+      if(nr){N.value=nr;st.a={s:route+" "+nr,r:(zip+" "+city).trim(),lat:la,lon:lo};i.textContent="";$("aS").value=route+", "+st.a.r;okBox("a",1);update()}
+      else{N.value="";st.a=null;update();i.textContent="Location found. Please add the house number.";N.focus()}
+    }).catch(function(){i.className="info err";i.textContent="Address not found. Type the address."})
+  },function(e){i.className="info err";i.textContent=e&&e.code===1?"Location denied. Allow location in your browser or type the address.":"Your location could not be determined. Type the address."},{enableHighAccuracy:true,timeout:12000});
+};
+
+/* hoogte automatisch aanpassen (werkt als het kader van de pagina dit toelaat) */
+(function(){
+  function send(){
+    var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+    try{if(window.frameElement){window.frameElement.style.height=h+"px";window.frameElement.style.width="100%"}}catch(e){}
+    try{parent.postMessage({type:"vgt-height",height:h},"*")}catch(e){}}
+  window.addEventListener("load",send);
+  if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);
+})();
+})();
+</script>
+
+</main>
+<footer><div class="in">
+<span>© 2026 VlaamsGoTaxi · Flanders, Belgium · <a href="tel:+32470248686" style="color:inherit;text-decoration:none">+32 470 24 86 86</a> · <a href="mailto:info@vlaamsgotaxi.be" style="color:inherit;text-decoration:none">info@vlaamsgotaxi.be</a></span>
+<nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="bestel-rit-online.html">Book online</a><a href="rezervatie-wijzigen.html">Change booking</a></nav>
+<nav class="fnav flang" aria-label="Language"><a href="../bestel-rit-online.html" lang="nl">Nederlands</a><a href="../fr/bestel-rit-online.html" lang="fr">Français</a><a href="bestel-rit-online.html" lang="en" aria-current="true">English</a></nav>
+</div></footer>
+<script>(function(){var b=document.getElementById("burger"),n=document.getElementById("nav");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});n.addEventListener("click",function(e){if(e.target.tagName==="A"){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script>
+<div class="cdial" id="cdial">
+<div class="cd-items" id="cdItems" role="menu" aria-label="Contact">
+<a class="cd-bestel" role="menuitem" href="#card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 0 1 9.4 10h5.2a2 2 0 0 1 1.9 1.5L18 17M9 10l.8-3h4.4l.8 3"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>Book online</a>
+<a class="cd-tel" role="menuitem" href="tel:+32470248686" aria-label="Call +32 470 24 86 86"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="cd-wa" role="menuitem" href="https://wa.me/32470248686?text=Hello%20VlaamsGoTaxi%2C%20I%20would%20like%20to%20book%20a%20taxi.%0A%0AName%3A%0APhone%3A%0APickup%20address%20%28street%2C%20no.%2C%20town%29%3A%0ADestination%3A%0ADate%3A%0ATime%3A%0ANumber%20of%20passengers%3A%0ANote%20%28e.g.%20wheelchair%2C%20child%20seat%29%3A%0A%0AThanks%20in%20advance%21" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+</div>
+<button class="cd-btn" id="cdBtn" type="button" aria-expanded="false" aria-controls="cdItems" aria-label="Contact"><svg class="cd-i1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="3"/></svg><svg class="cd-i2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script>(function(){var d=document.getElementById("cdial"),b=document.getElementById("cdBtn");
+function set(o){d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}
+b.addEventListener("click",function(e){e.stopPropagation();set(!d.classList.contains("open"))});
+document.addEventListener("click",function(e){if(!d.contains(e.target))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})});})();</script>
+</body>
+</html>

@@ -8,13 +8,16 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vlaamsgotaxi.be/">
 <link rel="alternate" hreflang="nl-be" href="https://vlaamsgotaxi.be/">
+<link rel="alternate" hreflang="fr-be" href="https://vlaamsgotaxi.be/fr/">
+<link rel="alternate" hreflang="en" href="https://vlaamsgotaxi.be/en/">
+<link rel="alternate" hreflang="x-default" href="https://vlaamsgotaxi.be/">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_BE"><meta property="og:site_name" content="VlaamsGoTaxi">
 <meta property="og:title" content="Taxi Vlaanderen &amp; Antwerpen | Bestel online, 24/7 &amp; vaste prijs luchthaven | VlaamsGoTaxi"><meta property="og:description" content="Taxi in Vlaanderen of Antwerpen nodig? VlaamsGoTaxi: bestel of reserveer uw rit online, 24/7 beschikbaar, duidelijke tarieven en vaste prijzen naar Zaventem, Charleroi en Schiphol."><meta property="og:url" content="https://vlaamsgotaxi.be/"><meta property="og:image" content="https://vlaamsgotaxi.be/images/grote-markt.jpg">
 <link rel="preload" as="image" type="image/webp" href="images/grote-markt.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="images/grote-markt-m.webp" media="(max-width:700px)" fetchpriority="high">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1726">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "name": "VlaamsGoTaxi", "url": "https://vlaamsgotaxi.be/", "telephone": "+32470248686", "image": "https://vlaamsgotaxi.be/images/grote-markt.jpg", "logo": "https://vlaamsgotaxi.be/images/icon-512.png", "description": "Taxi in Vlaanderen en Antwerpen: bestel of reserveer uw rit online, 24/7, duidelijke prijzen en vaste prijzen naar Zaventem, Charleroi en Schiphol.", "areaServed": [{"@type": "State", "name": "Vlaanderen"}, {"@type": "City", "name": "Antwerpen"}, {"@type": "Country", "name": "België"}], "address": {"@type": "PostalAddress", "addressLocality": "Antwerpen", "addressCountry": "BE"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}, "priceRange": "€€"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "name": "VlaamsGoTaxi", "url": "https://vlaamsgotaxi.be/", "telephone": "+32470248686", "email": "info@vlaamsgotaxi.be", "image": "https://vlaamsgotaxi.be/images/grote-markt.jpg", "logo": "https://vlaamsgotaxi.be/images/icon-512.png", "description": "Taxi in Vlaanderen en Antwerpen: bestel of reserveer uw rit online, 24/7, duidelijke prijzen en vaste prijzen naar Zaventem, Charleroi en Schiphol.", "areaServed": [{"@type": "State", "name": "Vlaanderen"}, {"@type": "City", "name": "Antwerpen"}, {"@type": "Country", "name": "België"}], "address": {"@type": "PostalAddress", "addressLocality": "Antwerpen", "addressCountry": "BE"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}, "priceRange": "€€"}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -57,6 +60,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#0
 #nav a:hover{color:var(--on-ink)}
 #nav a.on{color:var(--on-ink);border-bottom-color:var(--taxi)}
 .hdr-cta{display:flex;gap:10px;align-items:center}
+.lang{display:flex;gap:2px;font:700 .78rem/1 var(--body);letter-spacing:.03em}
+.lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 7px;color:var(--on-ink-muted);text-decoration:none;transition:color .15s}
+.lang a:hover{color:var(--on-ink)}
+.lang a[aria-current]{color:var(--on-ink);box-shadow:inset 0 -2px 0 var(--taxi)}
+footer .flang a[aria-current]{color:var(--fg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 .95rem/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .btn svg{flex:none}
@@ -82,7 +90,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#0
   #nav a:last-child{border-bottom:0}
   #nav a.on{color:var(--taxi);border-bottom-color:rgba(255,255,255,.08)}
 }
-@media(max-width:560px){.hdr-cta .btn-taxi,.hdr-cta .btn-wa span{display:none}.hdr-cta .btn-wa{padding:0 11px}.logo{font-size:1.1rem}}
+@media(max-width:560px){.lang a[aria-current]{display:none}.hdr-cta .btn-taxi,.hdr-cta .btn-wa span{display:none}.hdr-cta .btn-wa{padding:0 11px}.logo{font-size:1.1rem}}
 
 footer{padding-block:34px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;background:var(--bg)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
@@ -320,6 +328,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.
 <a class="logo" href="index.html" aria-label="VlaamsGoTaxi, naar de homepage"><svg class="mark" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="vgoR"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#vgoR)"><rect width="64" height="64" fill="#fdc718"/><rect y="52" width="64" height="12" fill="#0d1726"/><rect x="0" y="52" width="4" height="4" fill="#fdc718"/><rect x="8" y="52" width="4" height="4" fill="#fdc718"/><rect x="16" y="52" width="4" height="4" fill="#fdc718"/><rect x="24" y="52" width="4" height="4" fill="#fdc718"/><rect x="32" y="52" width="4" height="4" fill="#fdc718"/><rect x="40" y="52" width="4" height="4" fill="#fdc718"/><rect x="48" y="52" width="4" height="4" fill="#fdc718"/><rect x="56" y="52" width="4" height="4" fill="#fdc718"/><rect x="64" y="52" width="4" height="4" fill="#fdc718"/><rect x="4" y="56" width="4" height="4" fill="#fdc718"/><rect x="12" y="56" width="4" height="4" fill="#fdc718"/><rect x="20" y="56" width="4" height="4" fill="#fdc718"/><rect x="28" y="56" width="4" height="4" fill="#fdc718"/><rect x="36" y="56" width="4" height="4" fill="#fdc718"/><rect x="44" y="56" width="4" height="4" fill="#fdc718"/><rect x="52" y="56" width="4" height="4" fill="#fdc718"/><rect x="60" y="56" width="4" height="4" fill="#fdc718"/><rect x="0" y="60" width="4" height="4" fill="#fdc718"/><rect x="8" y="60" width="4" height="4" fill="#fdc718"/><rect x="16" y="60" width="4" height="4" fill="#fdc718"/><rect x="24" y="60" width="4" height="4" fill="#fdc718"/><rect x="32" y="60" width="4" height="4" fill="#fdc718"/><rect x="40" y="60" width="4" height="4" fill="#fdc718"/><rect x="48" y="60" width="4" height="4" fill="#fdc718"/><rect x="56" y="60" width="4" height="4" fill="#fdc718"/><rect x="64" y="60" width="4" height="4" fill="#fdc718"/></g><g fill="#0d1726" transform="translate(5.05,39)"><path d="M6.10 0.0H12.84L18.75 -18.18H13.23L11.21 -11.13C10.60 -9.00 10.04 -6.89 9.49 -4.77C8.92 -6.89 8.33 -9.00 7.70 -11.13L5.59 -18.18H0.0Z"/><path d="M27.17 0.29C32.21 0.29 35.57 -2.79 35.57 -7.53V-10.15H27.32V-6.53H30.61C30.56 -5.06 29.41 -4.10 27.35 -4.10C24.73 -4.10 23.36 -5.84 23.36 -9.08C23.36 -12.31 24.70 -14.08 27.28 -14.08C29.02 -14.08 30.00 -13.26 30.26 -11.91H35.43C35.10 -15.86 31.50 -18.48 27.07 -18.48C22.10 -18.48 18.23 -15.16 18.23 -9.08C18.23 -3.33 21.75 0.29 27.17 0.29Z"/><path d="M44.58 0.29C49.52 0.29 53.41 -3.01 53.41 -9.08C53.41 -15.16 49.52 -18.48 44.58 -18.48C39.61 -18.48 35.74 -15.16 35.74 -9.08C35.74 -3.05 39.61 0.29 44.58 0.29ZM44.58 -4.10C42.20 -4.10 40.87 -5.94 40.87 -9.08C40.87 -12.23 42.20 -14.08 44.58 -14.08C46.97 -14.08 48.29 -12.23 48.29 -9.08C48.29 -5.94 46.97 -4.10 44.58 -4.10Z"/></g></svg><span>Vlaams<b>Go</b>Taxi</span></a>
 <nav id="nav" aria-label="Hoofdmenu"><a href="index.html" class="on" aria-current="page">Home</a><a href="bestel-rit-online.html">Bestel rit online</a><a href="rezervatie-wijzigen.html">Reservatie wijzigen</a><a href="#contact">Contact</a></nav>
 <div class="hdr-cta">
+<nav class="lang" aria-label="Taal"><a href="index.html" lang="nl" hreflang="nl" aria-current="true">NL</a><a href="fr/index.html" lang="fr" hreflang="fr">FR</a><a href="en/index.html" lang="en" hreflang="en">EN</a></nav>
 <a class="btn btn-wa btn-sm" href="https://wa.me/32470248686" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z"/></svg><span>WhatsApp</span></a>
 <a class="btn btn-taxi btn-sm" href="bestel-rit-online.html">Bestel rit</a>
 </div>
@@ -438,7 +447,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.
 <h2>Klaar om te vertrekken?</h2>
 <p>Wij staan op elk moment van de dag klaar voor uw veilige en comfortabele rit. Boek vandaag nog, of stel ons eerst uw vraag.</p>
 <div class="ctas"><a class="btn btn-taxi" href="bestel-rit-online.html">Bestel rit online</a><a class="btn btn-wa" href="https://wa.me/32470248686" target="_blank" rel="noopener">WhatsApp</a></div>
-<div class="contact-meta"><div><b>Telefoon</b><a href="tel:+32470248686">+32 470 24 86 86</a></div><div><b>Regio</b>Heel Vlaanderen, vanuit Antwerpen</div><div><b>Bereikbaar</b>24 uur per dag, 7 dagen per week</div></div>
+<div class="contact-meta"><div><b>Telefoon</b><a href="tel:+32470248686">+32 470 24 86 86</a></div><div><b>E-mail</b><a href="mailto:info@vlaamsgotaxi.be">info@vlaamsgotaxi.be</a></div><div><b>Regio</b>Heel Vlaanderen, vanuit Antwerpen</div><div><b>Bereikbaar</b>24 uur per dag, 7 dagen per week</div></div>
 </div>
 <form id="f-contact" novalidate>
 <h3>Stuur ons een bericht</h3>
@@ -455,8 +464,9 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.
 </main>
 
 <footer><div class="in">
-<span>© 2026 VlaamsGoTaxi · Vlaanderen, België · <a href="tel:+32470248686" style="color:inherit;text-decoration:none">+32 470 24 86 86</a></span>
+<span>© 2026 VlaamsGoTaxi · Vlaanderen, België · <a href="tel:+32470248686" style="color:inherit;text-decoration:none">+32 470 24 86 86</a> · <a href="mailto:info@vlaamsgotaxi.be" style="color:inherit;text-decoration:none">info@vlaamsgotaxi.be</a></span>
 <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="bestel-rit-online.html">Bestel rit online</a><a href="rezervatie-wijzigen.html">Reservatie wijzigen</a></nav>
+<nav class="fnav flang" aria-label="Taal"><a href="index.html" lang="nl" aria-current="true">Nederlands</a><a href="fr/index.html" lang="fr">Français</a><a href="en/index.html" lang="en">English</a></nav>
 </div></footer>
 <script src="config.js"></script>
 <script>
@@ -473,10 +483,10 @@ function calc(){
   $("k-x").textContent=x;
 }
 document.querySelectorAll('input[name="k-t"],#k-k,#k-w').forEach(function(el){el.addEventListener("input",calc);el.addEventListener("change",calc)});calc();
-/* Contactformulier: bericht naar vlaamsgotaxi@gmail.com
+/* Contactformulier: bericht naar info@vlaamsgotaxi.be
    1) via de Apps Script-webapp (actie "contact"), het bericht komt rechtstreeks in de mailbox;
    2) lukt dat niet (oude Apps Script-versie, geen verbinding), dan opent het e-mailprogramma van de bezoeker met het bericht klaar. */
-var MAILTO="vlaamsgotaxi@gmail.com",SURL=window.VGT_SCRIPT_URL||"";
+var MAILTO="info@vlaamsgotaxi.be",SURL=window.VGT_SCRIPT_URL||"";
 function cmsg(t,c){var m=$("c-msg");m.textContent=t;m.className="c-msg"+(c?" "+c:"")}
 function mailto(n,e,m){
   location.href="mailto:"+MAILTO+"?subject="+encodeURIComponent("Bericht via website"+(n?" – "+n:""))+
