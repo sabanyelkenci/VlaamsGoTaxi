@@ -321,6 +321,76 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.
   .hero h1{font-size:1.95rem;margin:8px 0 10px}
   .hero .lead{font-size:.95rem;margin-bottom:16px}
 }
+/* ===== Homepage verfijning ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+body{font-size:16.5px}
+/* Hero */
+.hero h1{letter-spacing:-.035em;line-height:.98}
+.hero .lead{color:#dfe5ed;line-height:1.6}
+.eyebrow{letter-spacing:.1em}
+.hero .ctas .btn-taxi{box-shadow:0 10px 30px -10px rgba(253,199,24,.8)}
+.fixed{padding:28px;border-radius:24px;background:rgba(255,255,255,.98)}
+.fixed .route{transition:background .2s var(--ease)}
+.route b{letter-spacing:-.02em}
+.fixed .btn{min-height:52px}
+/* Vertrouwensbalk: rustiger, met scheidingslijnen */
+.trust ul{gap:0;padding-block:8px}
+.trust li{padding:20px 22px;border-left:1px solid var(--line)}
+.trust li:first-child{border-left:0;padding-left:0}
+.trust li span{background:transparent;border:1.5px solid var(--line);color:var(--fg);border-radius:50%}
+/* Diensten: koptekst links, genummerde rijen rechts */
+.svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.svc>div{display:contents}
+.svc .sh{margin-bottom:0!important;position:sticky;top:110px}
+.svc-list{display:block;margin:0}
+.svc-item{flex-direction:row;align-items:flex-start;gap:20px;padding:28px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;transition:padding .25s var(--ease)}
+.svc-item:last-child{border-bottom:1px solid var(--line)}
+.svc-item:hover{padding-left:10px}
+.svc-item span{width:48px;height:48px;border-radius:14px}
+.svc-item h3{font-size:1.2rem;margin-bottom:6px}
+.svc-item p{font-size:1rem;max-width:36em}
+/* Stappen: groot cijfer, geen kaarten */
+.steps{gap:0;border-top:2px solid var(--fg)}
+.step{background:transparent;border:0;border-radius:0;padding:28px 32px 8px 0;position:relative}
+.step+.step{padding-left:32px;border-left:1px solid var(--line)}
+.step::before{width:auto;height:auto;background:none;color:var(--fg);font:800 3.4rem/1 var(--display);margin-bottom:14px;display:block;-webkit-text-stroke:0;letter-spacing:-.04em;position:relative}
+.step::after{content:"";position:absolute;left:0;top:-2px;width:44px;height:6px;background:var(--taxi)}
+.step+.step::after{left:32px}
+.step h3{font-size:1.25rem}
+.step p{font-size:1rem}
+/* Tarieven */
+.plan{border-radius:22px;padding:30px}
+.plan .big{font-size:2.8rem;letter-spacing:-.03em}
+.calc{border-radius:24px}
+.calc-r strong{letter-spacing:-.03em}
+/* Galerij */
+.g-stage{border-radius:28px}
+/* Contact */
+.cta{border-radius:32px;padding:56px}
+.cta input,.cta textarea{border-radius:12px}
+.seo{max-width:70ch}
+/* Beweging: zachte onthulling bij scrollen */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in-v{opacity:1;transform:none}
+.btn:active{transform:scale(.98)}
+@media(max-width:960px){
+  .svc{grid-template-columns:1fr;gap:28px}
+  .svc .sh{position:static}
+  .steps{border-top:0}
+  .step,.step+.step{padding:24px 0 24px 0;border-left:0;border-top:2px solid var(--fg)}
+  .step::after,.step+.step::after{left:0;top:-2px}
+  .step::before{font-size:2.6rem}
+  .trust li,.trust li:first-child{border-left:0;padding:14px 0}
+}
+@media(max-width:700px){
+  body{font-size:16px}
+  .hero h1{font-size:2.3rem}
+  .fixed{padding:22px;border-radius:20px}
+  .cta{padding:30px 22px;border-radius:24px}
+  .sec,.gallery{padding-block:68px}
+  .svc-item:hover{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -579,5 +649,13 @@ b.addEventListener("click",function(e){e.stopPropagation();set(!d.classList.cont
 document.addEventListener("click",function(e){if(!d.contains(e.target))set(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
 d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})});})();</script>
+<script>
+/* onthulling bij scrollen */
+(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var t=".sec .sh,.svc-item,.step,.plan,.calc,.seo,.cta,.g-head,.g-stage,.trust li";
+document.querySelectorAll(t).forEach(function(e,i){e.classList.add("rv")});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in-v");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>
