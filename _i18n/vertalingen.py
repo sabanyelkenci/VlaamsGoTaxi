@@ -325,7 +325,7 @@ BESTEL_ROWS = [
      'var desc="Numéro de réservation : "+nr+"\\nDe : "+from+"\\nVers : "+to+"\\nPrix estimé : "+$("pV").textContent+"\\nQuestions : "+TEL+"\\nModifier ou annuler (jusqu’à 2 heures avant le départ) : https://vlaamsgotaxi.be/fr/rezervatie-wijzigen";',
      'var desc="Booking number: "+nr+"\\nFrom: "+from+"\\nTo: "+to+"\\nEstimated price: "+$("pV").textContent+"\\nQuestions: "+TEL+"\\nChange or cancel (up to 2 hours before departure): https://vlaamsgotaxi.be/en/rezervatie-wijzigen";'),
     ('"Uw taxi komt over 1 uur"', '"Votre taxi arrive dans 1 heure"', '"Your taxi arrives in 1 hour"'),
-    ("Reserveer minstens 45 minuten vooraf. Dringend? ", "Réservez au moins 45 minutes à l’avance. Urgent ? ", "Book at least 45 minutes ahead. Urgent? "),
+    ("Reserveer minstens 1 uur vooraf. Dringend? ", "Réservez au moins 1 heure à l’avance. Urgent ? ", "Book at least 1 hour ahead. Urgent? "),
     ("Bel ons: ", "Appelez-nous : ", "Call us: "),
     ("Dit telefoonnummer klopt niet. Bv. 0470 12 34 56 (België), 06 41 23 87 65 (Nederland) of +44 7700 900123 (buitenland).",
      "Ce numéro de téléphone n’est pas valide. P. ex. 0470 12 34 56 (Belgique), 06 41 23 87 65 (Pays-Bas) ou +44 7700 900123 (étranger).",

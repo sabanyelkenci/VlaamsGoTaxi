@@ -693,9 +693,11 @@ $("cw").addEventListener("change",function(){var c=this.value==="Annuleren";$("c
 /*SEND_START*/
 var FKEY="VUL_HIER_UW_WEB3FORMS_SLEUTEL_IN"; /* reserve: enkel gebruikt als de Google Sheet niet bereikbaar is */
 function DET(e){return e&&e.name==="AbortError"?" (time-out)":e&&e.error==="pin"?" (de Apps Script-versie is niet bijgewerkt: maak een nieuwe versie van de implementatie)":e&&e.error==="unknown action"?" (oude Apps Script-versie)":e&&(e.error||e.message)?" ("+String(e.error||e.message).slice(0,160)+")":""}
+/* oud nummer (2 cijfers, bv. KERK-15) staat in de Google Sheet, nieuw nummer (4 cijfers) in Ritradar */
+function nrUrl(nr){return(/-\d\d$/.test(nr)?window.VGT_SHEET_URL:/-\d{4}$/.test(nr)?window.VGT_RITRADAR_URL:"")||SCRIPT_URL}
 function api(b){
   var AC=new AbortController(),t=setTimeout(function(){AC.abort()},25000);
-  return fetch(SCRIPT_URL,{method:"POST",signal:AC.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){clearTimeout(t);return r.json()})}
+  return fetch(nrUrl(b.d.nr),{method:"POST",signal:AC.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){clearTimeout(t);return r.json()})}
 $("sendMail").onclick=function(){
   if(!ok())return;
   var b=this,m=$("msg"),L=b.querySelector(".lbl"),c=$("cw").value,nr=$("cn").value.trim().toUpperCase();m.style.color="";m.textContent="";

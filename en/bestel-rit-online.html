@@ -609,7 +609,7 @@ font-family:'Figtree',system-ui,sans-serif;font-size:18px;color:var(--ink);line-
 .tx-res .card>.mapslot{margin-top:16px}
 .tx-res .card.plast .price{margin-top:16px}
 .tx-res #p3 .subhd{margin-top:14px}
-/* v8: minimaal 45 minuten vooraf */
+/* v8: minimaal 1 uur vooraf */
 .tx-res #whI{margin-top:8px;font-size:.85rem}
 .tx-res #whI:empty{display:none}
 .tx-res #whI a{color:inherit;font-weight:700}
@@ -1107,16 +1107,16 @@ setInterval(clrSync,800);
 applyCode(ccode);$("cc").addEventListener("input",function(){var v=this.value;applyCode(v,true);clearTimeout(ccT);ccT=setTimeout(function(){applyCode($("cc").value)},1500)});$("cc").addEventListener("blur",function(){clearTimeout(ccT);applyCode(this.value)});
 
 var d=new Date();$("dt").min=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
-/* minimaal 45 minuten vooraf reserveren; datum en uur staan standaard op het eerste mogelijke kwartier */
-var RULE45=false; /* 45-minutenregel: uitgeschakeld op 20-11-2026 (later opnieuw bekijken) */
-var MINV=45;
+/* minimaal 1 uur vooraf reserveren; datum en uur staan standaard op het eerste mogelijke kwartier */
+var RULE45=true; /* minimumtijd vooraf: aan sinds 30-12-2026; Ritradar weigert een rit die sneller moet */
+var MINV=60;
 function p2(n){return("0"+n).slice(-2)}
 function firstSlot(){var t=new Date(Date.now()+MINV*60000),m=t.getMinutes(),r=Math.ceil(m/15)*15;t.setMinutes(r,0,0);return t}
 function setSlot(){var t=firstSlot();$("dt").value=t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate());$("tm").value=p2(t.getHours())+":"+p2(t.getMinutes())}
 function whenTs(){var a=$("dt").value,b=$("tm").value;if(!a||!b)return null;var x=a.split("-"),y=b.split(":");return new Date(+x[0],+x[1]-1,+x[2],+y[0],+y[1]).getTime()}
 function tooSoon(){if(!RULE45)return false;var w=whenTs();return w!==null&&w<Date.now()+MINV*60000-60000}
-var SOONMSG="Book at least 45 minutes ahead. Urgent? Call us: "+TEL+".";
-function whenCheck(){var I=$("whI");if(!I)return;var bad=tooSoon();I.className=bad?"info err":"info";I.innerHTML=bad?'Book at least 45 minutes ahead. Urgent? <a href="tel:+32470248686">Call us: '+esc(TEL)+'</a>':"";$("dt").classList.toggle("bad",bad);$("tm").classList.toggle("bad",bad);var h=I.parentNode.querySelector(".hint");if(h)h.hidden=bad}
+var SOONMSG="Book at least 1 hour ahead. Urgent? Call us: "+TEL+".";
+function whenCheck(){var I=$("whI");if(!I)return;var bad=tooSoon();I.className=bad?"info err":"info";I.innerHTML=bad?'Book at least 1 hour ahead. Urgent? <a href="tel:+32470248686">Call us: '+esc(TEL)+'</a>':"";$("dt").classList.toggle("bad",bad);$("tm").classList.toggle("bad",bad);var h=I.parentNode.querySelector(".hint");if(h)h.hidden=bad}
 /* standaard: vandaag en het eerste volle uur dat minstens 1 uur na nu ligt (02:24 -> 04:00) */
 function defaultSlot(){var t=new Date(Date.now()+60*60000);if(t.getMinutes()||t.getSeconds())t.setHours(t.getHours()+1,0,0,0);else t.setMinutes(0,0,0);
   $("dt").value=t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate());$("tm").value=p2(t.getHours())+":00"}
@@ -1324,7 +1324,7 @@ $("sendMail").onclick=function(){
     .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=="true")throw j;done(nr,false)}).catch(fail)};
   if(!SCRIPT_URL){fb();return}
   api({action:"book",d:payload()}).then(function(j){if(!j.ok)throw j;if(j.payUrl){location.href=j.payUrl;return}done(j.nr,j.mailed,j.sms)})
-  .catch(function(e){if(e&&e.error==="invalid"){fail({message:"check your details"});return}fb(e)});
+  .catch(function(e){if(e&&e.error==="invalid"){fail({message:"check your details"});return}if(e&&e.error==="soon"){fail();m.textContent=SOONMSG;return}fb(e)});
 };
 /*SEND_END*/
 

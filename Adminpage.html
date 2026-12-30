@@ -158,6 +158,7 @@ font-family:'Figtree',system-ui,sans-serif;font-size:15px;color:var(--ink);line-
 </style>
 
 <div class="tx-adm">
+  <p class="al" style="margin:0 0 12px">Sinds 30 december 2026 staan nieuwe reservaties, chauffeurs en de korting in Ritradar: <a href="https://ritradar.be" style="color:inherit">ritradar.be</a> &gt; Beheer. Hier staan enkel de oude gegevens.</p>
   <div class="box" id="login">
     <h2>adminpage</h2>
     <p style="color:var(--mut)">Voer de beheerderscode in.</p>
@@ -229,7 +230,7 @@ font-family:'Figtree',system-ui,sans-serif;font-size:15px;color:var(--ink);line-
 <script src="config.js"></script>
 <script>
 (function(){
-var URL_=window.VGT_SCRIPT_URL||"PLAK_HIER_DE_WEB_APP_URL"; /* <-- Apps Script web app-adres */
+var URL_=window.VGT_SHEET_URL||window.VGT_SCRIPT_URL||"PLAK_HIER_DE_WEB_APP_URL"; /* <-- Apps Script web app-adres */
 var BOOK_URL="https://vlaamsgotaxi.be/bestel-rit-online"; /* <-- adres van uw reservatiepagina (voor de QR-codes) */
 var lastY=80;document.addEventListener("click",function(e){lastY=e.pageY||80},true);
 var ST={discount:20},$=function(i){return document.getElementById(i)},PIN="",D={Reserveringen:[],Chauffeurs:[],Voertuigen:[]},tab="Reserveringen",cur=null,delArm=false;
