@@ -461,3 +461,16 @@ WIJZIGEN_WA = {
     "en": "Hello VlaamsGoTaxi, I would like to change or cancel my booking.\n\nBooking number:\nName:\nChange or cancel:\nWhat would you like to change (date, time, address, ...):\n\nThanks in advance!",
 }
 PAGES["rezervatie-wijzigen.html"]["wa_text"] = WIJZIGEN_WA
+
+# ---- Klantaccount: enkel de vaste tekst van de pagina; de rest staat in drie talen in account.js en account-page.js ----
+ACCOUNT_ROWS = [
+    ("Mijn account | VlaamsGoTaxi", "Mon compte | VlaamsGoTaxi", "My account | VlaamsGoTaxi"),
+    ("Bekijk en boek uw taxiritten bij VlaamsGoTaxi met uw eigen account, voor uzelf of voor uw bedrijf.",
+     "Consultez et réservez vos courses de taxi chez VlaamsGoTaxi avec votre propre compte, pour vous ou pour votre entreprise.",
+     "View and book your taxi rides at VlaamsGoTaxi with your own account, for yourself or for your business."),
+    (">Bestel rit</a>", ">Réserver</a>", ">Book</a>"),
+    ("Zet JavaScript aan om in te loggen, of bel ons: ", "Activez JavaScript pour vous connecter, ou appelez-nous : ", "Turn on JavaScript to sign in, or call us: "),
+]
+PAGES["account.html"] = {"slug": "account", "rows": ACCOUNT_ROWS, "wa_text": INDEX_WA, "only_en": [], "check_nl": RES_CHECK}
+OPTIONAL["account.html"] = COMMON_ROWS
+PAGES["rezervatie-wijzigen.html"]["rows"] = WIJZIGEN_ROWS + [ACCOUNT_ROWS[2]]   # ">Bestel rit</a>" in de header

@@ -137,6 +137,7 @@ background-image:linear-gradient(180deg,rgba(13,23,38,.80) 0%,rgba(13,23,38,.92)
 .pg::after{content:"";position:absolute;left:0;right:0;top:min(340px,46vh);height:10px;z-index:-1;background:conic-gradient(#0d1726 25%,#fdc718 0 50%,#0d1726 0 75%,#fdc718 0) 0 0/10px 10px}
 @media(max-width:940px){.pg::before{height:240px}.pg::after{top:240px}}
 </style>
+<link rel="stylesheet" href="account.css">
 </head>
 <body>
 <header><div class="in bar">
@@ -149,6 +150,7 @@ background-image:linear-gradient(180deg,rgba(13,23,38,.80) 0%,rgba(13,23,38,.92)
 </div>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>
+<script src="config.js"></script><script src="account.js"></script>
 
 <main class="pg">
 <style>
@@ -847,7 +849,6 @@ font-family:'Figtree',system-ui,sans-serif;font-size:18px;color:var(--ink);line-
  <p class="note">Wij bevestigen uw reservatie en de prijs telefonisch. Uw gegevens worden enkel gebruikt voor deze reservatie.</p>
 </div>
 
-<script src="config.js"></script>
 <script>
 (function(){
 var LANG="nl"; /* taal van deze pagina (fr/en-kopieën: _i18n/build.py) */
@@ -855,6 +856,8 @@ var AP=[{s:"Luchthaven Zaventem",r:"1930 Zaventem",lat:50.9010,lon:4.4844,p:110,
 {s:"Luchthaven Charleroi",r:"6041 Gosselies",lat:50.4592,lon:4.4538,p:220,t:"E"},
 {s:"Luchthaven Schiphol",r:"1118 Schiphol (NL)",lat:52.3105,lon:4.7683,p:340,t:"F"}];
 var $=function(i){return document.getElementById(i)},E=encodeURIComponent;
+var ACC=window.VGTacc||null; /* klantaccount (account.js); null = uitgeschakeld, dan werkt deze pagina zoals voordien */
+function kl(){return ACC?ACC.me:null}
 /* CHAUFFEURS: komen automatisch uit de Google Sheet (adminpage > Chauffeurs). Hier niets invullen. */
 var DRIVERS={};
 var DBG=/[?&]debug=1/.test(location.search),PAGE_BUILD="2026-11-11-b";
@@ -935,6 +938,11 @@ function pickPlace(k,c){
     st[k]={s:pl.displayName||c.name,r:(pl.formattedAddress||"").replace(/,\s*(België|Belgium|Belgique|Nederland|Netherlands|Pays-Bas)\s*$/,""),lat:pl.location.lat(),lon:pl.location.lng()};
     i.className="info";i.textContent="";$(k+"S").value=lbl(st[k]);okBox(k,1);update()
   }).catch(function(){i.className="info err";i.textContent="Plaats niet gevonden. Probeer opnieuw."})}
+
+/* een bewaard adres (klantaccount) invullen: de plaats is al bekend, dus geen zoekopdracht bij Google */
+function put(k,x){
+  var N=$(k+"N"),I=$(k+"I");N.value="";N.disabled=true;N.placeholder="—";I.className="info";I.textContent="";$(k+"L").hidden=true;
+  cs[k]={place:1};st[k]={s:x.s,r:x.r,lat:x.lat,lon:x.lon};$(k+"S").value=lbl(st[k]);okBox(k,1);clrSync();update()}
 
 function setup(k){
   var inp=$(k+"S"),ul=$(k+"L"),t;$(k+"N").dataset.ph=$(k+"N").placeholder;
@@ -1041,6 +1049,7 @@ var FAR=30,ANT={lat:51.2194,lon:4.4025},far=false;
 function dkm(a,b){var r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lon-a.lon)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)*Math.sin(y/2);return 12742*Math.asin(Math.sqrt(h))}
 var farKm={};
 function setFar(f,k){
+  if(ACC&&ACC.inv())f=false; /* goedgekeurd bedrijf: geen betaling vooraf */
   if(k)$("farKm").textContent=" ("+Math.round(k)+" km)";
   if(f===far)return;far=f;$("far").hidden=!f;$("far1").hidden=!f;
   melSync();
@@ -1057,7 +1066,7 @@ function checkFar(){
 }
 function clearStale(){var m=$("msg");if(!m||!m.textContent||typeof curS==="undefined"||typeof SUB==="undefined"||!SUB)return;var t=m.textContent,c=chkSub(curS,SUB[curS]||1);if(curS===1&&km===null&&/prijs wordt nog berekend/.test(t)&&!c)return;if(c!==t)m.textContent=""}
 function update(){
-  checkFar();var id=++tk;km=null;refreshTabs();clearStale();
+  checkFar();var id=++tk;km=null;refreshTabs();clearStale();if(ACC)ACC.chips(st,put);
   if(!st.a||!st.b){clearRoute();show();return}
   show();
   getRoute(st.a,st.b).then(function(r){if(id!==tk)return;km=r.km;show();clearStale();drawRoute(r.path,st.a,st.b)})
@@ -1149,8 +1158,11 @@ var PAYMENTS=[
  {value:"Online betaling: Bancontact",label:"Bancontact",desc:"Direct online betalen",icon:ICON.bc,when:"always",enabled:false}
 ];
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* bedrijf met goedgekeurde maandfactuur: die keuze komt eerst */
+var MF="Maandfactuur";
+function pays(){return ACC&&ACC.inv()?[{value:MF,label:ACC.txt.invP,desc:ACC.txt.invPs,icon:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg>',when:"always",enabled:true}].concat(PAYMENTS):PAYMENTS}
 function buildPay(){
-  $("payList").innerHTML=PAYMENTS.map(function(p){
+  $("payList").innerHTML=pays().map(function(p){
     return'<label class="pay-o'+(p.enabled?"":" soon")+'" data-when="'+p.when+'"><input type="radio" name="pay" value="'+esc(p.value)+'"'+(p.enabled?"":" disabled")+'><div class="box">'+p.icon+'<b>'+esc(p.label)+(p.enabled?"":' <span class="badge">Binnenkort</span>')+'</b><small>'+esc(p.desc)+'</small></div></label>'}).join("")}
 function payVis(force){
   var all=document.querySelectorAll("#payList .pay-o"),c=document.querySelector("input[name=pay]:checked");
@@ -1185,7 +1197,7 @@ function okGsm(s){
   return/^04\d{8}$/.test(t)||/^06\d{8}$/.test(t)}
 function melSync(){
   var m=melV(),needE=m!=="sms"||far;
-  $("emBox").hidden=!needE;$("em").placeholder=(far&&m==="sms")?"E-mailadres (nodig voor betaling vooraf)":"Uw e-mailadres"}
+  $("emBox").hidden=!needE||!!kl();$("em").placeholder=(far&&m==="sms")?"E-mailadres (nodig voor betaling vooraf)":"Uw e-mailadres"}
 document.querySelectorAll("input[name=mel]").forEach(function(r){r.addEventListener("change",melSync)});
 var phT=null;$("ph").addEventListener("input",function(){clearTimeout(phT);var I=$("phI");I.className="info";I.textContent="";$("ph").classList.remove("bad");phT=setTimeout(function(){telCheck(true)},1800)});$("ph").addEventListener("blur",function(){clearTimeout(phT);if($("ph").value.trim())telCheck(true)});
 melSync();
@@ -1249,7 +1261,8 @@ function renderSum(){
    +'<dt>Ophalen</dt><dd>'+L(st.a)+'</dd><dt>Bestemming</dt><dd>'+L(st.b)+'</dd><dt>Wanneer</dt><dd>'+esc(d)+' om '+esc($("tm").value||"–")+'</dd><dt>Personen</dt><dd>'+esc($("pp").value)+'</dd>'+(cdrv?'<dt>Chauffeur</dt><dd>'+esc(cdrv.name)+'</dd>':'')+'</dl></div>'
    +'<div class="sum"><div class="sh"><b>Uw gegevens</b><button type="button" data-s="2">Wijzig</button></div><dl>'
    +'<dt>Naam</dt><dd>'+esc($("nm").value.trim()||"–")+'</dd><dt>Telefoon</dt><dd>'+esc($("ph").value.trim()||"–")+'</dd>'
-   +(op?'<dt>Opmerking</dt><dd>'+esc(op)+'</dd>':'')+'</dl></div>'
+   +(kl()&&em?'<dt>'+esc(ACC.txt.mail)+'</dt><dd>'+esc(em)+'</dd>':'')
+   +(op&&!kl()?'<dt>Opmerking</dt><dd>'+esc(op)+'</dd>':'')+'</dl></div>'
 }
 function payLbl(){var c=document.querySelector("input[name=pay]:checked");if(!c)return"–";var o=c.closest(".pay-o"),b=o&&o.querySelector("b");return b?b.textContent:c.value}
 function goTab(n,user,sub){
@@ -1282,10 +1295,12 @@ $("next").onclick=function(){
     m=chkSub(curS,s)||(curS===1&&km===null?"Even geduld, de prijs wordt nog berekend.":"");
     if(m){$("msg").style.color="";$("msg").textContent=m;showInline();return}
     seen[curS]=true;$("msg").textContent="";setSub(curS,s+1);refreshTabs();toCard();return}
-  m=chk(curS);if(m){$("msg").style.color="";$("msg").textContent=m;return}goTab(curS+1,true,1)};
+  m=chk(curS);if(m){$("msg").style.color="";$("msg").textContent=m;return}goTab(curS+1,true,skip2()&&curS===1?2:1)};
 $("prev").onclick=function(){
-  if(NSUB[curS]&&SUB[curS]>1){$("msg").textContent="";setSub(curS,SUB[curS]-1);toCard();return}
+  if(!(curS===2&&skip2())&&NSUB[curS]&&SUB[curS]>1){$("msg").textContent="";setSub(curS,SUB[curS]-1);toCard();return}
   var n=curS-1;goTab(n,true,NSUB[n]||0)};
+/* ingelogd met naam en telefoon: het contactscherm overslaan, meteen naar het overzicht (daar kan het nog gewijzigd worden) */
+function skip2(){return!!kl()&&chkSub(2,1)===""}
 $("card").addEventListener("input",function(){refreshTabs();clrSync();if($("msg").textContent&&!$("sendMail").disabled&&chkSub(curS,SUB[curS]||1)==="")$("msg").textContent=""});$("card").addEventListener("change",refreshTabs);
 refreshTabs();
 /*SEND_START*/
@@ -1297,7 +1312,8 @@ function api(b){
 function payload(){
   return {datum:$("dt").value,uur:$("tm").value,ophaal:lbl(st.a),afzet:lbl(st.b),km:PRC.km,tarief:PRC.tarief,prijs:PRC.price,korting:PRC.disc?DISCOUNT:0,
     betaling:document.querySelector("input[name=pay]:checked").value,vooraf:far,naam:$("nm").value.trim(),telefoon:$("ph").value.trim(),email:$("em").value.trim(),
-    personen:$("pp").value,opmerking:$("op").value.trim(),code:ccode,website:$("hp").value,melding:melV(),taal:LANG}}
+    personen:$("pp").value,opmerking:$("op").value.trim(),code:ccode,website:$("hp").value,melding:melV(),taal:LANG,
+    maand:document.querySelector("input[name=pay]:checked").value===MF,geo:kl()?{a:st.a,b:st.b}:undefined}}
 $("sendMail").onclick=function(){
   if(!ok())return;
   var b=this,m=$("msg"),L=b.querySelector(".lbl");m.style.color="";m.textContent="";
@@ -1323,10 +1339,25 @@ $("sendMail").onclick=function(){
       body:JSON.stringify({access_key:FKEY,subject:"Reservatie "+nr+" - "+$("nm").value+(cdrv?" [via "+cdrv.name+"]":" [ŞOFÖR ATAMASI GEREKLİ]"),from_name:"Website reservatie",name:$("nm").value,phone:$("ph").value,email:$("em").value.trim()||undefined,message:text(nr)})})
     .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=="true")throw j;done(nr,false)}).catch(fail)};
   if(!SCRIPT_URL){fb();return}
-  api({action:"book",d:payload()}).then(function(j){if(!j.ok)throw j;if(j.payUrl){location.href=j.payUrl;return}done(j.nr,j.mailed,j.sms)})
-  .catch(function(e){if(e&&e.error==="invalid"){fail({message:"controleer uw gegevens"});return}if(e&&e.error==="soon"){fail();m.textContent=SOONMSG;return}fb(e)});
+  api({action:"book",d:payload(),t:ACC&&ACC.t||undefined}).then(function(j){if(!j.ok)throw j;if(j.payUrl){location.href=j.payUrl;return}done(j.nr,j.mailed,j.sms);if(j.out)ACC.gone()})
+  .catch(function(e){if(e&&e.error==="invalid"){fail({message:"controleer uw gegevens"});return}if(e&&e.error==="soon"){fail();m.textContent=SOONMSG;return}
+    if(ACC&&e&&(e.error==="login"||e.error==="credit")){b.disabled=false;L.textContent="Reservatie versturen →";if(e.error==="login")ACC.gone();m.textContent=ACC.txt.errs[e.error];return}fb(e)});
 };
 /*SEND_END*/
+
+/* ===== klantaccount: gegevens invullen, Thuis en Werk, opnieuw boeken (account.js) ===== */
+if(ACC)(function(){
+  var was=null,opF=$("op").closest(".f"),opP=opF.parentNode;
+  function sync(){
+    var m=kl();
+    [["nm","name"],["ph","phone"],["em","email"]].forEach(function(x){var e=$(x[0]),v=m&&m[x[1]]||"";if(m?(!e.value||x[0]==="em"||was&&e.value===was[x[1]]):was&&e.value===was[x[1]])e.value=v});
+    (m?$("sumBox").parentNode:opP).appendChild(opF); /* de opmerking staat bij wie ingelogd is in het overzicht */
+    was=m;buildPay();checkFar();payVis(true);melSync();refreshTabs();ACC.chips(st,put)}
+  ACC.on=sync;sync();
+  var o=ACC.take("vgt_again");if(!o)return;
+  if(o.pp)$("pp").value=String(o.pp);if(o.op)$("op").value=o.op;
+  [["a",o.a,o.at],["b",o.b,o.bt]].forEach(function(x){if(x[1])put(x[0],x[1]);else if(x[2]){$(x[0]+"S").value=x[2];if(x[0]==="a"||o.a)$(x[0]+"S").dispatchEvent(new Event("input",{bubbles:true}))}})
+})();
 
 $("loc").onclick=function(){
   var i=$("aI");i.className="info";

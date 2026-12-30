@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vertalingen import PAGES, LANG_META, OPTIONAL   # noqa: E402
 USED = set()   # optionele rijen die ergens gebruikt zijn
 
-LOCAL = ("index.html", "bestel-rit-online.html", "rezervatie-wijzigen.html",
+LOCAL = ("index.html", "bestel-rit-online.html", "rezervatie-wijzigen.html", "account.html", "account.js", "account-page.js", "account.css",
          "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest",
          "config.js", "images/")
 # Pagina's die al vertaald bestaan; links daarnaar blijven binnen de taalmap.
@@ -118,7 +118,7 @@ def build(page, lang):
         s = re.sub(r"€(\d+),(\d\d)", r"€\1.\2", s)
     m = LANG_META[lang]
     url = f"https://vlaamsgotaxi.be/{lang}/{spec['slug']}"
-    s = s.replace('<html lang="nl-BE">', f'<html lang="{m["html"]}">')
+    s = s.replace('<html lang="nl-BE"', f'<html lang="{m["html"]}"')
     s = s.replace('content="nl_BE"', f'content="{m["og"]}"')
     s = re.sub(r'(<link rel="canonical" href=")[^"]+(")', lambda x: x.group(1) + url + x.group(2), s)
     s = re.sub(r'(<meta property="og:url" content=")[^"]+(")', lambda x: x.group(1) + url + x.group(2), s)

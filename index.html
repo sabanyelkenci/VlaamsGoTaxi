@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE">
+<html lang="nl-BE" data-home>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -392,6 +392,7 @@ body{font-size:16.5px}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="account.css">
 </head>
 <body>
 <header><div class="in bar">
@@ -404,6 +405,7 @@ body{font-size:16.5px}
 </div>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>
+<script src="config.js"></script><script src="account.js"></script>
 
 <main id="top">
 <section class="hero">
@@ -538,7 +540,6 @@ body{font-size:16.5px}
 <nav class="fnav" aria-label="Footer"><a href="index.html">Home</a><a href="bestel-rit-online.html">Bestel rit online</a><a href="rezervatie-wijzigen.html">Reservatie wijzigen</a></nav>
 <nav class="fnav flang" aria-label="Taal"><a href="index.html" lang="nl" aria-current="true">Nederlands</a><a href="fr/index.html" lang="fr">Français</a><a href="en/index.html" lang="en">English</a></nav>
 </div></footer>
-<script src="config.js"></script>
 <script>
 (function(){
 function $(id){return document.getElementById(id)}
