@@ -13,5 +13,5 @@ window.VGT_SHEET_URL="https://script.google.com/macros/s/AKfycbxVVxK7z_qXJTMM89h
 window.VGT_RITRADAR_URL="https://wyljnshjsokicthbukwj.supabase.co/functions/v1/vgt-site";
 window.VGT_SCRIPT_URL=window.VGT_RITRADAR_URL;
 window.VGT_ACCOUNT=true;
-window.VGT_GOOGLE_ID="";
+window.VGT_GOOGLE_ID="963191760087-4lpor1caq7l6u51okiloisugla6ob9p1.apps.googleusercontent.com";
 window.VGT_GOOGLE_BACK="https://vlaamsgotaxi.be/account.html";
